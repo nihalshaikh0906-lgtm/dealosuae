@@ -25,7 +25,7 @@
 --D:"Inter Display",Inter,system-ui,sans-serif;--S:Inter,system-ui,sans-serif;
 --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
 body{margin:0;background:var(--cream);color:var(--night);font:400 17px/1.55 var(--S);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
@@ -168,6 +168,22 @@ footer .fd2{position:absolute;right:-6%;bottom:-40%;height:120%;opacity:.07;poin
 .fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 16px;border-radius:999px;background:#1ea456;color:#fff;font:600 16px var(--S);box-shadow:0 12px 30px -10px rgba(0,0,0,.4)}
 .fab svg{width:22px;height:22px}
 
+
+h1,h2,h3{font-weight:700;letter-spacing:-.05em}
+h2{line-height:.92}
+em.g,em.gc,.mega h2 em{font-style:normal;background:var(--grad);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.12em;margin-right:-.12em;padding-bottom:.08em;display:inline-block}
+em.gc{background:linear-gradient(120deg,#fff3e6,#ffd2b0);-webkit-background-clip:text;background-clip:text}
+.ctb em.g2{background:linear-gradient(120deg,#ff9a4a,#ff5a1f 45%,#f0402e);-webkit-background-clip:text;background-clip:text}
+.hl h1 .nx{color:#fff2e4}
+/* live scrolling previews */
+.br .shot{position:relative}
+.br .shot img.strip{position:absolute;left:0;top:0;width:100%;height:auto;object-fit:initial;transform:translateY(0);will-change:transform}
+.wk.play .shot img.strip{animation:pageScroll var(--dur,14s) cubic-bezier(.65,0,.35,1) infinite alternate}
+.wk:hover .shot img.strip{animation-duration:calc(var(--dur,14s)*.5)}
+@keyframes pageScroll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(var(--end,-70%))}}
+/* scroll-linked rise for big headings */
+.band h2,.ptile h2{transition:transform .2s linear}
+
 .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hl h1 .w>span{transform:none}}
@@ -184,7 +200,7 @@ footer .fd2{position:absolute;right:-6%;bottom:-40%;height:120%;opacity:.07;poin
 <div class="htile">
 <div class="hl fluted"><div class="fl-sweep"></div><div class="grain"></div>
 <span class="tag">DealOS · Dubai digital studio</span>
-<h1 aria-label="We build what's next."><span class="w"><span style="animation-delay:.1s">We</span></span> <span class="w"><span style="animation-delay:.2s">build</span></span><br><span class="w"><span style="animation-delay:.3s">what's</span></span> <span class="w"><span style="animation-delay:.4s">next.</span></span></h1>
+<h1 aria-label="We build what's next."><span class="w"><span style="animation-delay:.1s">We</span></span> <span class="w"><span style="animation-delay:.2s">build</span></span><br><span class="w"><span style="animation-delay:.3s" class="nx">what's next.</span></span></h1>
 <p>Premium websites, AI assistants, CRM systems and custom software for businesses that want to look as good online as they are in person.</p>
 <div class="cta"><a class="btn b-cream" href="#contact">Get your free concept →</a><a class="btn b-line" href="#work">See our work</a></div>
 </div>
@@ -195,18 +211,18 @@ footer .fd2{position:absolute;right:-6%;bottom:-40%;height:120%;opacity:.07;poin
 <div class="mq" aria-hidden="true"><div class="tr"><span>Websites</span><span>AI assistants</span><span>CRM systems</span><span>Custom software</span><span>Brand identity</span><span>Automation</span><span>Websites</span><span>AI assistants</span><span>CRM systems</span><span>Custom software</span><span>Brand identity</span><span>Automation</span></div></div>
 
 <section class="band" id="work"><div class="wrap">
-<div class="whead"><div><p class="kick rv">Work</p><h2 class="rv">Work we've built.</h2></div><p class="lead rv" style="margin:0;max-width:40ch">Real sites, live today. Click any of them and see for yourself.</p></div>
+<div class="whead"><div><p class="kick rv">Work</p><h2 class="rv">Work we've<br><em class="g">built.</em></h2></div><p class="lead rv" style="margin:0;max-width:40ch">Real sites, live today. Click any of them and see for yourself.</p></div>
 <div class="work">
-<a class="wk rv" href="https://lacrest-website.lacrestwebsite.workers.dev/" target="_blank" rel="noopener"><div class="br"><div class="bar"><i></i><i></i><i></i><small>La Crest</small></div><div class="shot"><img src="img/lacrest.jpg" alt="La Crest restaurant website" loading="lazy"></div></div><div class="in"><div><h3>La Crest</h3><small>Restaurant &amp; banquet · sample work</small></div><span class="pill">View ↗</span></div></a>
-<a class="wk rv" href="https://www.thegymcompass.com" target="_blank" rel="noopener"><div class="br"><div class="bar"><i></i><i></i><i></i><small>thegymcompass.com</small></div><div class="shot"><img src="img/gymcompass.jpg" alt="The Gym Compass website" loading="lazy"></div></div><div class="in"><div><h3>The Gym Compass</h3><small>Personal training &amp; mobility · client</small></div><span class="pill">Visit ↗</span></div></a>
-<a class="wk rv" href="https://eleissawi-translations.eleissawi-website.workers.dev" target="_blank" rel="noopener"><div class="br"><div class="bar"><i></i><i></i><i></i><small>Eleissawi Translations</small></div><div class="shot"><img src="img/eleissawi.jpg" alt="Eleissawi Translations website" loading="lazy"></div></div><div class="in"><div><h3>Eleissawi Translations</h3><small>Translation &amp; interpretation · sample work</small></div><span class="pill">View ↗</span></div></a>
-<a class="wk rv" href="https://www.dealos.ae" target="_blank" rel="noopener"><div class="br"><div class="bar"><i></i><i></i><i></i><small>dealos.ae</small></div><div class="shot"><img src="img/dealoscrm.jpg" alt="DealOS CRM website" loading="lazy"></div></div><div class="in"><div><h3>DealOS CRM</h3><small>Our own software · the CRM for Dubai real estate</small></div><span class="pill">Visit ↗</span></div></a>
+<a class="wk rv" href="https://lacrest-website.lacrestwebsite.workers.dev/" target="_blank" rel="noopener"><div class="br"><div class="bar"><i></i><i></i><i></i><small>La Crest</small></div><div class="shot"><img class="strip" src="img/strip-lacrest.jpg" alt="La Crest restaurant website" loading="lazy"></div></div><div class="in"><div><h3>La Crest</h3><small>Restaurant &amp; banquet · sample work</small></div><span class="pill">View ↗</span></div></a>
+<a class="wk rv" href="https://www.thegymcompass.com" target="_blank" rel="noopener"><div class="br"><div class="bar"><i></i><i></i><i></i><small>thegymcompass.com</small></div><div class="shot"><img class="strip" src="img/strip-gymcompass.jpg" alt="The Gym Compass website" loading="lazy"></div></div><div class="in"><div><h3>The Gym Compass</h3><small>Personal training &amp; mobility · client</small></div><span class="pill">Visit ↗</span></div></a>
+<a class="wk rv" href="https://eleissawi-translations.eleissawi-website.workers.dev" target="_blank" rel="noopener"><div class="br"><div class="bar"><i></i><i></i><i></i><small>Eleissawi Translations</small></div><div class="shot"><img class="strip" src="img/strip-eleissawi.jpg" alt="Eleissawi Translations website" loading="lazy"></div></div><div class="in"><div><h3>Eleissawi Translations</h3><small>Translation &amp; interpretation · sample work</small></div><span class="pill">View ↗</span></div></a>
+<a class="wk rv" href="https://www.dealos.ae" target="_blank" rel="noopener"><div class="br"><div class="bar"><i></i><i></i><i></i><small>dealos.ae</small></div><div class="shot"><img class="strip" src="img/strip-dealoscrm.jpg" alt="DealOS CRM website" loading="lazy"></div></div><div class="in"><div><h3>DealOS CRM</h3><small>Our own software · the CRM for Dubai real estate</small></div><span class="pill">Visit ↗</span></div></a>
 </div>
 </div></section>
 
 <section class="band" id="services" style="padding-top:0"><div class="wrap">
 <p class="kick rv">Services</p>
-<h2 class="rv">Everything digital, one studio.</h2>
+<h2 class="rv">Everything digital.<br><em class="g">One studio.</em></h2>
 <div class="svc">
 <div class="sv rv"><span>01</span><h3>Websites</h3><p>Cinematic, fast, mobile-first sites with bookings, menus, branches and WhatsApp built in.</p></div>
 <div class="sv rv"><span>02</span><h3>AI assistants</h3><p>Chat on your website and WhatsApp that answers, qualifies and books, day and night.</p></div>
@@ -219,7 +235,7 @@ footer .fd2{position:absolute;right:-6%;bottom:-40%;height:120%;opacity:.07;poin
 <section id="process" style="padding-bottom:clamp(72px,10vw,140px)"><div class="wrap">
 <div class="ptile fluted"><div class="fl-sweep"></div><div class="grain"></div>
 <p class="kick rv">How we work</p>
-<h2 class="rv">Simple for you. Fast from us.</h2>
+<h2 class="rv">Simple for you.<br><em class="gc">Fast from us.</em></h2>
 <div class="steps">
 <div class="st rv"><b>01</b><h3>Free concept</h3><p>Tell us about your business. We design your homepage first, free.</p></div>
 <div class="st rv"><b>02</b><h3>Design</h3><p>You see every page before we build. Comment, we refine.</p></div>
@@ -231,7 +247,7 @@ footer .fd2{position:absolute;right:-6%;bottom:-40%;height:120%;opacity:.07;poin
 
 <section class="band" id="team" style="padding-top:0"><div class="wrap">
 <p class="kick rv">Founders</p>
-<h2 class="rv">The people behind DealOS.</h2>
+<h2 class="rv">The people<br><em class="g">behind DealOS.</em></h2>
 <div class="team">
 <div class="fd rv"><i>TP</i><div><h3>Tanvi Patel</h3><small>CEO &amp; Co-Founder</small></div></div>
 <div class="fd rv"><i>NS</i><div><h3>Nihal Shaikh</h3><small>CFO &amp; Co-Founder</small></div></div>
@@ -241,7 +257,7 @@ footer .fd2{position:absolute;right:-6%;bottom:-40%;height:120%;opacity:.07;poin
 
 <section id="contact"><div class="wrap">
 <div class="ctb rv"><div class="glow"></div><div class="grain"></div>
-<div><h2>Get yours now.</h2><p class="lead">Tell us what you need. Your message opens straight in WhatsApp, we reply the same day, and the first concept is free.</p>
+<div><h2>Get yours<br><em class="g g2">now.</em></h2><p class="lead">Tell us what you need. Your message opens straight in WhatsApp, we reply the same day, and the first concept is free.</p>
 <div class="qk">
 <a href="https://wa.me/971558724533" target="_blank" rel="noopener"><div><b>WhatsApp</b><small>+971 55 872 4533</small></div><span>↗</span></a>
 <a href="mailto:dealosdubai@gmail.com"><div><b>Email</b><small>dealosdubai@gmail.com</small></div><span>↗</span></a>
@@ -275,6 +291,14 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.parentElement.children.length>2?(Array.prototype.indexOf.call(el.parentElement.children,el)%4)*90:0)+'ms';io.observe(el)});
 // gentle parallax on the giant D
 const d=$('.bigD');addEventListener('scroll',()=>{if(d)d.style.translate=`0 ${Math.min(120,scrollY*.18)}px`},{passive:true});
+
+// live page-scroll previews: compute travel per card, play when visible
+const cards=$$('.wk');const setEnd=c=>{const im=c.querySelector('img.strip'),box=c.querySelector('.shot');if(!im||!im.naturalHeight)return;const r=box.clientWidth/im.naturalWidth,th=im.naturalHeight*r,end=-(th-box.clientHeight);c.style.setProperty('--end',end+'px');c.style.setProperty('--dur',Math.max(8,Math.min(18,-end/140))+'s')};
+cards.forEach(c=>{const im=c.querySelector('img.strip');if(im){im.complete?setEnd(c):im.addEventListener('load',()=>setEnd(c))}});
+addEventListener('resize',()=>cards.forEach(setEnd));
+const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('play',e.isIntersecting)),{threshold:.25});cards.forEach(c=>pio.observe(c));
+// headings drift as you scroll
+const hs=$$('.band h2,.ptile h2');addEventListener('scroll',()=>{const vh=innerHeight;hs.forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=(r.top-vh*.5)/vh;e.style.transform=`translateX(${(p*-40).toFixed(1)}px)`})},{passive:true});
 // contact form -> WhatsApp
 const chips=$$('#chips button');chips.forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')));
 $('#gf').addEventListener('submit',ev=>{ev.preventDefault();
