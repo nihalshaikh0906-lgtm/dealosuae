@@ -126,10 +126,12 @@ h3{font-size:clamp(24px,2.2vw,30px);letter-spacing:-.03em;line-height:1.05}
 @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
 
 /* founders */
-.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:52px}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:52px}
 .fd{background:var(--paper);border-radius:22px;padding:24px;display:flex;gap:18px;align-items:center}
 .fd i{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 22px var(--D);font-style:normal;color:var(--cream);background:var(--grad);letter-spacing:-.02em}
-.fd small{color:var(--taupe);font-size:15px}
+.fd small{display:block;color:var(--taupe);font-size:15px;line-height:1.35}
+.fd .loc{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--night);background:var(--cream);border-radius:999px;padding:4px 10px}
+.fd .loc:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ember)}
 @media(max-width:860px){.team{grid-template-columns:1fr}}
 
 /* contact */
@@ -317,12 +319,13 @@ e.addEventListener("click",skip);addEventListener("keydown",skip,{once:true})})(
 </div></section>
 
 <section class="band" id="team" style="padding-top:0"><div class="wrap">
-<p class="kick rv">Founders</p>
+<p class="kick rv">Founders &amp; team</p>
 <h2 class="rv">The people<br><em class="g">behind DealOS.</em></h2>
 <div class="team">
-<div class="fd rv"><i>TP</i><div><h3>Tanvi Patel</h3><small>CEO &amp; Co-Founder</small></div></div>
-<div class="fd rv"><i>NS</i><div><h3>Nihal Shaikh</h3><small>CFO &amp; Co-Founder</small></div></div>
-<div class="fd rv"><i>YV</i><div><h3>Yash Virani</h3><small>Co-Founder · Head of Sales &amp; Marketing</small></div></div>
+<div class="fd rv"><i>TP</i><div><h3>Tanvi Patel</h3><small>CEO, Co-Founder &amp; Lead Developer</small><span class="loc">India · UAE</span></div></div>
+<div class="fd rv"><i>NS</i><div><h3>Nihal Shaikh</h3><small>Company Director, Co-Founder &amp; Project Lead</small><span class="loc">UAE</span></div></div>
+<div class="fd rv"><i>YV</i><div><h3>Yash Virani</h3><small>Co-Founder, Manager &amp; Sales Head</small><span class="loc">UAE</span></div></div>
+<div class="fd rv"><i>FV</i><div><h3>Faizan Vahora</h3><small>Head of Sales &amp; Marketing</small><span class="loc">India · UAE</span></div></div>
 </div>
 </div></section>
 
