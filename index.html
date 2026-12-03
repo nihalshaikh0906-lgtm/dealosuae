@@ -201,6 +201,43 @@ em.gc{background:linear-gradient(120deg,#fff3e6,#ffd2b0);-webkit-background-clip
 .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hl h1 .w>span{transform:none}}
+
+.wz{background:var(--paper);color:var(--night);border-radius:22px;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;min-height:520px}
+.wz-top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.wz-back{width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid #e2d9cd;background:#fff;font-size:18px;cursor:pointer;color:var(--night)}
+.wz-back[hidden]{display:block;visibility:hidden}
+.wz-bar{flex:1;height:6px;border-radius:99px;background:#ece3d8;overflow:hidden}.wz-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF8A3D,#E2401A);border-radius:99px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.wz-n{font:600 13px var(--S);color:var(--taupe);min-width:44px;text-align:right}
+.wz-step{display:none;flex-direction:column;gap:14px;flex:1;animation:wzIn .35s cubic-bezier(.2,.8,.2,1)}.wz-step.on{display:flex}
+@keyframes wzIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.wz-q{font:700 clamp(24px,2.4vw,30px)/1.1 "Inter Display",var(--S);letter-spacing:-.03em;margin:0}
+.wz-h{margin:-6px 0 4px;color:var(--taupe);font-size:15px}
+.wz-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.wz-opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border-radius:16px;border:1.5px solid #e2d9cd;background:#fff;font:500 15.5px var(--S);color:var(--night);cursor:pointer;text-align:left;transition:border-color .15s,background .15s,transform .15s}
+.wz-opt:hover{border-color:#c9b9a6;transform:translateY(-1px)}
+.wz-opt span{font-size:20px;flex:none}
+.wz-opt[aria-pressed=true]{border-color:var(--night);background:var(--night);color:var(--cream)}
+.wz-tips{display:flex;flex-wrap:wrap;gap:8px}.wz-tips button{min-height:38px;padding:0 14px;border-radius:99px;border:1.5px dashed #d6c9b8;background:transparent;font:500 14px var(--S);color:var(--night);cursor:pointer}.wz-tips button:hover{border-style:solid}
+.wz .fld input,.wz .fld textarea{font-size:16px}
+.wz-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wz-foot{margin-top:auto;padding-top:18px;display:flex;gap:10px;align-items:center}
+.wz-next{flex:1;min-height:54px;border:0;border-radius:99px;background:var(--night);color:var(--cream);font:600 16px var(--S);cursor:pointer}
+.wz-next:disabled{opacity:.35;cursor:not-allowed}
+.wz-skip{border:0;background:none;color:var(--taupe);font:600 15px var(--S);cursor:pointer;padding:0 8px;min-height:54px}
+.wz-err{margin:0;color:var(--red6);font-size:14px;min-height:20px}
+.wz-sum{border-radius:16px;background:#fff;border:1.5px solid #ece3d8;padding:6px 18px}
+.wz-sum div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #f1ebe3;font-size:15px}.wz-sum div:last-child{border:0}
+.wz-sum b{color:var(--taupe);font-weight:500;flex:none}.wz-sum span{text-align:right;font-weight:600;word-break:break-word}
+.wz-send{background:#1fa855}
+.wz-done{text-align:center;align-items:center;justify-content:center}
+.wz-ok{width:76px;height:76px;border-radius:50%;background:#e8f6ec;color:#1a8f47;display:grid;place-items:center;font-size:38px;animation:wzPop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes wzPop{from{transform:scale(.3)}to{transform:none}}
+.wz-ref{display:inline-block;font:600 13px var(--S);letter-spacing:.08em;background:#f3ece3;border-radius:99px;padding:6px 12px}
+.wz-alt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.wz-alt a{min-height:46px;display:inline-flex;align-items:center;padding:0 18px;border-radius:99px;border:1.5px solid #e2d9cd;font-weight:600;font-size:15px}
+@media(max-width:560px){.wz-row{grid-template-columns:1fr}.wz-opts{grid-template-columns:1fr 1fr}.wz-opt{min-height:52px;font-size:14.5px;padding:10px 12px;gap:8px}.wz{min-height:0}}
+.wz .fld textarea{padding-top:28px}.fab.away{opacity:0;pointer-events:none;transform:translateY(20px)}.wz .wz-foot[hidden],.wz .wz-skip[hidden]{display:none}.wz .fld input:focus,.wz .fld textarea:focus{outline:none;border-color:var(--night);box-shadow:0 0 0 3px rgba(11,11,11,.08)}
+@media(prefers-reduced-motion:reduce){.wz-step,.wz-ok{animation:none}}
 </style>
 <style id="dsx-css">
 /* Opening: DealOS studio. Crisp type, framed work, one clean lift (about 5.6 s, once per visit, tap to skip). */
@@ -350,22 +387,28 @@ e.addEventListener("click",skip);addEventListener("keydown",skip,{once:true})})(
 
 <section id="contact"><div class="wrap">
 <div class="ctb rv"><div class="glow"></div><div class="grain"></div>
-<div><h2>Get yours<br><em class="g g2">now.</em></h2><p class="lead">Tell us what you need. Your message opens straight in WhatsApp, and we reply the same day.</p>
+<div><h2>Get yours<br><em class="g g2">now.</em></h2><p class="lead">Answer a few quick questions, about a minute. Your request lands on our WhatsApp and we reply the same day.</p>
 <div class="qk">
 <a href="https://wa.me/971558724533" target="_blank" rel="noopener noreferrer"><div><b>WhatsApp</b><small>+971 55 872 4533</small></div><span>↗</span></a>
 <a href="mailto:dealosdubai@gmail.com"><div><b>Email</b><small>dealosdubai@gmail.com</small></div><span>↗</span></a>
 <a href="https://www.instagram.com/getdealos" target="_blank" rel="noopener noreferrer"><div><b>Instagram</b><small>@getdealos</small></div><span>↗</span></a>
 </div></div>
-<form class="gf" id="gf" novalidate>
-<div class="fld"><input id="gn" required autocomplete="name" placeholder=" "><label for="gn">Your name</label></div>
-<div class="fld"><input id="gb" autocomplete="organization" placeholder=" "><label for="gb">Business name (optional)</label></div>
-<fieldset><legend>What do you need?</legend><div class="chips" id="chips">
-<button type="button" aria-pressed="false">Website</button><button type="button" aria-pressed="false">Website redesign</button><button type="button" aria-pressed="false">AI assistant</button><button type="button" aria-pressed="false">CRM system</button><button type="button" aria-pressed="false">Custom software</button><button type="button" aria-pressed="false">Brand identity</button></div></fieldset>
-<div class="fld"><textarea id="gd" required placeholder=" " rows="4"></textarea><label for="gd">Tell us about your project</label></div>
-<p class="err" id="ge" role="alert"></p>
-<button class="btn send" type="submit">Send on WhatsApp →</button>
-<div class="done" id="gok" hidden><b>Almost there ✓</b><p>WhatsApp has opened with your message. Just tap send.</p><a class="btn b-night" id="glink" target="_blank" rel="noopener noreferrer" href="#">Open WhatsApp again</a></div>
-</form>
+<div class="wz" id="wz" data-cfg='{&quot;wa&quot;: &quot;971558724533&quot;, &quot;email&quot;: &quot;dealosdubai@gmail.com&quot;, &quot;title&quot;: &quot;New project request \u00b7 DealOS&quot;, &quot;sendLabel&quot;: &quot;Send on WhatsApp \u2192&quot;, &quot;fields&quot;: [[&quot;need&quot;, &quot;Needs&quot;], [&quot;industry&quot;, &quot;Industry&quot;], [&quot;budget&quot;, &quot;Budget&quot;], [&quot;timeline&quot;, &quot;Timeline&quot;], [&quot;details&quot;, &quot;Details&quot;]], &quot;icons&quot;: {&quot;Needs&quot;: &quot;\ud83d\udee0&quot;, &quot;Industry&quot;: &quot;\ud83c\udff7&quot;, &quot;Budget&quot;: &quot;\ud83d\udcb0&quot;, &quot;Timeline&quot;: &quot;\u23f1&quot;, &quot;Details&quot;: &quot;\ud83d\udcdd&quot;}}'>
+<div class="wz-top"><button type="button" class="wz-back" aria-label="Back">←</button><div class="wz-bar"><i></i></div><span class="wz-n"></span></div>
+<div class="wz-step" data-k="need" data-t="multi"><h3 class="wz-q">What can we build for you?</h3><p class="wz-h">Pick everything that fits.</p><div class="wz-opts"><button type="button" class="wz-opt" aria-pressed="false" data-v="New website"><span aria-hidden="true">🌐</span>New website</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Website redesign"><span aria-hidden="true">✨</span>Website redesign</button><button type="button" class="wz-opt" aria-pressed="false" data-v="AI assistant / chatbot"><span aria-hidden="true">🤖</span>AI assistant / chatbot</button><button type="button" class="wz-opt" aria-pressed="false" data-v="CRM system"><span aria-hidden="true">📇</span>CRM system</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Custom software"><span aria-hidden="true">⚙️</span>Custom software</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Logo &amp; brand identity"><span aria-hidden="true">🎨</span>Logo &amp; brand identity</button><button type="button" class="wz-opt" aria-pressed="false" data-v="WhatsApp automation"><span aria-hidden="true">💬</span>WhatsApp automation</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Not sure yet"><span aria-hidden="true">🤔</span>Not sure yet</button></div></div>
+<div class="wz-step" data-k="industry" data-t="one"><h3 class="wz-q">What kind of business is it?</h3><p class="wz-h">This helps us show you the right examples.</p><div class="wz-opts"><button type="button" class="wz-opt" aria-pressed="false" data-v="Restaurant &amp; café"><span aria-hidden="true">🍽</span>Restaurant &amp; café</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Gym &amp; fitness"><span aria-hidden="true">🏋️</span>Gym &amp; fitness</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Real estate"><span aria-hidden="true">🏠</span>Real estate</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Clinic, salon &amp; beauty"><span aria-hidden="true">💅</span>Clinic, salon &amp; beauty</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Retail &amp; e-commerce"><span aria-hidden="true">🛍</span>Retail &amp; e-commerce</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Services &amp; consulting"><span aria-hidden="true">💼</span>Services &amp; consulting</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Corporate &amp; B2B"><span aria-hidden="true">🎁</span>Corporate &amp; B2B</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Something else"><span aria-hidden="true">➕</span>Something else</button></div></div>
+<div class="wz-step" data-k="budget" data-t="one"><h3 class="wz-q">What budget do you have in mind?</h3><p class="wz-h">A rough idea is fine. We'll suggest the best option for it.</p><div class="wz-opts"><button type="button" class="wz-opt" aria-pressed="false" data-v="Under AED 3,000"><span aria-hidden="true">🌱</span>Under AED 3,000</button><button type="button" class="wz-opt" aria-pressed="false" data-v="AED 3,000 – 7,500"><span aria-hidden="true">📈</span>AED 3,000 – 7,500</button><button type="button" class="wz-opt" aria-pressed="false" data-v="AED 7,500 – 15,000"><span aria-hidden="true">🚀</span>AED 7,500 – 15,000</button><button type="button" class="wz-opt" aria-pressed="false" data-v="AED 15,000+"><span aria-hidden="true">🏆</span>AED 15,000+</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Not sure, advise me"><span aria-hidden="true">🤷</span>Not sure, advise me</button></div></div>
+<div class="wz-step" data-k="timeline" data-t="one"><h3 class="wz-q">When would you like to go live?</h3><p class="wz-h"></p><div class="wz-opts"><button type="button" class="wz-opt" aria-pressed="false" data-v="As soon as possible"><span aria-hidden="true">⚡</span>As soon as possible</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Within a month"><span aria-hidden="true">📅</span>Within a month</button><button type="button" class="wz-opt" aria-pressed="false" data-v="In 1–3 months"><span aria-hidden="true">🗓</span>In 1–3 months</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Just exploring"><span aria-hidden="true">👀</span>Just exploring</button></div></div>
+<div class="wz-step" data-k="details" data-t="text" data-opt><h3 class="wz-q">Anything else we should know?</h3><p class="wz-h">Optional. Tap a suggestion or write your own.</p><div class="wz-tips"><button type="button">I already have a website</button><button type="button">I need English &amp; Arabic</button><button type="button">I need online bookings</button><button type="button">I need online payments</button><button type="button">I have a logo and brand colours</button><button type="button">I need help with content and photos</button></div><div class="fld"><textarea rows="4" placeholder=" " id="wz-d"></textarea><label for="wz-d">A few words about your project</label></div></div>
+<div class="wz-step" data-k="contact" data-t="contact"><h3 class="wz-q">Where can we reach you?</h3><p class="wz-h">So we can send you ideas and a quote.</p>
+<div class="fld"><input name="name" id="wz-n" autocomplete="name" placeholder=" " required><label for="wz-n">Your name</label></div>
+<div class="fld"><input name="biz" id="wz-b" autocomplete="organization" placeholder=" "><label for="wz-b">Business name (optional)</label></div>
+<div class="wz-row"><div class="fld"><input name="email" id="wz-e" type="email" inputmode="email" autocomplete="email" placeholder=" " required><label for="wz-e">Email</label></div>
+<div class="fld"><input name="wa" id="wz-w" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " value="+971 " data-def="+971 " required><label for="wz-w">WhatsApp number</label></div></div></div>
+<div class="wz-step" data-t="review"><h3 class="wz-q">All good?</h3><p class="wz-h">Check your request. Tapping send opens WhatsApp with everything filled in.</p><div class="wz-sum"></div></div>
+<div class="wz-step wz-done" data-t="done"><div class="wz-ok">✓</div><h3 class="wz-q">Your request is ready</h3><p class="wz-h" style="margin:0;max-width:36ch">WhatsApp has opened with your request. Just tap <b>send</b> there and we'll reply the same day.</p><span class="wz-ref"></span>
+<div class="wz-alt"><a class="wz-again" target="_blank" rel="noopener noreferrer" href="#">Open WhatsApp again</a><a class="wz-mail" href="#">Send by email instead</a></div><button type="button" class="wz-skip wz-new">Start a new request</button></div>
+<p class="wz-err" role="alert"></p><div class="wz-foot"><button type="button" class="wz-skip">Skip</button><button type="button" class="wz-next">Continue →</button></div></div>
 </div>
 </div></section>
 
@@ -392,14 +435,64 @@ addEventListener('resize',()=>cards.forEach(setEnd));
 const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('play',e.isIntersecting)),{threshold:.25});cards.forEach(c=>pio.observe(c));
 // headings drift as you scroll
 const hs=$$('.band h2,.ptile h2');addEventListener('scroll',()=>{const vh=innerHeight;hs.forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=(r.top-vh*.5)/vh;e.style.transform=`translateX(${(p*-40).toFixed(1)}px)`})},{passive:true});
-// contact form -> WhatsApp
-const chips=$$('#chips button');chips.forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')));
-$('#gf').addEventListener('submit',ev=>{ev.preventDefault();
-const n=$('#gn').value.trim(),bz=$('#gb').value.trim(),dsc=$('#gd').value.trim(),sel=chips.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);
-const er=$('#ge');if(!n||!dsc){er.textContent='Please add your name and a few words about the project.';return}er.textContent='';
-const msg=`Hi DealOS, I'm ${n}${bz?` from ${bz}`:''}.${sel.length?`\nI need: ${sel.join(', ')}.`:''}\n${dsc}`;
-const url='https://wa.me/971558724533?text='+encodeURIComponent(msg);$('#glink').href=url;$('#gok').hidden=false;window.open(url,'_blank','noopener')});
+
 }
+</script>
+<script>
+// Step-by-step enquiry -> structured WhatsApp message
+(function(){
+const W=document.getElementById('wz');if(!W)return;
+const CFG=JSON.parse(W.dataset.cfg);
+const steps=[...W.querySelectorAll('.wz-step')],bar=W.querySelector('.wz-bar i'),num=W.querySelector('.wz-n'),back=W.querySelector('.wz-back'),next=W.querySelector('.wz-next'),skip=W.querySelector('.wz-foot .wz-skip'),err=W.querySelector('.wz-err'),foot=W.querySelector('.wz-foot');
+const ans={};let i=0;const last=steps.length-1; // last = done screen
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function val(st){const k=st.dataset.k,t=st.dataset.t;
+ if(t==='multi'||t==='one')return [...st.querySelectorAll('.wz-opt[aria-pressed=true]')].map(b=>b.dataset.v);
+ if(t==='text')return st.querySelector('textarea').value.trim();
+ if(t==='contact'){const o={};st.querySelectorAll('input').forEach(x=>o[x.name]=x.value.trim());return o}
+ return null}
+function ok(st){const t=st.dataset.t,v=val(st);
+ if(t==='multi'||t==='one')return v.length>0;
+ if(t==='text'||t==='review')return true;
+ if(t==='contact'){return !!(v.name&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)&&v.wa.replace(/\D/g,'').length>=8)}
+ return true}
+function sync(){const st=steps[i];next.disabled=!ok(st);}
+function show(n){steps[i].classList.remove('on');i=n;const st=steps[i];st.classList.add('on');err.textContent='';
+ const total=last;bar.style.width=(Math.min(i,total)/total*100)+'%';num.textContent=i<last?`${i+1} / ${total}`:'';
+ back.hidden=(i===0||i===last);foot.hidden=(i===last);
+ const t=st.dataset.t;skip.hidden=!st.hasAttribute('data-opt');
+ next.textContent=t==='review'?CFG.sendLabel:'Continue →';next.classList.toggle('wz-send',t==='review');
+ if(t==='review')renderReview();sync();
+ const f=st.querySelector('input,textarea');if(f&&matchMedia('(min-width:700px)').matches)setTimeout(()=>f.focus({preventScroll:true}),60);
+ if(W.getBoundingClientRect().top<0)W.scrollIntoView({behavior:'smooth',block:'start'})}
+function collect(){steps.forEach(st=>{if(st.dataset.k)ans[st.dataset.k]=val(st)})}
+const L=v=>Array.isArray(v)?v.join(', '):v;
+function rows(){collect();const c=ans.contact||{};const r=[];
+ CFG.fields.forEach(([k,label])=>{const v=L(ans[k]);if(v)r.push([label,v])});
+ return {c,r}}
+function renderReview(){const {c,r}=rows();W.querySelector('.wz-sum').innerHTML=
+ [['Name',c.name],['Business',c.biz],['Email',c.email],['WhatsApp',c.wa],...r].filter(x=>x[1]).map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}
+function message(ref){const {c,r}=rows();const ln=['*'+CFG.title+'*','Ref: '+ref,'━━━━━━━━━━━━',
+ '👤 *Name:* '+c.name];if(c.biz)ln.push('🏢 *Business:* '+c.biz);ln.push('📧 *Email:* '+c.email,'📱 *WhatsApp:* '+c.wa,'━━━━━━━━━━━━');
+ r.forEach(([a,b])=>ln.push((CFG.icons[a]||'•')+' *'+a+':* '+b));ln.push('━━━━━━━━━━━━','Sent from '+location.hostname.replace(/^www\./,''));return ln.join('\n')}
+W.addEventListener('click',e=>{const b=e.target.closest('.wz-opt');if(b){const st=b.closest('.wz-step');
+ if(st.dataset.t==='one'){st.querySelectorAll('.wz-opt').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');sync();setTimeout(()=>{if(steps[i]===st)go()},220);return}
+ b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');sync();return}
+ const tp=e.target.closest('.wz-tips button');if(tp){const ta=tp.closest('.wz-step').querySelector('textarea');ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+tp.textContent;tp.remove();sync();ta.focus()}});
+W.addEventListener('input',sync);
+function go(){const st=steps[i];if(!ok(st)){err.textContent=st.dataset.t==='contact'?'Please add your name, a valid email and your WhatsApp number.':'Pick at least one option.';return}
+ if(st.dataset.t==='review'){send();return}show(i+1)}
+next.addEventListener('click',go);skip.addEventListener('click',()=>show(i+1));back.addEventListener('click',()=>show(i-1));
+W.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();go()}});
+function send(){const ref='DOS-'+Date.now().toString(36).slice(-5).toUpperCase();const msg=message(ref);
+ const wa='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg);
+ const mail='mailto:'+CFG.email+'?subject='+encodeURIComponent(CFG.title+' · '+ref)+'&body='+encodeURIComponent(msg.replace(/\*/g,''));
+ W.querySelector('.wz-ref').textContent=ref;W.querySelector('.wz-again').href=wa;W.querySelector('.wz-mail').href=mail;
+ window.open(wa,'_blank','noopener');show(last)}
+W.querySelector('.wz-new').addEventListener('click',()=>{W.querySelectorAll('.wz-opt').forEach(x=>x.setAttribute('aria-pressed','false'));W.querySelectorAll('input,textarea').forEach(x=>x.value=x.dataset.def||'');show(0)});
+show(0);
+const fab=document.querySelector('.fab');if(fab&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>fab.classList.toggle('away',e.isIntersecting)),{threshold:.25}).observe(W);
+})();
 </script>
 </body>
 </html>
