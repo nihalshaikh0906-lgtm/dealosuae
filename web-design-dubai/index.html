@@ -326,6 +326,49 @@ footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{heig
 .toast{width:min(230px,52%);padding:12px 14px}.toast b{font-size:17px}.toast small{font-size:12px}
 .crmv .toast:nth-of-type(1){top:-6%!important;right:-4%}.crmv .toast:nth-of-type(2){top:auto!important;bottom:-8%;left:-4%!important}.crmv .toast:nth-of-type(3){top:auto!important;bottom:-8%;right:-4%}
 @media(max-width:800px){.vs{grid-template-columns:1fr}.old2,.new2{aspect-ratio:4/3.6;font-size:clamp(10px,2.8vw,14px)}.new2 .h{font-size:clamp(24px,7vw,40px)}.crmv{margin:30px 0 50px}.crmv .toast:nth-of-type(3){display:none}}
+
+.hero .bot{position:relative;z-index:2}
+.ribbon{perspective:1400px;overflow:hidden;margin:clamp(10px,3vw,40px) 0 0;padding:30px 0 10px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.rt{display:flex;gap:clamp(14px,2vw,28px);width:max-content;transform:rotateX(14deg) rotateZ(-3deg);animation:rib 40s linear infinite}
+.ribbon:hover .rt{animation-play-state:paused}
+@keyframes rib{to{transform:rotateX(14deg) rotateZ(-3deg) translateX(-50%)}}
+.rc{margin:0;width:clamp(240px,26vw,420px);background:#fff;border:1.5px solid var(--k);box-shadow:0 30px 60px rgba(60,20,0,.18);transition:transform .4s}
+.rc:nth-child(odd){transform:translateY(18px)}.rc:hover{transform:translateY(-8px) scale(1.03)}
+.rb{display:flex;gap:5px;padding:8px 10px;border-bottom:1.5px solid var(--k);background:#ece5da}.rb i,.wbar i{width:8px;height:8px;border-radius:50%;background:#cfc4b6}
+.rc img{aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}
+.wg2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vw,36px)}
+.wk2{display:block;border:2px solid var(--k);background:#fff;transition:transform .4s,box-shadow .4s}.wk2:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(40,20,10,.15)}
+.wbar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#ece5da;border-bottom:2px solid var(--k);font:500 12px var(--S);color:var(--taupe)}.wbar span{margin-left:8px}
+.wk2 .fr{aspect-ratio:16/10;overflow:hidden;background:#eee}
+.wk2 .fr img{width:100%;transition:transform 7s cubic-bezier(.45,0,.2,1)}
+.wk2:hover .fr img,.wk2.play .fr img{transform:translateY(var(--ty,0))}
+.wk2 .meta{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-top:2px solid var(--k);gap:10px}
+.wk2 .meta b{display:block;font:800 clamp(20px,1.8vw,26px) var(--D);letter-spacing:-.03em;text-transform:uppercase}.wk2 .meta span{color:var(--taupe);font-size:14px}
+.wk2 .meta em{font:600 12px var(--S);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--o);white-space:nowrap}
+.crm2{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(28px,4vw,60px);align-items:center}
+.stage{position:relative;padding:20px 40px}
+.iph{position:relative;width:clamp(240px,21vw,310px);aspect-ratio:9/19.5;border-radius:54px;padding:11px;background:linear-gradient(145deg,#6d6862,#2b2826 40%,#8a847c 60%,#2b2826);box-shadow:0 0 0 2px #151311,0 60px 120px rgba(255,90,31,.25),0 40px 80px rgba(0,0,0,.6);animation:flt 6s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-14px) rotate(-1deg)}}
+.iph .di{position:absolute;top:22px;left:50%;width:30%;height:26px;margin-left:-15%;background:#000;border-radius:20px;z-index:2}
+.scr2{width:100%;height:100%;border-radius:44px;overflow:hidden;background:#fff}
+.scr2 img{width:100%;animation:sc 22s ease-in-out infinite alternate}
+@keyframes sc{0%,8%{transform:translateY(0)}100%{transform:translateY(calc(-100% + 620px))}}
+.stage .toast{position:absolute;width:210px;opacity:0}
+.stage .t1{top:14%;left:-30px}.stage .t2{bottom:16%;right:-30px}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.feat li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #2a2522}
+.feat li span{font:800 14px var(--D);color:var(--o);padding-top:4px}.feat b{font:800 20px var(--D);letter-spacing:-.02em;text-transform:uppercase}.feat p{margin:4px 0 0;color:#b9b0a7;font-size:15px}
+.team4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.team4 .mem{min-height:220px}.mem .mm{width:44px;height:auto;margin-bottom:auto}.mem:hover .mm{filter:brightness(0)}
+.cg{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.cl{position:sticky;top:100px}
+.cfacts{list-style:none;padding:0;margin:30px 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--k);border-bottom:2px solid var(--k)}
+.cfacts li{padding:16px 12px 16px 0}.cfacts b{display:block;font:800 clamp(20px,2vw,28px) var(--D);letter-spacing:-.03em;color:var(--o)}.cfacts span{font:600 11px var(--S);letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
+#contact .direct a{border-color:rgba(0,0,0,.2)}
+.cw .wz{border:2px solid var(--k);border-radius:0;box-shadow:12px 12px 0 var(--o);background:#fff}
+@media(max-width:1100px){.crm2{grid-template-columns:1fr 1fr}.feat{grid-column:1/-1;grid-template-columns:1fr 1fr;column-gap:30px}}
+@media(max-width:800px){.wg2,.cg,.crm2,.feat{grid-template-columns:1fr}.team4{grid-template-columns:1fr 1fr}.cl{position:static}.stage{justify-self:center;padding:10px 20px}.stage .t1{left:-20px}.stage .t2{right:-20px}.iph{width:min(250px,64vw)}.rc{width:62vw}.cw .wz{box-shadow:6px 6px 0 var(--o)}}
+@media(prefers-reduced-motion:reduce){.rt,.iph,.scr2 img{animation:none!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does a website cost in Dubai?","acceptedAnswer":{"@type":"Answer","text":"Our business websites start from AED 6,000 and larger custom builds go to AED 20,000+, depending on pages and features. Many Dubai agencies charge AED 10,000 or more for the same scope. Message us with what you need and we'll send a clear fixed quote."}},{"@type":"Question","name":"How long does it take to build a website?","acceptedAnswer":{"@type":"Answer","text":"Most business websites go live in about 14 days, depending on how quickly content and feedback come in."}},{"@type":"Question","name":"Do you build websites in Arabic?","acceptedAnswer":{"@type":"Answer","text":"Yes, we build English, Arabic and bilingual websites."}},{"@type":"Question","name":"Will my website show up on Google?","acceptedAnswer":{"@type":"Answer","text":"Every site we build comes with the technical SEO basics: fast loading, proper page titles and descriptions, structured data, a sitemap and Google Search Console set up."}},{"@type":"Question","name":"Can you redesign my existing website?","acceptedAnswer":{"@type":"Answer","text":"Yes. We can redesign your current site and move it over without losing your domain or email."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DealOS","item":"https://dealosuae.com/"},{"@type":"ListItem","position":2,"name":"Web Design &amp; Development in Dubai","item":"https://dealosuae.com/web-design-dubai/"}]}</script><style>
 .lp{padding:clamp(40px,7vw,90px) 0}.lp h1{font:700 clamp(44px,7vw,92px)/.96 var(--D,"Inter Display");letter-spacing:-.045em;margin:0;max-width:16ch}

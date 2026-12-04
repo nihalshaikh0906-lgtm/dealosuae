@@ -326,6 +326,49 @@ footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{heig
 .toast{width:min(230px,52%);padding:12px 14px}.toast b{font-size:17px}.toast small{font-size:12px}
 .crmv .toast:nth-of-type(1){top:-6%!important;right:-4%}.crmv .toast:nth-of-type(2){top:auto!important;bottom:-8%;left:-4%!important}.crmv .toast:nth-of-type(3){top:auto!important;bottom:-8%;right:-4%}
 @media(max-width:800px){.vs{grid-template-columns:1fr}.old2,.new2{aspect-ratio:4/3.6;font-size:clamp(10px,2.8vw,14px)}.new2 .h{font-size:clamp(24px,7vw,40px)}.crmv{margin:30px 0 50px}.crmv .toast:nth-of-type(3){display:none}}
+
+.hero .bot{position:relative;z-index:2}
+.ribbon{perspective:1400px;overflow:hidden;margin:clamp(10px,3vw,40px) 0 0;padding:30px 0 10px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.rt{display:flex;gap:clamp(14px,2vw,28px);width:max-content;transform:rotateX(14deg) rotateZ(-3deg);animation:rib 40s linear infinite}
+.ribbon:hover .rt{animation-play-state:paused}
+@keyframes rib2{to{transform:translateX(-50%)}}@keyframes rib{to{transform:rotateX(14deg) rotateZ(-3deg) translateX(-50%)}}
+.rc{margin:0;width:clamp(240px,26vw,420px);background:#fff;border:1.5px solid var(--k);box-shadow:0 30px 60px rgba(60,20,0,.18);transition:transform .4s}
+.rc:nth-child(odd){transform:translateY(18px)}.rc:hover{transform:translateY(-8px) scale(1.03)}
+.rb{display:flex;gap:5px;padding:8px 10px;border-bottom:1.5px solid var(--k);background:#ece5da}.rb i,.wbar i{width:8px;height:8px;border-radius:50%;background:#cfc4b6}
+.rc img{aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}
+.wg2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vw,36px)}
+.wk2{display:block;border:2px solid var(--k);background:#fff;transition:transform .4s,box-shadow .4s}.wk2:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(40,20,10,.15)}
+.wbar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#ece5da;border-bottom:2px solid var(--k);font:500 12px var(--S);color:var(--taupe)}.wbar span{margin-left:8px}
+.wk2 .fr{aspect-ratio:16/10;overflow:hidden;background:#eee}
+.wk2 .fr img{width:100%;transition:transform 7s cubic-bezier(.45,0,.2,1)}
+.wk2:hover .fr img,.wk2.play .fr img{transform:translateY(var(--ty,0))}
+.wk2 .meta{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-top:2px solid var(--k);gap:10px}
+.wk2 .meta b{display:block;font:800 clamp(20px,1.8vw,26px) var(--D);letter-spacing:-.03em;text-transform:uppercase}.wk2 .meta span{color:var(--taupe);font-size:14px}
+.wk2 .meta em{font:600 12px var(--S);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--o);white-space:nowrap}
+.crm2{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(28px,4vw,60px);align-items:center}
+.stage{position:relative;padding:20px 40px}
+.iph{position:relative;width:clamp(240px,21vw,310px);aspect-ratio:9/19.5;border-radius:54px;padding:11px;background:linear-gradient(145deg,#6d6862,#2b2826 40%,#8a847c 60%,#2b2826);box-shadow:0 0 0 2px #151311,0 60px 120px rgba(255,90,31,.25),0 40px 80px rgba(0,0,0,.6);animation:flt 6s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-14px) rotate(-1deg)}}
+.iph .di{position:absolute;top:22px;left:50%;width:30%;height:26px;margin-left:-15%;background:#000;border-radius:20px;z-index:2}
+.scr2{width:100%;height:100%;border-radius:44px;overflow:hidden;background:#fff}
+.scr2 img{width:100%;animation:sc 22s ease-in-out infinite alternate}
+@keyframes sc{0%,8%{transform:translateY(0)}100%{transform:translateY(calc(-100% + 620px))}}
+.stage .toast{position:absolute;width:210px;opacity:0}
+.stage .t1{top:14%;left:-30px}.stage .t2{bottom:16%;right:-30px}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.feat li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #2a2522}
+.feat li span{font:800 14px var(--D);color:var(--o);padding-top:4px}.feat b{font:800 20px var(--D);letter-spacing:-.02em;text-transform:uppercase}.feat p{margin:4px 0 0;color:#b9b0a7;font-size:15px}
+.team4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.team4 .mem{min-height:220px}.mem .mm{width:44px;height:auto;margin-bottom:auto}.mem:hover .mm{filter:brightness(0)}
+.cg{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.cl{position:sticky;top:100px}
+.cfacts{list-style:none;padding:0;margin:30px 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--k);border-bottom:2px solid var(--k)}
+.cfacts li{padding:16px 12px 16px 0}.cfacts b{display:block;font:800 clamp(20px,2vw,28px) var(--D);letter-spacing:-.03em;color:var(--o)}.cfacts span{font:600 11px var(--S);letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
+#contact .direct a{border-color:rgba(0,0,0,.2)}
+.cw .wz{border:2px solid var(--k);border-radius:0;box-shadow:12px 12px 0 var(--o);background:#fff}
+@media(max-width:1100px){.crm2{grid-template-columns:1fr 1fr}.feat{grid-column:1/-1;grid-template-columns:1fr 1fr;column-gap:30px}}
+@media(max-width:800px){.wg2,.cg,.crm2,.feat{grid-template-columns:1fr}.team4{grid-template-columns:1fr 1fr}.cl{position:static}.stage{justify-self:center;padding:10px 20px}.stage .t1{left:-20px}.stage .t2{right:-20px}.iph{width:min(250px,64vw)}.rc{width:64vw}.ribbon{perspective:none;padding:14px 0}.rt{transform:none;animation-name:rib2;animation-duration:30s}.rc:nth-child(odd){transform:none}.cw .wz{box-shadow:6px 6px 0 var(--o)}}
+@media(prefers-reduced-motion:reduce){.rt,.iph,.scr2 img{animation:none!important}}
 </style>
 </head>
 <body>
@@ -336,10 +379,7 @@ footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{heig
 <header class="hero">
  <div class="top"><span class="cap dm"><img src="img/mark.svg" alt="">Web studio · Dubai</span><span class="cap">Est. 2025</span></div>
  <h1 class="big" aria-label="DealOS"><span>D</span><span>E</span><span>A</span><span>L</span><span>O</span><span>S</span></h1>
- <div class="float" aria-hidden="true">
-  <div class="dev lap" data-k="18"><div class="sc"><img class="on" src="img/shot-lacrest.jpg" alt="" width="960" height="600"><img src="img/shot-gymcompass.jpg" alt="" width="960" height="600" loading="lazy"><img src="img/shot-fiorbox.jpg" alt="" width="960" height="600" loading="lazy"></div></div>
-  <div class="dev ph" data-k="34"><div class="sc"><img class="on" src="img/shot-gymcompass.jpg" alt="" width="960" height="600"><img src="img/shot-eleissawi.jpg" alt="" width="960" height="600" loading="lazy"><img src="img/shot-dealoscrm.jpg" alt="" width="960" height="600" loading="lazy"></div></div>
- </div>
+ <div class="ribbon" aria-hidden="true"><div class="rt"><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-lacrest.jpg" alt="" width="960" height="600"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-fiorbox.jpg" alt="" width="960" height="600"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-gymcompass.jpg" alt="" width="960" height="600"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-eleissawi.jpg" alt="" width="960" height="600" loading="lazy"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-dealoscrm.jpg" alt="" width="960" height="600" loading="lazy"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-lacrest.jpg" alt="" width="960" height="600" loading="lazy"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-fiorbox.jpg" alt="" width="960" height="600" loading="lazy"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-gymcompass.jpg" alt="" width="960" height="600" loading="lazy"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-eleissawi.jpg" alt="" width="960" height="600" loading="lazy"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-dealoscrm.jpg" alt="" width="960" height="600" loading="lazy"></figure></div></div>
  <div class="bot"><p class="sub"><b>Build with intent.</b> Websites, AI assistants and CRMs for businesses in Dubai and India. Fast, sharp and made to bring you customers.</p><a class="btn b-night" href="#contact">Start a project →</a></div>
 </header>
 <div class="mq" aria-hidden="true"><div><span>Websites</span><b>✦</b><span>AI Chatbots</span><b>✦</b><span>CRM</span><b>✦</b><span>WhatsApp Automation</span><b>✦</b><span>Branding</span><b>✦</b><span>Custom Software</span><b>✦</b><span>Websites</span><b>✦</b><span>AI Chatbots</span><b>✦</b><span>CRM</span><b>✦</b><span>WhatsApp Automation</span><b>✦</b><span>Branding</span><b>✦</b><span>Custom Software</span><b>✦</b></div></div>
@@ -394,24 +434,18 @@ footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{heig
 </section>
 
 <section class="sec" id="work"><div class="wrap">
- <div class="shead"><h2 class="h2 rv">Recent<br><span class="o">work.</span></h2><p class="lead rv d1">Hover (or tap) a project to scroll through the whole site.</p></div>
- <div class="wg">
-  <a class="wk rv" href="https://lacrest-website.lacrestwebsite.workers.dev/" target="_blank" rel="noopener noreferrer"><div class="fr"><img src="img/strip-lacrest.jpg" alt="La Crest website" loading="lazy"><span class="res">Luxury real estate</span></div><div class="meta"><b>La Crest</b><span>Website ↗</span></div></a>
-  <a class="wk rv d1" href="/fiorbox/" target="_blank" rel="noopener"><div class="fr"><img src="img/strip-fiorbox.jpg" alt="Fior Box website" loading="lazy"><span class="res">Corporate gifting</span></div><div class="meta"><b>Fior Box</b><span>Website ↗</span></div></a>
-  <a class="wk rv d2" href="https://www.thegymcompass.com" target="_blank" rel="noopener noreferrer"><div class="fr"><img src="img/strip-gymcompass.jpg" alt="The Gym Compass website" loading="lazy"><span class="res">32 updates · 8 days</span></div><div class="meta"><b>The Gym Compass</b><span>Platform ↗</span></div></a>
-  <a class="wk rv d3" href="https://eleissawi-translations.eleissawi-website.workers.dev" target="_blank" rel="noopener noreferrer"><div class="fr"><img src="img/strip-eleissawi.jpg" alt="Translation services website" loading="lazy"><span class="res">EN · AR</span></div><div class="meta"><b>Translation site</b><span>Website ↗</span></div></a>
- </div>
+ <div class="shead"><h2 class="h2 rv">Recent<br><span class="o">work.</span></h2><p class="lead rv d1">Four recent launches. Hover a project to scroll the whole site.</p></div>
+ <div class="wg2"><a class="wk2 rv" href="https://lacrest-website.lacrestwebsite.workers.dev/" target="_blank" rel="noopener noreferrer"><div class="wbar"><i></i><i></i><i></i><span>lacrest.ae</span></div><div class="fr"><img src="img/strip-lacrest.jpg" alt="La Crest website" loading="lazy"></div><div class="meta"><div><b>La Crest</b><span>Luxury real estate · Website</span></div><em>View ↗</em></div></a><a class="wk2 rv d1" href="/fiorbox/" target="_blank" rel="noopener"><div class="wbar"><i></i><i></i><i></i><span>fiorbox.com</span></div><div class="fr"><img src="img/strip-fiorbox.jpg" alt="Fior Box website" loading="lazy"></div><div class="meta"><div><b>Fior Box</b><span>Corporate merchandise · Website</span></div><em>View ↗</em></div></a><a class="wk2 rv" href="https://www.thegymcompass.com" target="_blank" rel="noopener noreferrer"><div class="wbar"><i></i><i></i><i></i><span>thegymcompass.com</span></div><div class="fr"><img src="img/strip-gymcompass.jpg" alt="The Gym Compass website" loading="lazy"></div><div class="meta"><div><b>The Gym Compass</b><span>Fitness platform · 32 updates in 8 days</span></div><em>View ↗</em></div></a><a class="wk2 rv d1" href="https://eleissawi-translations.eleissawi-website.workers.dev" target="_blank" rel="noopener noreferrer"><div class="wbar"><i></i><i></i><i></i><span>translations</span></div><div class="fr"><img src="img/strip-eleissawi.jpg" alt="Translation site website" loading="lazy"></div><div class="meta"><div><b>Translation site</b><span>Certified translation · EN / AR</span></div><em>View ↗</em></div></a></div>
 </div></section>
 
-<section class="sec dark" id="crm"><div class="wrap crmg">
- <div><span class="live cap"><i></i>Live product</span><h2 class="h2" style="margin-top:22px">DealOS<br><span class="o">CRM.</span></h2><p class="lead">Our own CRM for Dubai real-estate brokers and agencies. Built, launched and used every day.</p>
+<section class="sec dark" id="crm"><div class="wrap crm2">
+ <div class="ci"><span class="live cap"><i></i>Live product</span><h2 class="h2" style="margin-top:22px">DealOS<br><span class="o">CRM.</span></h2><p class="lead">Our own CRM for Dubai real-estate brokers and agencies. Built, launched and used every day.</p>
   <div class="cnts"><div><b data-n="41100" data-s="+">0</b><span>Units listed</span></div><div><b data-n="1210" data-s="+">0</b><span>Projects</span></div><div><b data-n="129" data-p="AED ">0</b><span>Per month</span></div></div>
-  <a class="btn b-org" href="https://dealos.ae" target="_blank" rel="noopener noreferrer">Open dealos.ae ↗</a></div>
- <div class="crmv rv"><img class="shot" src="img/dealoscrm.jpg" alt="The DealOS CRM dashboard" loading="lazy" width="1200" height="750">
-  <div class="toast" style="top:8%"><small>New lead · Instagram</small><b>2BR in JVC</b><span class="pill hot">Hot</span></div>
-  <div class="toast" style="top:42%;right:auto;left:-10px"><small>Follow-up sent</small><b>Viewing confirmed</b><span class="pill done">Booked</span></div>
-  <div class="toast" style="top:74%"><small>Deal closed</small><b>AED 1.8M · Marina</b><span class="pill warm">Commission</span></div>
- </div>
+  <a class="btn b-org" href="https://dealos.ae" target="_blank" rel="noopener noreferrer">Try dealos.ae free ↗</a></div>
+ <div class="stage"><div class="iph"><i class="di"></i><div class="scr2"><img src="img/strip-dealoscrm.jpg" alt="DealOS CRM on a phone" loading="lazy"></div></div>
+  <div class="toast t1"><small>New lead · Instagram</small><b>2BR in JVC</b><span class="pill hot">Hot</span></div>
+  <div class="toast t2"><small>Follow-up sent</small><b>Viewing confirmed</b><span class="pill done">Booked</span></div></div>
+ <ul class="feat"><li class="rv"><span>01</span><div><b>AI assistant</b><p>Ask “2BR in Marina under 2.5M” and get matching units with a ready WhatsApp reply.</p></div></li><li class="rv"><span>02</span><div><b>41,100+ units</b><p>Off-plan and ready stock from 1,210+ projects, updated every week.</p></div></li><li class="rv"><span>03</span><div><b>Auto follow-ups</b><p>Emails and reminders go out on time, in your name.</p></div></li><li class="rv"><span>04</span><div><b>Cost calculator</b><p>DLD 4%, trustee and commission, shown in the client's currency.</p></div></li><li class="rv"><span>05</span><div><b>Agency dashboard</b><p>Owners see every agent, lead and deal in one place.</p></div></li><li class="rv"><span>06</span><div><b>Verified brokers</b><p>Built in Dubai, for Dubai brokers. From AED 129 a month.</p></div></li></ul>
 </div></section>
 
 <section class="sec org"><div class="wrap">
@@ -424,18 +458,21 @@ footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{heig
  </div>
 </div></section>
 
-<section class="sec dark" id="team"><div class="wrap tc">
- <div><p class="kick dm"><img src="img/mark.svg" alt="">The people behind DealOS</p><h2 class="h2">Small team.<br><span class="o">Big output.</span></h2>
-  <div class="team">
-   <div class="mem"><span>T</span><h3>Tanvi</h3><small>CEO, Co-Founder &amp; Lead Developer</small></div>
-   <div class="mem"><span>N</span><h3>Nihal</h3><small>Director, Co-Founder &amp; Project Lead</small></div>
-   <div class="mem"><span>Y</span><h3>Yash</h3><small>Co-Founder &amp; Lead Manager</small></div>
-   <div class="mem"><span>F</span><h3>Faizan</h3><small>Head of Sales &amp; Marketing</small></div>
-  </div>
-  <div class="direct"><a href="https://wa.me/971558724533" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="mailto:dealosdubai@gmail.com">Email ↗</a><a href="https://www.instagram.com/getdealos" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>
+<section class="sec dark" id="team"><div class="wrap">
+ <div class="shead"><div><p class="kick dm"><img src="img/mark.svg" alt="">The people behind DealOS</p><h2 class="h2">Small team.<br><span class="o">Big output.</span></h2></div><p class="lead">Four people across Dubai and India. You talk to the people who build your project.</p></div>
+ <div class="team4">
+  <div class="mem rv"><img src="img/mark.svg" alt="" class="mm"><h3>Tanvi</h3><small>CEO, Co-Founder &amp; Lead Developer</small></div>
+  <div class="mem rv d1"><img src="img/mark.svg" alt="" class="mm"><h3>Nihal</h3><small>Director, Co-Founder &amp; Project Lead</small></div>
+  <div class="mem rv d2"><img src="img/mark.svg" alt="" class="mm"><h3>Yash</h3><small>Co-Founder &amp; Lead Manager</small></div>
+  <div class="mem rv d3"><img src="img/mark.svg" alt="" class="mm"><h3>Faizan</h3><small>Head of Sales &amp; Marketing</small></div>
  </div>
- <div id="contact"><h2 class="h2" style="font-size:clamp(44px,6vw,90px);margin-bottom:14px">Start a<br><span class="o">project.</span></h2><p class="lead" style="margin-bottom:22px">A few quick questions, about a minute. Your request lands on our WhatsApp and we reply the same day.</p>
-<div class="wz" id="wz" data-cfg='{&quot;wa&quot;: &quot;971558724533&quot;, &quot;email&quot;: &quot;dealosdubai@gmail.com&quot;, &quot;title&quot;: &quot;New project request \u00b7 DealOS&quot;, &quot;sendLabel&quot;: &quot;Send on WhatsApp \u2192&quot;, &quot;fields&quot;: [[&quot;need&quot;, &quot;Needs&quot;], [&quot;industry&quot;, &quot;Industry&quot;], [&quot;budget&quot;, &quot;Budget&quot;], [&quot;timeline&quot;, &quot;Timeline&quot;], [&quot;details&quot;, &quot;Details&quot;]], &quot;icons&quot;: {&quot;Needs&quot;: &quot;\ud83d\udee0&quot;, &quot;Industry&quot;: &quot;\ud83c\udff7&quot;, &quot;Budget&quot;: &quot;\ud83d\udcb0&quot;, &quot;Timeline&quot;: &quot;\u23f1&quot;, &quot;Details&quot;: &quot;\ud83d\udcdd&quot;}, &quot;prices&quot;: {&quot;New website&quot;: &quot;Website from AED 6,000&quot;, &quot;Website redesign&quot;: &quot;Redesign from AED 6,000&quot;, &quot;AI assistant / chatbot&quot;: &quot;AI chatbot from AED 7,500&quot;, &quot;CRM system&quot;: &quot;CRM from AED 15,000&quot;, &quot;Custom software&quot;: &quot;Custom software from AED 18,000&quot;, &quot;Logo &amp; brand identity&quot;: &quot;Branding from AED 6,000&quot;, &quot;WhatsApp automation&quot;: &quot;WhatsApp automation from AED 7,500&quot;}}'>
+</div></section>
+
+<section class="sec" id="contact"><div class="wrap cg">
+ <div class="cl"><p class="kick dm"><img src="img/mark.svg" alt="">Start a project</p><h2 class="h2">Let's build<br><span class="o">yours.</span></h2><p class="lead">A few quick questions, about a minute. Your request lands on our WhatsApp and we reply the same day.</p>
+  <ul class="cfacts"><li><b>14 days</b><span>Typical launch</span></li><li><b>AED 6,000</b><span>Websites from</span></li><li><b>Same day</b><span>Reply time</span></li></ul>
+  <div class="direct"><a href="https://wa.me/971558724533" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="mailto:dealosdubai@gmail.com">Email ↗</a><a href="https://www.instagram.com/getdealos" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></div>
+ <div class="cw"><div class="wz" id="wz" data-cfg='{&quot;wa&quot;: &quot;971558724533&quot;, &quot;email&quot;: &quot;dealosdubai@gmail.com&quot;, &quot;title&quot;: &quot;New project request \u00b7 DealOS&quot;, &quot;sendLabel&quot;: &quot;Send on WhatsApp \u2192&quot;, &quot;fields&quot;: [[&quot;need&quot;, &quot;Needs&quot;], [&quot;industry&quot;, &quot;Industry&quot;], [&quot;budget&quot;, &quot;Budget&quot;], [&quot;timeline&quot;, &quot;Timeline&quot;], [&quot;details&quot;, &quot;Details&quot;]], &quot;icons&quot;: {&quot;Needs&quot;: &quot;\ud83d\udee0&quot;, &quot;Industry&quot;: &quot;\ud83c\udff7&quot;, &quot;Budget&quot;: &quot;\ud83d\udcb0&quot;, &quot;Timeline&quot;: &quot;\u23f1&quot;, &quot;Details&quot;: &quot;\ud83d\udcdd&quot;}, &quot;prices&quot;: {&quot;New website&quot;: &quot;Website from AED 6,000&quot;, &quot;Website redesign&quot;: &quot;Redesign from AED 6,000&quot;, &quot;AI assistant / chatbot&quot;: &quot;AI chatbot from AED 7,500&quot;, &quot;CRM system&quot;: &quot;CRM from AED 15,000&quot;, &quot;Custom software&quot;: &quot;Custom software from AED 18,000&quot;, &quot;Logo &amp; brand identity&quot;: &quot;Branding from AED 6,000&quot;, &quot;WhatsApp automation&quot;: &quot;WhatsApp automation from AED 7,500&quot;}}'>
 <div class="wz-top"><button type="button" class="wz-back" aria-label="Back">←</button><div class="wz-bar"><i></i></div><span class="wz-n"></span></div>
 <div class="wz-step" data-k="need" data-t="multi"><h3 class="wz-q">What can we build for you?</h3><p class="wz-h">Pick everything that fits.</p><div class="wz-opts"><button type="button" class="wz-opt" aria-pressed="false" data-v="New website"><span aria-hidden="true">🌐</span>New website</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Website redesign"><span aria-hidden="true">✨</span>Website redesign</button><button type="button" class="wz-opt" aria-pressed="false" data-v="AI assistant / chatbot"><span aria-hidden="true">🤖</span>AI assistant / chatbot</button><button type="button" class="wz-opt" aria-pressed="false" data-v="CRM system"><span aria-hidden="true">📇</span>CRM system</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Custom software"><span aria-hidden="true">⚙️</span>Custom software</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Logo &amp; brand identity"><span aria-hidden="true">🎨</span>Logo &amp; brand identity</button><button type="button" class="wz-opt" aria-pressed="false" data-v="WhatsApp automation"><span aria-hidden="true">💬</span>WhatsApp automation</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Not sure yet"><span aria-hidden="true">🤔</span>Not sure yet</button></div></div>
 <div class="wz-step" data-k="industry" data-t="one"><h3 class="wz-q">What kind of business is it?</h3><p class="wz-h">This helps us show you the right examples.</p><div class="wz-opts"><button type="button" class="wz-opt" aria-pressed="false" data-v="Restaurant &amp; café"><span aria-hidden="true">🍽</span>Restaurant &amp; café</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Gym &amp; fitness"><span aria-hidden="true">🏋️</span>Gym &amp; fitness</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Real estate"><span aria-hidden="true">🏠</span>Real estate</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Clinic, salon &amp; beauty"><span aria-hidden="true">💅</span>Clinic, salon &amp; beauty</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Retail &amp; e-commerce"><span aria-hidden="true">🛍</span>Retail &amp; e-commerce</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Services &amp; consulting"><span aria-hidden="true">💼</span>Services &amp; consulting</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Corporate &amp; B2B"><span aria-hidden="true">🎁</span>Corporate &amp; B2B</button><button type="button" class="wz-opt" aria-pressed="false" data-v="Something else"><span aria-hidden="true">➕</span>Something else</button></div></div>
@@ -451,7 +488,7 @@ footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{heig
 <div class="wz-step wz-done" data-t="done"><div class="wz-ok">✓</div><h3 class="wz-q">Your request is ready</h3><p class="wz-h" style="margin:0;max-width:36ch">WhatsApp has opened with your request. Just tap <b>send</b> there and we'll reply the same day.</p><span class="wz-ref"></span>
 <div class="wz-alt"><a class="wz-again" target="_blank" rel="noopener noreferrer" href="#">Open WhatsApp again</a><a class="wz-mail" href="#">Send by email instead</a></div><button type="button" class="wz-skip wz-new">Start a new request</button></div>
 <p class="wz-err" role="alert"></p><div class="wz-foot"><button type="button" class="wz-skip">Skip</button><button type="button" class="wz-next">Continue →</button></div></div>
- </div>
+</div>
 </div></section>
 </main>
 <footer><div class="wrap"><div class="fr"><h2 class="fh">You dream it.<br><span class="o">We ship it.</span></h2><a class="btn b-org" href="#contact">Start your project →</a></div>
@@ -490,9 +527,9 @@ var fmt=function(el,v){var n=+el.dataset.n,s=el.dataset.f==='k'?Math.round(v/100
 var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var el=e.target,n=+el.dataset.n,t0=performance.now();if(rm){fmt(el,n);return}(function f(t){var p=Math.min(1,(t-t0)/1500);fmt(el,n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})},{threshold:.6});
 $$('[data-n]').forEach(function(el){fmt(el,0);cio.observe(el)});
 // toasts
-var ts=$$('.toast');if(ts.length)new IntersectionObserver(function(es){if(es[0].isIntersecting){ts.forEach(function(t,i){setTimeout(function(){t.classList.add('on')},400+i*700)})}},{threshold:.35}).observe($('.crmv'));
+var ts=$$('.toast');if(ts.length)new IntersectionObserver(function(es){if(es[0].isIntersecting){ts.forEach(function(t,i){setTimeout(function(){t.classList.add('on')},400+i*700)})}},{threshold:.35}).observe($('.stage'));
 // work hover scroll: compute travel distance
-var wks=$$('.wk'),setT=function(w){var im=w.querySelector('img'),fr=w.querySelector('.fr');if(!im.naturalWidth)return;var th=im.naturalHeight*fr.clientWidth/im.naturalWidth;im.style.setProperty('--ty',(-Math.max(0,th-fr.clientHeight))+'px')};
+var wks=$$('.wk,.wk2'),setT=function(w){var im=w.querySelector('img'),fr=w.querySelector('.fr');if(!im.naturalWidth)return;var th=im.naturalHeight*fr.clientWidth/im.naturalWidth;im.style.setProperty('--ty',(-Math.max(0,th-fr.clientHeight))+'px')};
 wks.forEach(function(w){var im=w.querySelector('img');im.complete?setT(w):im.addEventListener('load',function(){setT(w)});
  if(!fine){new IntersectionObserver(function(es){w.classList.toggle('play',es[0].isIntersecting)},{threshold:.6}).observe(w)}});
 // scroll-driven bits, one rAF per frame
