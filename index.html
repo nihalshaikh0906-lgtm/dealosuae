@@ -6,12 +6,14 @@
 <title>Web Design &amp; Development in Dubai | Websites, AI &amp; CRM · DealOS</title>
 <meta name="description" content="DealOS is a web design and development team in Dubai and India. Fast, beautiful websites, AI assistants, CRM systems and custom software for UAE businesses. Most sites live in about 14 days.">
 <meta name="theme-color" content="#f3eee6">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="DealOS · Websites, AI and software from Dubai">
 <meta property="og:description" content="A small team in Dubai and India building websites, AI assistants, CRMs and custom software.">
 <meta property="og:url" content="https://dealosuae.com/">
 <meta property="og:type" content="website">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S3F0KBQ3XT"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S3F0KBQ3XT');</script>
 <link rel="canonical" href="https://dealosuae.com/">
 <meta property="og:image" content="https://dealosuae.com/img/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -491,7 +493,7 @@ function send(){const ref='DOS-'+Date.now().toString(36).slice(-5).toUpperCase()
  const wa='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg);
  const mail='mailto:'+CFG.email+'?subject='+encodeURIComponent(CFG.title+' · '+ref)+'&body='+encodeURIComponent(msg.replace(/\*/g,''));
  W.querySelector('.wz-ref').textContent=ref;W.querySelector('.wz-again').href=wa;W.querySelector('.wz-mail').href=mail;
- window.open(wa,'_blank','noopener');show(last)}
+ window.open(wa,'_blank','noopener');if(window.gtag)gtag('event','generate_lead',{method:'whatsapp_enquiry'});show(last)}
 W.querySelector('.wz-new').addEventListener('click',()=>{W.querySelectorAll('.wz-opt').forEach(x=>x.setAttribute('aria-pressed','false'));W.querySelectorAll('input,textarea').forEach(x=>x.value=x.dataset.def||'');show(0)});
 show(0);
 const fab=document.querySelector('.fab');if(fab&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>fab.classList.toggle('away',e.isIntersecting)),{threshold:.25}).observe(W);
