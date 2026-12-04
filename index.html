@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Web Design &amp; Development in Dubai | Websites, AI &amp; CRM · DealOS</title>
 <meta name="description" content="DealOS is a web design and development team in Dubai and India. Fast, beautiful websites, AI assistants, CRM systems and custom software for UAE businesses. Most sites live in about 14 days.">
-<meta name="theme-color" content="#FF5A1F">
+<meta name="theme-color" content="#f3eee6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="DealOS · Websites, AI and software from Dubai">
@@ -35,7 +35,7 @@
 --cream:#F6F2EC;--paper:#FBF8F3;--night:#0B0B0B;--taupe:#5E5650;--red6:#B8140B;--D:"Inter Display",Inter,system-ui,sans-serif;--S:Inter,system-ui,sans-serif;--pad:clamp(20px,4vw,56px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:hidden}@supports(overflow:clip){html{overflow-x:clip}}
-body{margin:0;background:var(--w);color:var(--k);font:400 16px/1.55 var(--S);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:#f3eee6;color:var(--k);font:400 16px/1.55 var(--S);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 h1,h2,h3{margin:0}
 .H{font-family:var(--D);font-weight:800;letter-spacing:-.05em;line-height:.88;text-transform:uppercase}
@@ -151,7 +151,7 @@ html.seen #ld{display:none}
 /* trust + pinned */
 .trust{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
 .trust div{padding:26px 10px;text-align:center;border-left:1px solid var(--line)}.trust div:first-child{border-left:0}
-.pin{height:360vh;position:relative}
+.pin .st{padding-top:60px}.pin{height:280vh;position:relative}
 .pin .st{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .track{display:flex;gap:24px;padding:0 var(--pad);will-change:transform;margin-top:40px}
 .card{flex:none;width:clamp(280px,28vw,400px);height:clamp(380px,52vh,460px);padding:30px;background:var(--k2);color:var(--w);display:flex;flex-direction:column;position:relative;transition:background .3s}
@@ -278,15 +278,35 @@ footer .giant{font:800 clamp(100px,27vw,420px)/.78 var(--D);letter-spacing:-.065
 .wz .fld textarea{padding-top:28px}.fab.away{opacity:0;pointer-events:none;transform:translateY(20px)}.wz .wz-foot[hidden],.wz .wz-skip[hidden]{display:none}.wz .fld input:focus,.wz .fld textarea:focus{outline:none;border-color:var(--night);box-shadow:0 0 0 3px rgba(11,11,11,.08)}
 @media(prefers-reduced-motion:reduce){.wz-step,.wz-ok{animation:none}}
 .wz{min-height:500px}
+
+/* classic DealOS theme: cream, ink, ember-red gradient, oxblood + D mark */
+:root{--c:#f3eee6;--w:#fbf8f3}
+.dm{display:inline-flex;align-items:center;gap:10px}.dm img{width:22px;height:auto}
+#nav .lg{display:flex;align-items:center;gap:10px}#nav .lg img{width:34px;height:auto}
+#nav.solid{background:rgba(243,238,230,.92)}
+.hero{background:#f3eee6}
+.hero:before{content:"";position:absolute;right:-12%;top:-10%;width:70vw;aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,90,31,.28),transparent);pointer-events:none}
+.hero .big span:nth-child(n+5){background:linear-gradient(160deg,#ff9a4a,#ff5a1f 40%,#d7190e 75%,#8e0c06);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .bot{position:relative;z-index:4}
+.hero .bot .btn{box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.lap{top:40%}.ph{top:10%}
+.org{background:#3a0b0e;color:#f3eee6}.org .steps:before{background:linear-gradient(90deg,#ff9a4a,#d7190e)}.org .steps b{color:#ff5a1f}
+.ldm{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 10px);width:clamp(70px,12vw,160px);opacity:0;animation:fi .8s .4s forwards}@keyframes fi{to{opacity:1}}
+.card{overflow:hidden}.card .cm{position:absolute;right:-30px;top:-20px;width:150px;opacity:.12;transition:transform .6s,opacity .4s}.card:hover .cm{transform:rotate(-8deg) scale(1.08);opacity:.25}
+.card.hl .cm,.card.rd .cm{filter:brightness(0);opacity:.15}
+footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{height:.7em;width:auto;margin-bottom:.06em}
+.mem{position:relative;overflow:hidden}.mem:after{content:"";position:absolute;right:-24px;bottom:-24px;width:110px;height:100px;background:url(img/mark.svg) no-repeat center/contain;opacity:.08}
+@media(max-width:1000px){.hero .bot{background:#f3eee6;margin-top:0}}
+@media(max-width:700px){.hero:before{width:120vw}.card .cm{width:110px}}
 </style>
 </head>
 <body>
-<div id="ld" aria-hidden="true"><div class="t cap"><span>DealOS FZE LLC</span><span>Dubai · India</span></div><div class="w"><span>D</span><span style="animation-delay:.06s">E</span><span style="animation-delay:.12s">A</span><span style="animation-delay:.18s">L</span><span style="animation-delay:.24s">O</span><span style="animation-delay:.3s">S</span></div><div class="bar"></div></div>
+<div id="ld" aria-hidden="true"><img class="ldm" src="img/mark.svg" alt=""><div class="t cap"><span>DealOS FZE LLC</span><span>Dubai · India</span></div><div class="w"><span>D</span><span style="animation-delay:.06s">E</span><span style="animation-delay:.12s">A</span><span style="animation-delay:.18s">L</span><span style="animation-delay:.24s">O</span><span style="animation-delay:.3s">S</span></div><div class="bar"></div></div>
 <div class="tb">Websites · AI · CRM · Software <i>—</i> Built in Dubai, live in about 14 days</div>
-<nav id="nav"><div class="in"><a class="lg" href="/" aria-label="DealOS home">DEALOS<span class="o">.</span></a><div class="lnk"><a href="#build">Services</a><a href="#before">Before / After</a><a href="#work">Work</a><a href="#crm">CRM</a><a href="#team">Team</a></div><a class="cta" href="#contact">Start a project</a></div></nav>
+<nav id="nav"><div class="in"><a class="lg" href="/" aria-label="DealOS home"><img src="img/mark.svg" alt="" width="34" height="30">DEALOS</a><div class="lnk"><a href="#build">Services</a><a href="#before">Before / After</a><a href="#work">Work</a><a href="#crm">CRM</a><a href="#team">Team</a></div><a class="cta" href="#contact">Start a project</a></div></nav>
 <main>
 <header class="hero">
- <div class="top"><span class="cap">Web studio · Dubai</span><span class="cap">Est. 2025</span></div>
+ <div class="top"><span class="cap dm"><img src="img/mark.svg" alt="">Web studio · Dubai</span><span class="cap">Est. 2025</span></div>
  <h1 class="big" aria-label="DealOS"><span>D</span><span>E</span><span>A</span><span>L</span><span>O</span><span>S</span></h1>
  <div class="float" aria-hidden="true">
   <div class="dev lap" data-k="18"><div class="sc"><img class="on" src="img/shot-lacrest.jpg" alt="" width="960" height="600"><img src="img/shot-gymcompass.jpg" alt="" width="960" height="600" loading="lazy"><img src="img/shot-fiorbox.jpg" alt="" width="960" height="600" loading="lazy"></div></div>
@@ -320,7 +340,7 @@ footer .giant{font:800 clamp(100px,27vw,420px)/.78 var(--D);letter-spacing:-.065
 </div></section>
 
 <section class="sec" style="background:var(--c)"><div class="wrap stmt">
- <div><p class="kick">Built for businesses that hustle</p><h2 class="h2 words" id="words" style="font-size:clamp(40px,6vw,92px)">We build websites that <span>look</span> <span>sharp,</span> <span>load</span> <span>fast</span> and <span class="o">bring</span> <span class="o">you</span> <span class="o">customers.</span></h2>
+ <div><p class="kick dm"><img src="img/mark.svg" alt="">Built for businesses that hustle</p><h2 class="h2 words" id="words" style="font-size:clamp(40px,6vw,92px)">We build websites that <span>look</span> <span>sharp,</span> <span>load</span> <span>fast</span> and <span class="o">bring</span> <span class="o">you</span> <span class="o">customers.</span></h2>
  <div class="stats"><div><b data-n="32">32</b><span>Updates in 8 days</span></div><div><b data-n="23000" data-f="k">23k</b><span>Lines of code</span></div><div><b data-n="16">16</b><span>Test suites</span></div></div>
  <p class="lead" style="margin-top:20px">Real numbers from The Gym Compass build.</p></div>
  <div class="scr rv" id="scr"><span class="tag cap">The Gym Compass</span><img src="img/strip-gymcompass.jpg" alt="The Gym Compass website" loading="lazy"></div>
@@ -331,14 +351,14 @@ footer .giant{font:800 clamp(100px,27vw,420px)/.78 var(--D);letter-spacing:-.065
  <div class="pin" id="pin"><div class="st">
   <div class="wrap shead" style="margin-bottom:0"><h2 class="h2">Every<br><span class="o">service.</span></h2><p class="lead">One team for your website, automation and software. Starting prices, quoted to your project.</p></div>
   <div class="track" id="track">
-   <div class="card"><span class="n cap">01</span><h3>Websites</h3><p>Design, build and launch. Fast, mobile-first, SEO ready.</p><span class="pr cap">From AED 6,000</span></div>
-   <div class="card hl"><span class="n cap">02</span><h3>E-commerce</h3><p>Online shop with payments, stock and delivery.</p><span class="pr cap">From AED 12,000</span></div>
-   <div class="card"><span class="n cap">03</span><h3>Bookings</h3><p>Tables, classes or appointments booked online.</p><span class="pr cap">From AED 9,000</span></div>
-   <div class="card rd"><span class="n cap">04</span><h3>AI chatbot</h3><p>Answers questions and captures leads 24/7.</p><span class="pr cap">From AED 7,500</span></div>
-   <div class="card"><span class="n cap">05</span><h3>WhatsApp automation</h3><p>Instant replies, reminders and follow-ups.</p><span class="pr cap">From AED 7,500</span></div>
-   <div class="card hl"><span class="n cap">06</span><h3>CRM</h3><p>Leads, pipeline and team in one place.</p><span class="pr cap">From AED 15,000</span></div>
-   <div class="card"><span class="n cap">07</span><h3>Custom software</h3><p>Dashboards, portals and internal tools.</p><span class="pr cap">From AED 18,000</span></div>
-   <div class="card rd"><span class="n cap">08</span><h3>Branding &amp; SEO</h3><p>Logo, brand kit and getting found on Google.</p><span class="pr cap">From AED 6,000</span></div>
+   <div class="card"><img class="cm" src="img/mark.svg" alt=""><span class="n cap">01</span><h3>Websites</h3><p>Design, build and launch. Fast, mobile-first, SEO ready.</p><span class="pr cap">From AED 6,000</span></div>
+   <div class="card hl"><img class="cm" src="img/mark.svg" alt=""><span class="n cap">02</span><h3>E-commerce</h3><p>Online shop with payments, stock and delivery.</p><span class="pr cap">From AED 12,000</span></div>
+   <div class="card"><img class="cm" src="img/mark.svg" alt=""><span class="n cap">03</span><h3>Bookings</h3><p>Tables, classes or appointments booked online.</p><span class="pr cap">From AED 9,000</span></div>
+   <div class="card rd"><img class="cm" src="img/mark.svg" alt=""><span class="n cap">04</span><h3>AI chatbot</h3><p>Answers questions and captures leads 24/7.</p><span class="pr cap">From AED 7,500</span></div>
+   <div class="card"><img class="cm" src="img/mark.svg" alt=""><span class="n cap">05</span><h3>WhatsApp automation</h3><p>Instant replies, reminders and follow-ups.</p><span class="pr cap">From AED 7,500</span></div>
+   <div class="card hl"><img class="cm" src="img/mark.svg" alt=""><span class="n cap">06</span><h3>CRM</h3><p>Leads, pipeline and team in one place.</p><span class="pr cap">From AED 15,000</span></div>
+   <div class="card"><img class="cm" src="img/mark.svg" alt=""><span class="n cap">07</span><h3>Custom software</h3><p>Dashboards, portals and internal tools.</p><span class="pr cap">From AED 18,000</span></div>
+   <div class="card rd"><img class="cm" src="img/mark.svg" alt=""><span class="n cap">08</span><h3>Branding &amp; SEO</h3><p>Logo, brand kit and getting found on Google.</p><span class="pr cap">From AED 6,000</span></div>
   </div>
   <div class="prog"><i id="prog"></i></div>
  </div></div>
@@ -376,7 +396,7 @@ footer .giant{font:800 clamp(100px,27vw,420px)/.78 var(--D);letter-spacing:-.065
 </div></section>
 
 <section class="sec dark" id="team"><div class="wrap tc">
- <div><p class="kick">The people behind DealOS</p><h2 class="h2">Small team.<br><span class="o">Big output.</span></h2>
+ <div><p class="kick dm"><img src="img/mark.svg" alt="">The people behind DealOS</p><h2 class="h2">Small team.<br><span class="o">Big output.</span></h2>
   <div class="team">
    <div class="mem"><span>T</span><h3>Tanvi</h3><small>CEO, Co-Founder &amp; Lead Developer</small></div>
    <div class="mem"><span>N</span><h3>Nihal</h3><small>Director, Co-Founder &amp; Project Lead</small></div>
@@ -407,7 +427,7 @@ footer .giant{font:800 clamp(100px,27vw,420px)/.78 var(--D);letter-spacing:-.065
 </main>
 <footer><div class="wrap"><div class="fr"><h2 class="fh">You dream it.<br><span class="o">We ship it.</span></h2><a class="btn b-org" href="#contact">Start your project →</a></div>
  <div class="fl"><span>© 2026 DealOS FZE LLC · Dubai, UAE</span><a href="https://dealos.ae" target="_blank" rel="noopener noreferrer">DealOS CRM ↗</a><a href="https://www.instagram.com/getdealos" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="/web-design-dubai/">Web design Dubai</a><a href="/real-estate-crm-dubai/">Real estate CRM</a></div></div>
- <div class="giant" aria-hidden="true">DEALOS</div></footer>
+ <div class="giant" aria-hidden="true"><img src="img/mark.svg" alt="">DEALOS</div></footer>
 <a class="fab" href="https://wa.me/971558724533?text=Hi%20DealOS%2C%20I%27d%20like%20to%20start%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg>WhatsApp</a>
 
 <script>
