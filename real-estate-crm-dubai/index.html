@@ -331,7 +331,7 @@ footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{heig
 .ribbon{perspective:1400px;overflow:hidden;margin:clamp(10px,3vw,40px) 0 0;padding:30px 0 10px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .rt{display:flex;gap:clamp(14px,2vw,28px);width:max-content;transform:rotateX(14deg) rotateZ(-3deg);animation:rib 40s linear infinite}
 .ribbon:hover .rt{animation-play-state:paused}
-@keyframes rib{to{transform:rotateX(14deg) rotateZ(-3deg) translateX(-50%)}}
+@keyframes rib2{to{transform:translateX(-50%)}}@keyframes rib{to{transform:rotateX(14deg) rotateZ(-3deg) translateX(-50%)}}
 .rc{margin:0;width:clamp(240px,26vw,420px);background:#fff;border:1.5px solid var(--k);box-shadow:0 30px 60px rgba(60,20,0,.18);transition:transform .4s}
 .rc:nth-child(odd){transform:translateY(18px)}.rc:hover{transform:translateY(-8px) scale(1.03)}
 .rb{display:flex;gap:5px;padding:8px 10px;border-bottom:1.5px solid var(--k);background:#ece5da}.rb i,.wbar i{width:8px;height:8px;border-radius:50%;background:#cfc4b6}
@@ -367,8 +367,20 @@ footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{heig
 #contact .direct a{border-color:rgba(0,0,0,.2)}
 .cw .wz{border:2px solid var(--k);border-radius:0;box-shadow:12px 12px 0 var(--o);background:#fff}
 @media(max-width:1100px){.crm2{grid-template-columns:1fr 1fr}.feat{grid-column:1/-1;grid-template-columns:1fr 1fr;column-gap:30px}}
-@media(max-width:800px){.wg2,.cg,.crm2,.feat{grid-template-columns:1fr}.team4{grid-template-columns:1fr 1fr}.cl{position:static}.stage{justify-self:center;padding:10px 20px}.stage .t1{left:-20px}.stage .t2{right:-20px}.iph{width:min(250px,64vw)}.rc{width:62vw}.cw .wz{box-shadow:6px 6px 0 var(--o)}}
+@media(max-width:800px){.wg2,.cg,.crm2,.feat{grid-template-columns:1fr}.team4{grid-template-columns:1fr 1fr}.cl{position:static}.stage{justify-self:center;padding:10px 20px}.stage .t1{left:-20px}.stage .t2{right:-20px}.iph{width:min(250px,64vw)}.rc{width:64vw}.ribbon{perspective:none;padding:14px 0}.rt{transform:none;animation-name:rib2;animation-duration:30s}.rc:nth-child(odd){transform:none}.cw .wz{box-shadow:6px 6px 0 var(--o)}}
 @media(prefers-reduced-motion:reduce){.rt,.iph,.scr2 img{animation:none!important}}
+
+.kin{position:relative;display:flex;align-items:center;gap:.3em;padding:clamp(18px,3vw,40px) var(--pad) 0;font:800 clamp(40px,7.5vw,120px)/1 var(--D);letter-spacing:-.05em;text-transform:uppercase}
+.kl{color:var(--k)}
+.kw{height:1.05em;overflow:hidden;flex:none;min-width:max-content}
+.kr{display:flex;flex-direction:column;animation:kr 12s cubic-bezier(.7,0,.2,1) infinite}
+.kr span{height:1.05em;display:block;background:linear-gradient(120deg,#ff9a4a,#ff5a1f 45%,#d7190e);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+@keyframes kr{0%,13%{transform:translateY(0)}16.6%,30%{transform:translateY(-1.05em)}33.3%,46%{transform:translateY(-2.1em)}50%,63%{transform:translateY(-3.15em)}66.6%,80%{transform:translateY(-4.2em)}83.3%,96%{transform:translateY(-5.25em)}100%{transform:translateY(-6.3em)}}
+.kd{position:absolute;right:var(--pad);top:50%;width:clamp(70px,9vw,150px);height:auto;margin-top:-.4em;animation:kd 8s ease-in-out infinite;filter:drop-shadow(0 20px 40px rgba(215,25,14,.35))}
+@keyframes kd{50%{transform:translateY(-14px) rotate(-6deg) scale(1.05)}}
+@media(max-width:700px){.kin{flex-direction:column;align-items:flex-start;gap:0}.kd{top:auto;bottom:0;width:64px}}
+@media(prefers-reduced-motion:reduce){.kr,.kd{animation:none}}
+:root{--grad:linear-gradient(120deg,#ff9a4a,#ff5a1f 45%,#d7190e)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the best CRM for real estate agents in Dubai?","acceptedAnswer":{"@type":"Answer","text":"The best CRM is one your team actually uses. DealOS CRM is made for Dubai brokers, with WhatsApp, lead qualification and listings built in, so there's less to set up."}},{"@type":"Question","name":"Does DealOS CRM work with WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Yes. WhatsApp is built in so you can message leads and send listings from the CRM."}},{"@type":"Question","name":"Is DealOS CRM for agencies or single agents?","acceptedAnswer":{"@type":"Answer","text":"Both. It works for a solo broker and for agencies with several agents."}},{"@type":"Question","name":"Can you build a CRM for my business?","acceptedAnswer":{"@type":"Answer","text":"Yes. Besides DealOS CRM we build custom CRM systems for UAE businesses in any industry."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DealOS","item":"https://dealosuae.com/"},{"@type":"ListItem","position":2,"name":"Real Estate CRM for Dubai Brokers","item":"https://dealosuae.com/real-estate-crm-dubai/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DealOS CRM","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://dealos.ae","description":"CRM for real estate brokers and agencies in Dubai.","publisher":{"@type":"Organization","name":"DealOS","url":"https://dealosuae.com/"}}</script><style>
 .lp{padding:clamp(40px,7vw,90px) 0}.lp h1{font:700 clamp(44px,7vw,92px)/.96 var(--D,"Inter Display");letter-spacing:-.045em;margin:0;max-width:16ch}

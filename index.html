@@ -369,6 +369,18 @@ footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{heig
 @media(max-width:1100px){.crm2{grid-template-columns:1fr 1fr}.feat{grid-column:1/-1;grid-template-columns:1fr 1fr;column-gap:30px}}
 @media(max-width:800px){.wg2,.cg,.crm2,.feat{grid-template-columns:1fr}.team4{grid-template-columns:1fr 1fr}.cl{position:static}.stage{justify-self:center;padding:10px 20px}.stage .t1{left:-20px}.stage .t2{right:-20px}.iph{width:min(250px,64vw)}.rc{width:64vw}.ribbon{perspective:none;padding:14px 0}.rt{transform:none;animation-name:rib2;animation-duration:30s}.rc:nth-child(odd){transform:none}.cw .wz{box-shadow:6px 6px 0 var(--o)}}
 @media(prefers-reduced-motion:reduce){.rt,.iph,.scr2 img{animation:none!important}}
+
+.kin{position:relative;display:flex;align-items:center;gap:.3em;padding:clamp(18px,3vw,40px) var(--pad) 0;font:800 clamp(40px,7.5vw,120px)/1 var(--D);letter-spacing:-.05em;text-transform:uppercase}
+.kl{color:var(--k)}
+.kw{height:1.05em;overflow:hidden;flex:none;min-width:max-content}
+.kr{display:flex;flex-direction:column;animation:kr 12s cubic-bezier(.7,0,.2,1) infinite}
+.kr span{height:1.05em;display:block;background:linear-gradient(120deg,#ff9a4a,#ff5a1f 45%,#d7190e);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+@keyframes kr{0%,13%{transform:translateY(0)}16.6%,30%{transform:translateY(-1.05em)}33.3%,46%{transform:translateY(-2.1em)}50%,63%{transform:translateY(-3.15em)}66.6%,80%{transform:translateY(-4.2em)}83.3%,96%{transform:translateY(-5.25em)}100%{transform:translateY(-6.3em)}}
+.kd{position:absolute;right:var(--pad);top:50%;width:clamp(70px,9vw,150px);height:auto;margin-top:-.4em;animation:kd 8s ease-in-out infinite;filter:drop-shadow(0 20px 40px rgba(215,25,14,.35))}
+@keyframes kd{50%{transform:translateY(-14px) rotate(-6deg) scale(1.05)}}
+@media(max-width:700px){.kin{flex-direction:column;align-items:flex-start;gap:0}.kd{top:auto;bottom:0;width:64px}}
+@media(prefers-reduced-motion:reduce){.kr,.kd{animation:none}}
+:root{--grad:linear-gradient(120deg,#ff9a4a,#ff5a1f 45%,#d7190e)}
 </style>
 </head>
 <body>
@@ -379,7 +391,7 @@ footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{heig
 <header class="hero">
  <div class="top"><span class="cap dm"><img src="img/mark.svg" alt="">Web studio · Dubai</span><span class="cap">Est. 2025</span></div>
  <h1 class="big" aria-label="DealOS"><span>D</span><span>E</span><span>A</span><span>L</span><span>O</span><span>S</span></h1>
- <div class="ribbon" aria-hidden="true"><div class="rt"><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-lacrest.jpg" alt="" width="960" height="600"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-fiorbox.jpg" alt="" width="960" height="600"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-gymcompass.jpg" alt="" width="960" height="600"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-eleissawi.jpg" alt="" width="960" height="600" loading="lazy"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-dealoscrm.jpg" alt="" width="960" height="600" loading="lazy"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-lacrest.jpg" alt="" width="960" height="600" loading="lazy"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-fiorbox.jpg" alt="" width="960" height="600" loading="lazy"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-gymcompass.jpg" alt="" width="960" height="600" loading="lazy"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-eleissawi.jpg" alt="" width="960" height="600" loading="lazy"></figure><figure class="rc"><div class="rb"><i></i><i></i><i></i></div><img src="img/shot-dealoscrm.jpg" alt="" width="960" height="600" loading="lazy"></figure></div></div>
+ <div class="kin" aria-hidden="true"><div class="kl">We build</div><div class="kw"><div class="kr"><span>Websites</span><span>AI Chatbots</span><span>CRMs</span><span>Automations</span><span>Brands</span><span>Software</span><span>Websites</span></div></div><img class="kd" src="img/mark.svg" alt=""></div>
  <div class="bot"><p class="sub"><b>Build with intent.</b> Websites, AI assistants and CRMs for businesses in Dubai and India. Fast, sharp and made to bring you customers.</p><a class="btn b-night" href="#contact">Start a project →</a></div>
 </header>
 <div class="mq" aria-hidden="true"><div><span>Websites</span><b>✦</b><span>AI Chatbots</span><b>✦</b><span>CRM</span><b>✦</b><span>WhatsApp Automation</span><b>✦</b><span>Branding</span><b>✦</b><span>Custom Software</span><b>✦</b><span>Websites</span><b>✦</b><span>AI Chatbots</span><b>✦</b><span>CRM</span><b>✦</b><span>WhatsApp Automation</span><b>✦</b><span>Branding</span><b>✦</b><span>Custom Software</span><b>✦</b></div></div>
