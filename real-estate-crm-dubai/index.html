@@ -80,12 +80,12 @@ html.seen #ld{display:none}
 .ready .hero .big span{transform:none}
 .hero .big span:nth-child(2){transition-delay:.05s}.hero .big span:nth-child(3){transition-delay:.1s}.hero .big span:nth-child(4){transition-delay:.15s}.hero .big span:nth-child(5){transition-delay:.2s}.hero .big span:nth-child(6){transition-delay:.25s}
 .hero .bot{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px var(--pad) 44px;flex-wrap:wrap}
-.float{position:absolute;inset:0;pointer-events:none}
+.float{position:relative;height:clamp(300px,36vw,560px);pointer-events:none;margin-top:12px}
 .dev{position:absolute;will-change:transform;transition:transform .2s linear}
-.lap{left:44%;top:46%;width:clamp(260px,34vw,520px);aspect-ratio:16/10;background:var(--k);padding:10px;border-radius:14px;box-shadow:0 50px 90px rgba(60,10,0,.45)}
+.lap{left:20%;top:8%;width:clamp(260px,34vw,520px);aspect-ratio:16/10;background:var(--k);padding:10px;border-radius:14px;box-shadow:0 50px 90px rgba(60,10,0,.45)}
 .lap .sc,.ph .sc{width:100%;height:100%;overflow:hidden;border-radius:6px;position:relative;background:#222}
 .sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .9s}.sc img.on{opacity:1}
-.ph{left:70%;top:16%;width:clamp(140px,15vw,240px);aspect-ratio:9/19;background:var(--k);padding:8px;border-radius:30px;box-shadow:0 50px 90px rgba(60,10,0,.5)}
+.ph{left:62%;top:0;width:clamp(140px,15vw,240px);aspect-ratio:9/19;background:var(--k);padding:8px;border-radius:30px;box-shadow:0 50px 90px rgba(60,10,0,.5)}
 .ph .sc{border-radius:24px}
 .hero .sub{max-width:40ch;font:500 clamp(16px,1.4vw,19px)/1.5 var(--S)}
 /* marquee */
@@ -151,7 +151,7 @@ html.seen #ld{display:none}
 /* trust + pinned */
 .trust{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
 .trust div{padding:26px 10px;text-align:center;border-left:1px solid var(--line)}.trust div:first-child{border-left:0}
-.pin{height:280vh;position:relative}
+.pin .st{padding-top:60px}.pin{height:280vh;position:relative}
 .pin .st{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .track{display:flex;gap:24px;padding:0 var(--pad);will-change:transform;margin-top:40px}
 .card{flex:none;width:clamp(280px,28vw,400px);height:clamp(380px,52vh,460px);padding:30px;background:var(--k2);color:var(--w);display:flex;flex-direction:column;position:relative;transition:background .3s}
@@ -289,7 +289,7 @@ footer .giant{font:800 clamp(100px,27vw,420px)/.78 var(--D);letter-spacing:-.065
 .hero .big span:nth-child(n+5){background:linear-gradient(160deg,#ff9a4a,#ff5a1f 40%,#d7190e 75%,#8e0c06);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .bot{position:relative;z-index:4}
 .hero .bot .btn{box-shadow:0 14px 40px rgba(0,0,0,.25)}
-.lap{top:40%}.ph{top:10%}
+
 .org{background:#3a0b0e;color:#f3eee6}.org .steps:before{background:linear-gradient(90deg,#ff9a4a,#d7190e)}.org .steps b{color:#ff5a1f}
 .ldm{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 10px);width:clamp(70px,12vw,160px);opacity:0;animation:fi .8s .4s forwards}@keyframes fi{to{opacity:1}}
 .card{overflow:hidden}.card .cm{position:absolute;right:-30px;top:-20px;width:150px;opacity:.12;transition:transform .6s,opacity .4s}.card:hover .cm{transform:rotate(-8deg) scale(1.08);opacity:.25}
@@ -298,6 +298,7 @@ footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{heig
 .mem{position:relative;overflow:hidden}.mem:after{content:"";position:absolute;right:-24px;bottom:-24px;width:110px;height:100px;background:url(img/mark.svg) no-repeat center/contain;opacity:.08}
 @media(max-width:1000px){.hero .bot{background:#f3eee6;margin-top:0}}
 @media(max-width:700px){.hero:before{width:120vw}.card .cm{width:110px}}
+.card h3{font-size:clamp(28px,2.5vw,40px);overflow-wrap:break-word;hyphens:auto}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the best CRM for real estate agents in Dubai?","acceptedAnswer":{"@type":"Answer","text":"The best CRM is one your team actually uses. DealOS CRM is made for Dubai brokers, with WhatsApp, lead qualification and listings built in, so there's less to set up."}},{"@type":"Question","name":"Does DealOS CRM work with WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Yes. WhatsApp is built in so you can message leads and send listings from the CRM."}},{"@type":"Question","name":"Is DealOS CRM for agencies or single agents?","acceptedAnswer":{"@type":"Answer","text":"Both. It works for a solo broker and for agencies with several agents."}},{"@type":"Question","name":"Can you build a CRM for my business?","acceptedAnswer":{"@type":"Answer","text":"Yes. Besides DealOS CRM we build custom CRM systems for UAE businesses in any industry."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DealOS","item":"https://dealosuae.com/"},{"@type":"ListItem","position":2,"name":"Real Estate CRM for Dubai Brokers","item":"https://dealosuae.com/real-estate-crm-dubai/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DealOS CRM","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://dealos.ae","description":"CRM for real estate brokers and agencies in Dubai.","publisher":{"@type":"Organization","name":"DealOS","url":"https://dealosuae.com/"}}</script><style>
 .lp{padding:clamp(40px,7vw,90px) 0}.lp h1{font:700 clamp(44px,7vw,92px)/.96 var(--D,"Inter Display");letter-spacing:-.045em;margin:0;max-width:16ch}
