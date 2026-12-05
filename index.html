@@ -855,9 +855,13 @@ function rows(){collect();const c=ans.contact||{};const r=[];
  return {c,r}}
 function renderReview(){const {c,r}=rows();W.querySelector('.wz-sum').innerHTML=
  [['Name',c.name],['Business',c.biz],['Email',c.email],['WhatsApp',c.wa],...r].filter(x=>x[1]).map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}
-function message(ref){const {c,r}=rows();const ln=['*'+CFG.title+'*','Ref: '+ref,'------------',
- '*Name:* '+c.name];if(c.biz)ln.push('*Business:* '+c.biz);ln.push('*Email:* '+c.email,'*WhatsApp:* '+c.wa,'------------');
- r.forEach(([a,b])=>ln.push('*'+a+':* '+b));ln.push('------------','Sent from '+location.hostname.replace(/^www\./,''));return ln.join('\n')}
+function message(ref){const {c,r}=rows();const g=l=>{const x=r.find(y=>y[0]===l);return x?x[1]:''};
+ const dg=(c.wa||'').replace(/\D/g,'');const when=new Date().toLocaleString('en-GB',{timeZone:'Asia/Dubai',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+ const ln=['*'+CFG.title+'*','Ref: '+ref+'  |  '+when+' (Dubai)','','*CLIENT*','Name: '+c.name];
+ if(c.biz)ln.push('Business: '+c.biz);if(g('Industry'))ln.push('Industry: '+g('Industry'));
+ ln.push('','*HOW TO CONTACT*','WhatsApp: +'+dg,'Tap to chat: https://wa.me/'+dg,'Email: '+c.email,'','*PROJECT*');
+ ['Needs','Budget','Timeline','Details'].forEach(l=>{const v=g(l);if(v)ln.push(l+': '+v)});
+ ln.push('','Sent from '+location.hostname.replace(/^www\./,''));return ln.join('\n')}
 W.addEventListener('click',e=>{const b=e.target.closest('.wz-opt');if(b){const st=b.closest('.wz-step');
  if(st.dataset.t==='one'){st.querySelectorAll('.wz-opt').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');sync();setTimeout(()=>{if(steps[i]===st)go()},220);return}
  b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');sync();return}
