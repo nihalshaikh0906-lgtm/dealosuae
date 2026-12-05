@@ -522,6 +522,32 @@ footer{padding-bottom:0}footer .giant{margin-bottom:-.06em}
 .mini i{top:6px}
 .scr2{padding-top:44px;background:#0b0b0b!important}.scr2 .ms{border-radius:10px 10px 0 0;overflow:hidden}
 .iph .di{top:20px}
+
+/* packages: stagger, lift, glow */
+.pkg{perspective:1200px}
+.pk{position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.pk.rv{transform:translateY(60px) rotateX(8deg)}.pk.rv.in{transform:none}
+.pk:hover{transform:translateY(-10px)!important;box-shadow:0 30px 60px rgba(40,20,10,.18)}
+.pk.hot:hover{box-shadow:14px 14px 0 var(--o),0 30px 60px rgba(0,0,0,.25)}
+.pk:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,138,61,.18) 50%,transparent 60%);transform:translateX(-120%);transition:transform 1s}
+.pk:hover:before{transform:translateX(120%)}
+.pk.hot:after{content:"";position:absolute;inset:0;border:2px solid transparent;background:linear-gradient(90deg,#ff9a4a,#d7190e,#ff9a4a) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;background-size:200% 100%;animation:bord 3s linear infinite;pointer-events:none}
+@keyframes bord{to{background-position:200% 0}}
+.pk li{opacity:0;transform:translateX(-12px);transition:.5s}.pk.in li{opacity:1;transform:none}
+.pk.in li:nth-child(2){transition-delay:.1s}.pk.in li:nth-child(3){transition-delay:.2s}.pk.in li:nth-child(4){transition-delay:.3s}
+.pk li::marker{color:var(--o)}
+.pkn.note{border-left:3px solid var(--o);padding:10px 14px;background:#fff;color:var(--k);max-width:760px}
+/* service cards: lighter watermark, depth, hover */
+.card .cm{width:110px!important;right:22px!important;top:22px!important;opacity:.14!important;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.card{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;border-radius:4px}
+.card:hover{transform:translateY(-12px) rotate(-.6deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.card:hover .cm{transform:rotate(-12deg) scale(1.25);opacity:.3!important}
+.card .n{font:800 15px var(--D)}
+.card h3{transition:letter-spacing .5s}.card:hover h3{letter-spacing:-.02em}
+.card:after{content:"";position:absolute;left:30px;right:30px;bottom:22px;height:2px;background:currentColor;opacity:.25;transform:scaleX(0);transform-origin:left;transition:transform .6s}
+.card:hover:after{transform:scaleX(1)}
+.track .card{opacity:.55;transition:opacity .5s,transform .5s,box-shadow .5s}.track .card.vis{opacity:1}
+@media(max-width:700px){.track .card{opacity:1}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long did Translation services take?","acceptedAnswer":{"@type":"Answer","text":"Most of our websites go live in under a week once content is ready."}},{"@type":"Question","name":"What does a project like this cost?","acceptedAnswer":{"@type":"Answer","text":"Websites start from AED 6,000 with SEO included. We quote each project after a short call."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DealOS","item":"https://dealosuae.com/"},{"@type":"ListItem","position":2,"name":"Translation services","item":"https://dealosuae.com/work/translation-services/"}]}</script><style>
 .lp{padding:clamp(40px,7vw,90px) 0}.lp h1{font:700 clamp(44px,7vw,92px)/.96 var(--D,"Inter Display");letter-spacing:-.045em;margin:0;max-width:16ch}

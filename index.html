@@ -522,6 +522,32 @@ footer{padding-bottom:0}footer .giant{margin-bottom:-.06em}
 .mini i{top:6px}
 .scr2{padding-top:44px;background:#0b0b0b!important}.scr2 .ms{border-radius:10px 10px 0 0;overflow:hidden}
 .iph .di{top:20px}
+
+/* packages: stagger, lift, glow */
+.pkg{perspective:1200px}
+.pk{position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.pk.rv{transform:translateY(60px) rotateX(8deg)}.pk.rv.in{transform:none}
+.pk:hover{transform:translateY(-10px)!important;box-shadow:0 30px 60px rgba(40,20,10,.18)}
+.pk.hot:hover{box-shadow:14px 14px 0 var(--o),0 30px 60px rgba(0,0,0,.25)}
+.pk:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,138,61,.18) 50%,transparent 60%);transform:translateX(-120%);transition:transform 1s}
+.pk:hover:before{transform:translateX(120%)}
+.pk.hot:after{content:"";position:absolute;inset:0;border:2px solid transparent;background:linear-gradient(90deg,#ff9a4a,#d7190e,#ff9a4a) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;background-size:200% 100%;animation:bord 3s linear infinite;pointer-events:none}
+@keyframes bord{to{background-position:200% 0}}
+.pk li{opacity:0;transform:translateX(-12px);transition:.5s}.pk.in li{opacity:1;transform:none}
+.pk.in li:nth-child(2){transition-delay:.1s}.pk.in li:nth-child(3){transition-delay:.2s}.pk.in li:nth-child(4){transition-delay:.3s}
+.pk li::marker{color:var(--o)}
+.pkn.note{border-left:3px solid var(--o);padding:10px 14px;background:#fff;color:var(--k);max-width:760px}
+/* service cards: lighter watermark, depth, hover */
+.card .cm{width:110px!important;right:22px!important;top:22px!important;opacity:.14!important;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.card{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;border-radius:4px}
+.card:hover{transform:translateY(-12px) rotate(-.6deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.card:hover .cm{transform:rotate(-12deg) scale(1.25);opacity:.3!important}
+.card .n{font:800 15px var(--D)}
+.card h3{transition:letter-spacing .5s}.card:hover h3{letter-spacing:-.02em}
+.card:after{content:"";position:absolute;left:30px;right:30px;bottom:22px;height:2px;background:currentColor;opacity:.25;transform:scaleX(0);transform-origin:left;transition:transform .6s}
+.card:hover:after{transform:scaleX(1)}
+.track .card{opacity:.55;transition:opacity .5s,transform .5s,box-shadow .5s}.track .card.vis{opacity:1}
+@media(max-width:700px){.track .card{opacity:1}}
 </style>
 </head>
 <body>
@@ -596,10 +622,11 @@ footer{padding-bottom:0}footer .giant{margin-bottom:-.06em}
 <section class="sec" id="packages"><div class="wrap">
  <div class="shead"><h2 class="h2 rv">Pick a<br><span class="o">package.</span></h2><p class="lead rv d1">Starting prices. Every project is quoted after a short call, with no surprises later.</p></div>
  <div class="pkg">
-  <div class="pk rv"><span class="cap">Starter</span><small class="from">Starting from</small><b>AED 6,000+</b><p>For small businesses that need to look professional and get found.</p><ul><li>Up to 5 pages, mobile-first</li><li>SEO setup + Google Business profile</li><li>WhatsApp and call buttons</li><li>Live in under a week</li></ul><a class="btn b-night" href="#contact">Start with Starter</a></div>
-  <div class="pk hot rv d1"><span class="cap">Most popular · Business</span><small class="from">Starting from</small><b>AED 12,000+</b><p>For growing businesses that want enquiries and bookings online.</p><ul><li>Up to 12 pages + blog</li><li>Bookings or a simple online shop</li><li>AI chatbot or WhatsApp automation</li><li>Analytics + 3 months support</li></ul><a class="btn b-night" href="#contact">Choose Business</a></div>
-  <div class="pk rv d2"><span class="cap">Website + CRM</span><small class="from">Starting from</small><b>AED 20,000+</b><p>For teams that need the website and the system behind it.</p><ul><li>Everything in Business</li><li>Custom CRM for your leads and team</li><li>Automations and dashboards</li><li>Training and priority support</li></ul><a class="btn b-night" href="#contact">Talk to us</a></div>
+  <div class="pk rv"><span class="cap">Starter</span><small class="from">Starting from</small><b>AED 6,000+</b><p>For small businesses that need to look professional and get found.</p><ul><li>Up to 5 pages, mobile-first</li><li>SEO setup + Google Business profile</li><li>WhatsApp and call buttons</li><li>1 month support after launch</li></ul><a class="btn b-night" href="#contact">Start with Starter</a></div>
+  <div class="pk hot rv d1"><span class="cap">Most popular · Business</span><small class="from">Starting from</small><b>AED 12,000+</b><p>For growing businesses that want enquiries and bookings online.</p><ul><li>Up to 12 pages + blog</li><li>Bookings or a simple online shop</li><li>AI chatbot or WhatsApp automation</li><li>Analytics + 1 month support</li></ul><a class="btn b-night" href="#contact">Choose Business</a></div>
+  <div class="pk rv d2"><span class="cap">Website + CRM</span><small class="from">Starting from</small><b>AED 20,000+</b><p>For teams that need the website and the system behind it.</p><ul><li>Everything in Business</li><li>Custom CRM for your leads and team</li><li>Automations and dashboards</li><li>Training + 1 month priority support</li></ul><a class="btn b-night" href="#contact">Talk to us</a></div>
  </div>
+ <p class="pkn rv note">Every package includes 1 month of support after launch. Minor and major changes after the project is handed over are quoted and charged separately.</p>
  <p class="pkn rv">Not sure? <a class="ul" href="https://calendly.com/nihalshaikh0906" target="_blank" rel="noopener noreferrer">Book a free 15-minute call</a> or read <a class="ul" href="/website-cost-dubai/">how much a website costs in Dubai</a>.</p>
 </div></section>
 
@@ -779,5 +806,6 @@ show(0);
 <script>
 (function(){var sc=document.querySelector('.scr2'),im=sc&&sc.querySelector('img');if(!im)return;function f(){if(!im.naturalWidth)return;var h=im.naturalHeight*sc.clientWidth/im.naturalWidth;im.style.setProperty('--sh',(-Math.max(0,h-sc.clientHeight))+'px')}im.complete?f():im.addEventListener('load',f);addEventListener('resize',f)})();
 </script>
+<script>(function(){var c=[].slice.call(document.querySelectorAll('.track .card'));function f(){var W=innerWidth;c.forEach(function(e){var r=e.getBoundingClientRect();e.classList.toggle('vis',r.left<W*0.85&&r.right>W*0.1)})}addEventListener('scroll',f,{passive:true});f()})();</script>
 </body>
 </html>
