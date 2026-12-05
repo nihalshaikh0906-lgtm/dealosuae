@@ -291,7 +291,7 @@ footer .giant{font:800 clamp(100px,27vw,420px)/.78 var(--D);letter-spacing:-.065
 .hero .bot .btn{box-shadow:0 14px 40px rgba(0,0,0,.25)}
 
 .org{background:#3a0b0e;color:#f3eee6}.org .steps:before{background:linear-gradient(90deg,#ff9a4a,#d7190e)}.org .steps b{color:#ff5a1f}
-.ldm{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 10px);width:clamp(70px,12vw,160px);opacity:0;animation:fi .8s .4s forwards}@keyframes fi{to{opacity:1}}
+.ldm{position:absolute;left:var(--pad);top:calc(var(--pad) + 40px);width:clamp(54px,7vw,96px);opacity:0;animation:fi .8s .3s forwards}@keyframes fi{to{opacity:1}}
 .card{overflow:hidden}.card .cm{position:absolute;right:-30px;top:-20px;width:150px;opacity:.12;transition:transform .6s,opacity .4s}.card:hover .cm{transform:rotate(-8deg) scale(1.08);opacity:.25}
 .card.hl .cm,.card.rd .cm{filter:brightness(0);opacity:.15}
 footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{height:.7em;width:auto;margin-bottom:.06em}
@@ -394,6 +394,36 @@ footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{heig
 .words{line-height:.95!important}
 @media(max-width:700px){.kin{font-size:clamp(34px,10.5vw,52px)}.kd{display:none}#words{font-size:clamp(32px,9vw,46px)!important;line-height:1!important}}
 @media(max-width:700px){.hero:before{display:none}.hero{background:radial-gradient(120% 60% at 80% 20%,rgba(255,90,31,.18),transparent 60%),var(--c)}}
+
+.scr2 .ms{display:flex;flex-direction:column;animation:msl 16s cubic-bezier(.65,0,.35,1) infinite}
+.scr2 .ms img{width:100%;height:auto;flex:none;animation:none!important}
+@keyframes msl{0%,18%{transform:translateY(0)}25%,43%{transform:translateY(-25%)}50%,68%{transform:translateY(-50%)}75%,93%{transform:translateY(-75%)}100%{transform:translateY(0)}}
+.scr2{background:#fbf8f3}
+.tph{display:flex;align-items:flex-end;justify-content:center;gap:6%;background:radial-gradient(80% 90% at 50% 100%,rgba(255,90,31,.45),transparent 70%),#161311;padding-top:7%}
+.mini{position:relative;width:34%;aspect-ratio:9/18.5;border-radius:22px 22px 0 0;border:6px solid #2b2826;border-bottom:0;overflow:hidden;background:#fff;transform:translateY(8%);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mini.b{transform:translateY(22%)}.tile:hover .mini{transform:translateY(2%)}.tile:hover .mini.b{transform:translateY(12%)}
+.mini i{position:absolute;top:6px;left:50%;width:34%;height:12px;margin-left:-17%;background:#000;border-radius:10px;z-index:1}
+.mini img{width:100%;height:auto;transition:none}.tile:hover .tph img{transform:none}
+footer{padding-bottom:0}footer .giant{margin-bottom:-.06em}
+.fab.away{opacity:0;pointer-events:none;transform:translateY(20px)}
+@media(max-width:700px){.ldm{top:auto;bottom:calc(var(--pad) + 31vw)}}
+
+.new2{display:flex!important;flex-direction:column;position:relative;background:#0b0b0b}
+.new2 .nv{display:flex;align-items:center;gap:10px;padding:3% 5%;color:#fff;border-bottom:1px solid #222;font-size:.9em}
+.new2 .nv b{font:800 1.2em var(--D);letter-spacing:-.02em}.new2 .nv b span{color:var(--o)}
+.new2 .nl{margin-left:auto;color:#aaa}.new2 .nb{background:var(--o);color:#0b0b0b;font-weight:700;padding:.35em .8em}
+.new2 .site{flex:1}
+.new2 .ctas{display:flex;gap:.6em;position:relative;z-index:1;flex-wrap:wrap}.new2 .bk.g{background:transparent;color:#fff;border:1px solid #555}
+.new2 .rate{position:relative;z-index:1;color:#f5c26b;font-size:.85em;font-weight:600}
+.new2 .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;padding:4% 5%;background:#fbf8f3}
+.new2 .menu div{background:#fff;border:1px solid #ece3d8;padding:6%;display:flex;flex-direction:column;gap:.2em}
+.new2 .menu i{display:block;aspect-ratio:4/3;border-radius:6px;margin-bottom:.4em}
+.new2 .menu b{font-size:.85em}.new2 .menu span{color:var(--o);font-weight:700;font-size:.8em}
+.new2 .ping{position:absolute;right:4%;top:22%;display:flex;gap:.6em;align-items:center;background:#fff;color:#111;padding:.7em .9em;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.35);font-size:.8em;animation:pg 4s ease-in-out infinite}
+.new2 .ping small{display:block;color:#666}.new2 .pd{width:.7em;height:.7em;border-radius:50%;background:#22c55e;flex:none}
+@keyframes pg{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.new2 .site .h{font-size:clamp(22px,2.6vw,42px)}
+@media(max-width:800px){.new2 .ping{top:auto;bottom:34%}.new2 .nl{display:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the best CRM for real estate agents in Dubai?","acceptedAnswer":{"@type":"Answer","text":"The best CRM is one your team actually uses. DealOS CRM is made for Dubai brokers, with WhatsApp, lead qualification and listings built in, so there's less to set up."}},{"@type":"Question","name":"Does DealOS CRM work with WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Yes. WhatsApp is built in so you can message leads and send listings from the CRM."}},{"@type":"Question","name":"Is DealOS CRM for agencies or single agents?","acceptedAnswer":{"@type":"Answer","text":"Both. It works for a solo broker and for agencies with several agents."}},{"@type":"Question","name":"Can you build a CRM for my business?","acceptedAnswer":{"@type":"Answer","text":"Yes. Besides DealOS CRM we build custom CRM systems for UAE businesses in any industry."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DealOS","item":"https://dealosuae.com/"},{"@type":"ListItem","position":2,"name":"Real Estate CRM for Dubai Brokers","item":"https://dealosuae.com/real-estate-crm-dubai/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DealOS CRM","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://dealos.ae","description":"CRM for real estate brokers and agencies in Dubai.","publisher":{"@type":"Organization","name":"DealOS","url":"https://dealosuae.com/"}}</script><style>
 .lp{padding:clamp(40px,7vw,90px) 0}.lp h1{font:700 clamp(44px,7vw,92px)/.96 var(--D,"Inter Display");letter-spacing:-.045em;margin:0;max-width:16ch}

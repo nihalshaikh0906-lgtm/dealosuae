@@ -291,7 +291,7 @@ footer .giant{font:800 clamp(100px,27vw,420px)/.78 var(--D);letter-spacing:-.065
 .hero .bot .btn{box-shadow:0 14px 40px rgba(0,0,0,.25)}
 
 .org{background:#3a0b0e;color:#f3eee6}.org .steps:before{background:linear-gradient(90deg,#ff9a4a,#d7190e)}.org .steps b{color:#ff5a1f}
-.ldm{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 10px);width:clamp(70px,12vw,160px);opacity:0;animation:fi .8s .4s forwards}@keyframes fi{to{opacity:1}}
+.ldm{position:absolute;left:var(--pad);top:calc(var(--pad) + 40px);width:clamp(54px,7vw,96px);opacity:0;animation:fi .8s .3s forwards}@keyframes fi{to{opacity:1}}
 .card{overflow:hidden}.card .cm{position:absolute;right:-30px;top:-20px;width:150px;opacity:.12;transition:transform .6s,opacity .4s}.card:hover .cm{transform:rotate(-8deg) scale(1.08);opacity:.25}
 .card.hl .cm,.card.rd .cm{filter:brightness(0);opacity:.15}
 footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{height:.7em;width:auto;margin-bottom:.06em}
@@ -394,6 +394,36 @@ footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{heig
 .words{line-height:.95!important}
 @media(max-width:700px){.kin{font-size:clamp(34px,10.5vw,52px)}.kd{display:none}#words{font-size:clamp(32px,9vw,46px)!important;line-height:1!important}}
 @media(max-width:700px){.hero:before{display:none}.hero{background:radial-gradient(120% 60% at 80% 20%,rgba(255,90,31,.18),transparent 60%),var(--c)}}
+
+.scr2 .ms{display:flex;flex-direction:column;animation:msl 16s cubic-bezier(.65,0,.35,1) infinite}
+.scr2 .ms img{width:100%;height:auto;flex:none;animation:none!important}
+@keyframes msl{0%,18%{transform:translateY(0)}25%,43%{transform:translateY(-25%)}50%,68%{transform:translateY(-50%)}75%,93%{transform:translateY(-75%)}100%{transform:translateY(0)}}
+.scr2{background:#fbf8f3}
+.tph{display:flex;align-items:flex-end;justify-content:center;gap:6%;background:radial-gradient(80% 90% at 50% 100%,rgba(255,90,31,.45),transparent 70%),#161311;padding-top:7%}
+.mini{position:relative;width:34%;aspect-ratio:9/18.5;border-radius:22px 22px 0 0;border:6px solid #2b2826;border-bottom:0;overflow:hidden;background:#fff;transform:translateY(8%);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mini.b{transform:translateY(22%)}.tile:hover .mini{transform:translateY(2%)}.tile:hover .mini.b{transform:translateY(12%)}
+.mini i{position:absolute;top:6px;left:50%;width:34%;height:12px;margin-left:-17%;background:#000;border-radius:10px;z-index:1}
+.mini img{width:100%;height:auto;transition:none}.tile:hover .tph img{transform:none}
+footer{padding-bottom:0}footer .giant{margin-bottom:-.06em}
+.fab.away{opacity:0;pointer-events:none;transform:translateY(20px)}
+@media(max-width:700px){.ldm{top:auto;bottom:calc(var(--pad) + 31vw)}}
+
+.new2{display:flex!important;flex-direction:column;position:relative;background:#0b0b0b}
+.new2 .nv{display:flex;align-items:center;gap:10px;padding:3% 5%;color:#fff;border-bottom:1px solid #222;font-size:.9em}
+.new2 .nv b{font:800 1.2em var(--D);letter-spacing:-.02em}.new2 .nv b span{color:var(--o)}
+.new2 .nl{margin-left:auto;color:#aaa}.new2 .nb{background:var(--o);color:#0b0b0b;font-weight:700;padding:.35em .8em}
+.new2 .site{flex:1}
+.new2 .ctas{display:flex;gap:.6em;position:relative;z-index:1;flex-wrap:wrap}.new2 .bk.g{background:transparent;color:#fff;border:1px solid #555}
+.new2 .rate{position:relative;z-index:1;color:#f5c26b;font-size:.85em;font-weight:600}
+.new2 .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;padding:4% 5%;background:#fbf8f3}
+.new2 .menu div{background:#fff;border:1px solid #ece3d8;padding:6%;display:flex;flex-direction:column;gap:.2em}
+.new2 .menu i{display:block;aspect-ratio:4/3;border-radius:6px;margin-bottom:.4em}
+.new2 .menu b{font-size:.85em}.new2 .menu span{color:var(--o);font-weight:700;font-size:.8em}
+.new2 .ping{position:absolute;right:4%;top:22%;display:flex;gap:.6em;align-items:center;background:#fff;color:#111;padding:.7em .9em;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.35);font-size:.8em;animation:pg 4s ease-in-out infinite}
+.new2 .ping small{display:block;color:#666}.new2 .pd{width:.7em;height:.7em;border-radius:50%;background:#22c55e;flex:none}
+@keyframes pg{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.new2 .site .h{font-size:clamp(22px,2.6vw,42px)}
+@media(max-width:800px){.new2 .ping{top:auto;bottom:34%}.new2 .nl{display:none}}
 </style>
 </head>
 <body>
@@ -414,7 +444,7 @@ footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{heig
  <div class="tiles">
   <a class="tile rv" href="#work"><div class="im"><img src="img/shot-lacrest.jpg" alt="A website DealOS built" loading="lazy" width="960" height="600"></div><div class="row"><h3>Websites</h3><span class="cap o">From AED 6,000</span></div><p>Fast, beautiful sites that rank on Google and turn visitors into enquiries.</p></a>
   <a class="tile rv d1" href="#contact"><div class="im"><div class="chat"><div class="m">Hi! Do you have a table for 4 tonight?</div><div class="m me">Yes, 8:30 pm is free. Shall I book it?</div><div class="m">Perfect, book it 🙌</div></div></div><div class="row"><h3>AI Assistants</h3><span class="cap o">From AED 7,500</span></div><p>Answers customers on your site and WhatsApp, day and night.</p></a>
-  <a class="tile rv d2" href="#crm"><div class="im"><img src="img/shot-dealoscrm.jpg" alt="The DealOS CRM" loading="lazy" width="960" height="600"></div><div class="row"><h3>CRM &amp; Software</h3><span class="cap o">From AED 15,000</span></div><p>Every lead, follow-up and deal in one place your team actually uses.</p></a>
+  <a class="tile rv d2" href="#crm"><div class="im tph"><div class="mini"><i></i><img src="img/m1.jpg" alt="The DealOS CRM on a phone" loading="lazy" width="420" height="857"></div><div class="mini b"><i></i><img src="img/m2.jpg" alt="" loading="lazy" width="420" height="857"></div></div><div class="row"><h3>CRM &amp; Software</h3><span class="cap o">From AED 15,000</span></div><p>Every lead, follow-up and deal in one place your team actually uses.</p></a>
  </div>
 </div></section>
 
@@ -427,8 +457,11 @@ footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{heig
     <div class="xl"><div><span><b>Name</b></span><span><b>Phone</b></span><span><b>Status</b></span></div><div><span>Ahmed</span><span>050…</span><span>??</span></div><div><span>Sara</span><span>???</span><span>forgot</span></div><div><span>lead 3</span><span>—</span><span>lost</span></div><div><span>see WhatsApp</span><span>—</span><span>?</span></div></div></div>
     <p class="bl">Best viewed in Internet Explorer 6 · © 2009</p></div></figure>
   <figure class="win rv d1"><div class="wb"><i></i><i></i><i></i><span>grillz.ae</span><b class="tagb a">After DealOS</b></div>
-   <div class="new2"><div class="site"><span class="cap o">Grillz · Dubai Marina</span><div class="h">Smash burgers,<br><em>done right.</em></div><span class="bk">Book a table →</span></div>
-    <div class="crm"><div class="ch"><b class="cap">Leads today</b><b class="n">12</b></div><div class="ld">Ahmed K. · Party of 8<span class="pill hot">Hot</span></div><div class="ld">Sara M. · Catering<span class="pill warm">Follow up</span></div><div class="ld">Omar R. · Booking<span class="pill done">Booked</span></div></div></div></figure>
+   <div class="new2"><div class="nv"><b>GRILLZ<span>.</span></b><span class="nl">Menu · Book · Order</span><span class="nb">Book</span></div>
+    <div class="site"><span class="cap o">Dubai Marina · Open till 2am</span><div class="h">Smash burgers,<br><em>done right.</em></div><div class="ctas"><span class="bk">Book a table →</span><span class="bk g">Order online</span></div><div class="rate">★ 4.9 · 1,240 Google reviews</div></div>
+    <div class="menu"><div><i style="background:linear-gradient(135deg,#ffb36b,#c2410c)"></i><b>Double Smash</b><span>AED 48</span></div><div><i style="background:linear-gradient(135deg,#fde68a,#d97706)"></i><b>Truffle Fries</b><span>AED 26</span></div><div><i style="background:linear-gradient(135deg,#fca5a5,#b91c1c)"></i><b>Hot Honey</b><span>AED 52</span></div></div>
+    <div class="ping"><span class="pd"></span><div><b>New booking · Ahmed K.</b><small>Party of 8 · Tonight 9:30 · saved to CRM</small></div></div>
+   </div></figure>
  </div>
  <div class="bam"><div class="rv"><b class="cap r">Before</b><ul><li>Slow, outdated site nobody trusts</li><li>Leads lost in WhatsApp and Excel</li><li>No idea where customers come from</li></ul></div><div class="rv d1"><b class="cap o">After DealOS</b><ul><li>A fast site that ranks and converts</li><li>Every lead tracked, followed up, closed</li><li>Bookings and replies on autopilot</li></ul></div></div>
 </div></section>
@@ -467,7 +500,7 @@ footer .giant{display:flex;align-items:flex-end;gap:.04em}footer .giant img{heig
  <div class="ci"><span class="live cap"><i></i>Live product</span><h2 class="h2" style="margin-top:22px">DealOS<br><span class="o">CRM.</span></h2><p class="lead">Our own CRM for Dubai real-estate brokers and agencies. Built, launched and used every day.</p>
   <div class="cnts"><div><b data-n="41100" data-s="+">0</b><span>Units listed</span></div><div><b data-n="1210" data-s="+">0</b><span>Projects</span></div><div><b data-n="129" data-p="AED ">0</b><span>Per month</span></div></div>
   <a class="btn b-org" href="https://dealos.ae" target="_blank" rel="noopener noreferrer">Try dealos.ae free ↗</a></div>
- <div class="stage"><div class="iph"><i class="di"></i><div class="scr2"><img src="img/strip-dealoscrm.jpg" alt="DealOS CRM on a phone" loading="lazy"></div></div>
+ <div class="stage"><div class="iph"><i class="di"></i><div class="scr2"><div class="ms"><img src="img/m1.jpg" alt="DealOS CRM on a phone" width="420" height="857" loading="lazy"><img src="img/m2.jpg" alt="" width="420" height="857" loading="lazy"><img src="img/m3.jpg" alt="" width="420" height="857" loading="lazy"><img src="img/m4.jpg" alt="" width="420" height="857" loading="lazy"></div></div></div>
   <div class="toast t1"><small>New lead · Instagram</small><b>2BR in JVC</b><span class="pill hot">Hot</span></div>
   <div class="toast t2"><small>Follow-up sent</small><b>Viewing confirmed</b><span class="pill done">Booked</span></div></div>
  <ul class="feat"><li class="rv"><span>01</span><div><b>AI assistant</b><p>Ask “2BR in Marina under 2.5M” and get matching units with a ready WhatsApp reply.</p></div></li><li class="rv"><span>02</span><div><b>41,100+ units</b><p>Off-plan and ready stock from 1,210+ projects, updated every week.</p></div></li><li class="rv"><span>03</span><div><b>Auto follow-ups</b><p>Emails and reminders go out on time, in your name.</p></div></li><li class="rv"><span>04</span><div><b>Cost calculator</b><p>DLD 4%, trustee and commission, shown in the client's currency.</p></div></li><li class="rv"><span>05</span><div><b>Agency dashboard</b><p>Owners see every agent, lead and deal in one place.</p></div></li><li class="rv"><span>06</span><div><b>Verified brokers</b><p>Built in Dubai, for Dubai brokers. From AED 129 a month.</p></div></li></ul>
@@ -571,7 +604,7 @@ function frame(){tick=false;var y=scrollY,vh=innerHeight;
 }
 function sizePin(){if(pin)pin.style.height=innerWidth>700?(track.scrollWidth-innerWidth+innerHeight*1.1)+'px':''}sizePin();addEventListener('load',sizePin);addEventListener('resize',sizePin);addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){wks.forEach(setT);req()});req();
 // fab hides near the contact form
-var fab=$('.fab'),ct=$('#contact');if(fab&&ct)new IntersectionObserver(function(es){fab.classList.toggle('away',es[0].isIntersecting)},{threshold:.1}).observe(ct);
+var fab=$('.fab'),ft=$('footer'),ct=$('#contact'),vis=new Set();if(fab){var fo=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});fab.classList.toggle('away',vis.size>0)},{threshold:.05});if(ct)fo.observe(ct);if(ft)fo.observe(ft)}
 })();
 </script>
 <script>
@@ -627,7 +660,7 @@ function send(){const ref='DOS-'+Date.now().toString(36).slice(-5).toUpperCase()
  window.open(wa,'_blank','noopener');if(window.gtag)gtag('event','generate_lead',{method:'whatsapp_enquiry'});show(last)}
 W.querySelector('.wz-new').addEventListener('click',()=>{W.querySelectorAll('.wz-opt').forEach(x=>x.setAttribute('aria-pressed','false'));W.querySelectorAll('input,textarea').forEach(x=>x.value=x.dataset.def||'');show(0)});
 show(0);
-const fab=document.querySelector('.fab');if(fab&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>fab.classList.toggle('away',e.isIntersecting)),{threshold:.25}).observe(W);
+
 })();
 </script>
 <script>
