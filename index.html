@@ -891,5 +891,6 @@ function f(){var W=innerWidth;if(W<=700)return;var best=0,bd=9;c.forEach(functio
  if(g&&pin){var r=pin.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,pin.offsetHeight-innerHeight)));g.style.transform='translate3d('+(-p*55)+'%,-50%,0)'}}
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
 c.forEach(function(e){e.addEventListener('mousemove',function(ev){var r=e.getBoundingClientRect();e.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100)+'%');e.style.setProperty('--my',((ev.clientY-r.top)/r.height*100)+'%')})})})();</script>
+<script src="https://dealos.ae/ember.js" data-site="studio" defer></script>
 </body>
 </html>
