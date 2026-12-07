@@ -24,15 +24,15 @@
 /* hero */
 .hero2{min-height:100svh;padding:110px 0 40px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .hero2 .glow{position:absolute;width:90vmax;height:90vmax;left:30%;top:-30%;border-radius:50%;background:radial-gradient(circle,rgba(255,217,160,.9),rgba(232,88,42,.55) 35%,rgba(110,15,18,.25) 60%,transparent 70%);filter:blur(30px);animation:drift 16s ease-in-out infinite alternate}
-.giant{position:absolute;left:0;right:0;top:92px;text-align:center;font:900 clamp(90px,21vw,330px)/.8 'Inter Tight';letter-spacing:-.07em;color:#2A1810;white-space:nowrap;pointer-events:none}
+.giant{position:absolute;left:0;right:0;top:92px;text-align:center;font:900 clamp(80px,18.5vw,300px)/.8 'Inter Tight';letter-spacing:-.07em;color:#2A1810;white-space:nowrap;pointer-events:none}
 .giant span{display:inline-block;transform:translateY(105%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1) calc(var(--i)*60ms + 200ms)}body.ready .giant span{transform:none}
 .giant .o{color:transparent;-webkit-text-stroke:2px #2A1810}
-.horb{position:absolute;right:6%;top:44%;width:min(30vw,380px);opacity:.9}.horb svg{width:100%;animation:orbspin 30s linear infinite;overflow:visible}
+.horb{position:absolute;right:6%;top:44%;width:min(30vw,380px);opacity:.9}.horb svg{width:100%;overflow:visible;animation:sway 9s ease-in-out infinite}@keyframes sway{50%{transform:rotate(14deg) scale(1.05)}}
 .h2row{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
 .h2row h1{font:400 clamp(40px,5.4vw,78px)/1.02 Fraunces;letter-spacing:-.03em}.h2row h1 em{font-style:italic;color:#C2401A}
 .side{font-size:14px;color:#7A6658;line-height:1.5;text-transform:uppercase;letter-spacing:.14em;font-weight:600}
 .rot{background:#fff;border-radius:24px;padding:14px;box-shadow:0 30px 60px -30px rgba(42,24,16,.45);width:270px;justify-self:end;position:relative;overflow:hidden}
-.rot .slide{position:absolute;inset:14px;opacity:0;transition:opacity .8s}.rot .slide.on{position:relative;inset:auto;opacity:1}
+.rot{height:262px}.rot .slide{position:absolute;inset:14px;opacity:0;transition:opacity .6s;background:#fff}.rot .slide.on{opacity:1;z-index:1}
 .rot .pic2{height:170px;border-radius:16px;display:grid;place-items:center;overflow:hidden}.rot .pic2 img{max-width:70%;max-height:70%}
 .rot b{display:block;margin-top:12px;font:700 17px 'Inter Tight'}.rot small{color:#7A6658}
 .trust{display:flex;align-items:center;gap:14px;margin-top:26px;font-size:14px;color:#7A6658}.dots{display:flex}.dots i{width:34px;height:34px;border-radius:50%;border:3px solid #F5EFE6;margin-left:-10px;background:var(--c)}.dots i:first-child{margin:0}
