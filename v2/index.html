@@ -62,7 +62,9 @@ img{display:block;max-width:100%;height:auto}
 .sys text.on{fill:var(--c)}
 .sys .pkt{fill:var(--o)}
 /* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);mix-blend-mode:difference;color:#fff}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);color:var(--c);transition:color .4s}
+nav.lt{color:var(--k)}
+nav.lt a.cta{border-color:#0004}nav.lt a.cta:hover{background:var(--k);color:var(--c)}
 nav .logo{font:800 20px D;letter-spacing:-.04em}
 nav .logo b{color:var(--o)}
 nav a.cta{font:500 14px I;border:1px solid rgba(255,255,255,.5);padding:9px 18px;border-radius:99px;transition:background .3s,color .3s}
@@ -315,6 +317,7 @@ function onS(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight
   if(i!==cur){cur=i;steps.forEach(function(s,j){s.classList.toggle('on',j===i)});for(var k=0;k<3;k++){document.getElementById('n'+k).classList.toggle('on',k<=i);document.getElementById('t'+k).classList.toggle('on',k<=i)}sn.textContent='0'+(i+1)}
   var fb=fr.getBoundingClientRect(),q=Math.min(Math.max(1-(fb.top/innerHeight),0),1);fr.style.transform='rotateX('+(22-22*q)+'deg) scale('+(.9+.1*q)+')'}
 }
+var nv=document.querySelector('nav'),lt=document.querySelector('.proof');function navc(){nv.classList.toggle('lt',lt.getBoundingClientRect().top<40)}addEventListener('scroll',navc,{passive:true});
 addEventListener('scroll',function(){requestAnimationFrame(onS)},{passive:true});addEventListener('resize',function(){cur=-1;onS()});onS();
 
 })();
