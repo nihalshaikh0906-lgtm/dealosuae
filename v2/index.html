@@ -25,16 +25,42 @@ img{display:block;max-width:100%;height:auto}
 .grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lab{font:500 12px I;letter-spacing:.18em;text-transform:uppercase;color:var(--m)}
 
-/* loader */
-#ld{position:fixed;inset:0;z-index:99;background:var(--k);display:grid;place-items:center;transition:clip-path 1s var(--e) .1s;clip-path:inset(0 0 0 0)}
-#ld.out{clip-path:inset(0 0 100% 0)}
-#ld .w{font-size:clamp(44px,12vw,140px);display:flex;overflow:hidden}
-#ld .w span{display:inline-block;transform:translateY(110%);animation:up .9s var(--e) forwards}
-#ld .bar{position:absolute;left:50%;bottom:18%;width:min(220px,50vw);height:2px;background:#222;transform:translateX(-50%);overflow:hidden}
-#ld .bar i{position:absolute;inset:0;background:var(--g);transform:scaleX(0);transform-origin:left;animation:bar 1.6s var(--e) .2s forwards}
-@keyframes up{to{transform:none}}
-@keyframes bar{to{transform:scaleX(1)}}
-
+/* loader: system boot */
+#ld{position:fixed;inset:0;z-index:99;overflow:hidden;cursor:pointer}
+#ld>*:not(.sp){z-index:1;transition:opacity .4s}
+#ld.out>*:not(.sp){opacity:0;animation:none}
+#ld .gridbg{position:absolute;inset:-2px;background-image:linear-gradient(#ff5a1f14 1px,transparent 1px),linear-gradient(90deg,#ff5a1f14 1px,transparent 1px);background-size:56px 56px;opacity:0;animation:fadein .6s .1s forwards;mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 75%)}
+#ld .scan{position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(transparent,#ff5a1f33,transparent);animation:scan 1.6s .3s cubic-bezier(.6,0,.4,1) forwards}
+#ld .log{position:absolute;left:var(--pad);bottom:clamp(30px,8vh,70px);font:500 12px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--m);letter-spacing:.04em}
+#ld .log div{opacity:0}
+#ld .log b{color:var(--o);font-weight:500}
+#ld .log .ok{color:#4ade80}
+#ld .ctr{position:absolute;inset:0;display:grid;place-items:center}
+#ld .w{font-size:clamp(56px,14vw,170px);white-space:nowrap}
+#ld .pct{position:absolute;right:var(--pad);bottom:clamp(30px,8vh,70px);font:800 clamp(40px,7vw,90px) D;letter-spacing:-.04em;color:#1e1e1e}
+#ld .sp{position:absolute;left:0;right:0;height:50.5%;background:var(--k);transition:transform 1.2s cubic-bezier(.8,0,.15,1) .25s;z-index:0}
+#ld .sp.t{top:0;border-bottom:1px solid transparent}#ld .sp.b{bottom:0}
+#ld.out .sp.t{transform:translateY(-100%);border-color:var(--o)}#ld.out .sp.b{transform:translateY(100%)}
+#ld.out{pointer-events:none}
+@keyframes fadein{to{opacity:1}}
+@keyframes scan{to{top:100%}}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 2s .3s}
+.ready .hero canvas{opacity:1}
+.ticker{border-top:1px solid #1e1e1e;border-bottom:1px solid #1e1e1e;overflow:hidden;white-space:nowrap;padding:18px 0;font:500 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--m);text-transform:uppercase}
+.ticker div{display:inline-block;animation:tick 30s linear infinite}
+.ticker b{color:var(--o);font-weight:500;margin:0 22px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.fixd{font:500 clamp(13px,1vw,15px) ui-monospace,Menlo,monospace;color:#4ade80;margin-top:28px;opacity:0;transition:opacity .6s}
+.fixd.in{opacity:1}
+.sys{width:100%;max-width:560px;height:auto;overflow:visible}
+.sys .ln2{fill:none;stroke:#2a2a2a;stroke-width:2}
+.sys .lnA{fill:none;stroke:url(#gg);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1}
+.sys circle.nd{fill:var(--k);stroke:#333;stroke-width:2;transition:stroke .4s,fill .4s}
+.sys circle.nd.on{stroke:var(--o);fill:#1a0d07}
+.sys text{fill:var(--m);font:500 13px ui-monospace,Menlo,monospace;letter-spacing:.1em;transition:fill .4s}
+.sys text.on{fill:var(--c)}
+.sys .pkt{fill:var(--o)}
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);mix-blend-mode:difference;color:#fff}
 nav .logo{font:800 20px D;letter-spacing:-.04em}
@@ -45,6 +71,7 @@ nav a.cta:hover{background:#fff;color:#000}
 
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) clamp(40px,8vh,90px);position:relative;overflow:hidden}
+.hero>*{position:relative;z-index:1}.hero .orb,.hero canvas{position:absolute;z-index:0}
 .hero h1{font-size:clamp(46px,10.5vw,190px)}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.2s var(--e)}
@@ -75,6 +102,7 @@ nav a.cta:hover{background:#fff;color:#000}
 /* sticky steps */
 .how{height:300vh;position:relative}
 .how .st{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--pad);padding:0 var(--pad);overflow:hidden}
+.how .numwrap{display:flex;justify-content:center}
 .how .num{font-size:clamp(140px,26vw,420px);line-height:1;position:relative;height:1em;overflow:hidden}
 .how .num span{position:absolute;inset:0;transition:transform .9s var(--e),opacity .6s}
 .how .steps{position:relative;min-height:260px}
@@ -135,16 +163,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin
 .mask>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--e)}
 .mask.in>span{transform:none}
 
-/* cursor */
-.cur{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--o);pointer-events:none;z-index:98;transition:width .3s var(--e),height .3s var(--e),margin .3s var(--e),opacity .3s;mix-blend-mode:difference;opacity:0}
-.cur.big{width:60px;height:60px;margin:-30px 0 0 -30px}
-@media(hover:none){.cur{display:none}}
-
 /* tablet / phone */
 @media(max-width:860px){
  .how{height:auto}
  .how .st{position:relative;height:auto;display:block;padding:clamp(80px,12vh,120px) var(--pad)}
- .how .num,.how .rail,.how .dots{display:none}
+ .how .numwrap,.how .rail,.how .dots{display:none}
  .how .steps{min-height:0}
  .how .step{position:relative;opacity:1;transform:none;padding:34px 0;border-top:1px solid #222}
  .how .step .lab b{color:var(--o)}
@@ -167,20 +190,23 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin
 </style>
 </head>
 <body class="lock">
-<div id="ld"><div class="w D"><span>Deal</span><span class="grad" style="animation-delay:.12s">OS</span></div><div class="bar"><i></i></div></div>
+<div id="ld" aria-hidden="true"><div class="sp t"></div><div class="sp b"></div><div class="gridbg"></div><div class="scan"></div>
+<div class="ctr"><div class="w D" id="ldw">&nbsp;</div></div>
+<div class="log" id="log"><div>&gt; dealos.boot()</div><div>&gt; scanning business ......... <b>4 leaks found</b></div><div>&gt; building system ........... <span class="ok">done</span></div><div>&gt; welcome to <b>DealOS</b></div></div>
+<div class="pct" id="pct">00</div></div>
 <div class="prog" id="prog"></div>
-<div class="cur" id="cur"></div>
 
 <nav><a class="logo" href="#">Deal<b>OS</b></a><a class="cta" href="#talk">Let's talk</a></nav>
 
 <header class="hero">
- <div class="orb" id="orb"></div>
+ <div class="orb" id="orb"></div><canvas id="net"></canvas>
  <h1 class="D"><span class="ln"><span>We find</span></span><span class="ln"><span>what's broken.</span></span><span class="ln"><span class="grad">Then we fix it.</span></span></h1>
  <div class="sub">
   <p><span id="tw" class="type"></span></p>
   <div class="scr"><i></i>Scroll</div>
  </div>
 </header>
+<div class="ticker mono"><div>Websites<b>/</b>CRM systems<b>/</b>AI assistants<b>/</b>Automations<b>/</b>Lead engines<b>/</b>Dashboards<b>/</b>Websites<b>/</b>CRM systems<b>/</b>AI assistants<b>/</b>Automations<b>/</b>Lead engines<b>/</b>Dashboards<b>/</b>Websites<b>/</b>CRM systems<b>/</b>AI assistants<b>/</b>Automations<b>/</b>Lead engines<b>/</b>Dashboards<b>/</b>Websites<b>/</b>CRM systems<b>/</b>AI assistants<b>/</b>Automations<b>/</b>Lead engines<b>/</b>Dashboards<b>/</b></div></div>
 
 <section class="prob">
  <div class="lab rv">The usual problems</div>
@@ -190,12 +216,20 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin
   <li data-x>Spreadsheets.</li>
   <li data-x>Slow replies.</li>
  </ul>
+ <div class="fixd mono" data-x>✓ system.patch() applied, 4 problems resolved</div>
  <p class="after rv">Most businesses don't need more tools. They need <span class="grad">one system</span> that does the boring work for them.</p>
 </section>
 
 <section class="how" id="how">
  <div class="st">
-  <div class="num D"><span class="grad">01</span><span class="grad" style="transform:translateY(130%);opacity:0">02</span><span class="grad" style="transform:translateY(130%);opacity:0">03</span></div>
+  <div class="numwrap"><svg class="sys" viewBox="0 0 560 420" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#ff9a4a"/><stop offset=".5" stop-color="#ff5a1f"/><stop offset="1" stop-color="#d7190e"/></linearGradient></defs>
+<path class="ln2" d="M80 320 L280 100 L480 320 Z"/><path class="ln2" d="M80 320 L280 230 L480 320 M280 100 L280 230"/>
+<path class="lnA" id="pa" pathLength="1" d="M80 320 L280 100 L480 320"/>
+<circle class="nd" cx="280" cy="230" r="9"/>
+<circle class="nd" id="n0" cx="80" cy="320" r="26"/><circle class="nd" id="n1" cx="280" cy="100" r="26"/><circle class="nd" id="n2" cx="480" cy="320" r="26"/>
+<text id="t0" x="80" y="375" text-anchor="middle">ANALYSE</text><text id="t1" x="280" y="55" text-anchor="middle">BUILD</text><text id="t2" x="480" y="375" text-anchor="middle">RUN</text>
+<circle class="pkt" r="5"><animateMotion dur="4s" repeatCount="indefinite" path="M80 320 L280 230 L480 320 L280 100 Z"/></circle>
+</svg></div>
   <div class="steps">
    <div class="step on"><div class="lab"><b>01</b> · Analyse</div><h3 class="D">We study the problem.</h3><p>We sit with your team, map how work really flows, and find where time and money leak.</p></div>
    <div class="step"><div class="lab"><b>02</b> · Build</div><h3 class="D">We build the system.</h3><p>Websites, CRMs, AI assistants and automations, built around how you work. Live in weeks, not months.</p></div>
@@ -247,9 +281,16 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin
 (function(){
 var T="A Dubai systems studio. We analyse the problem first, then build websites, CRMs and AI that fix it.";
 var R=matchMedia('(prefers-reduced-motion:reduce)').matches,b=document.body,ld=document.getElementById('ld');
-function go(){ld.classList.add('out');b.classList.remove('lock');b.classList.add('ready');setTimeout(function(){ld.remove()},1300);type()}
+var CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/#*';
+function scramble(el,txt,dur,html){var t0=null;function f(t){if(!t0)t0=t;var k=Math.min((t-t0)/dur,1),n=Math.floor(txt.length*k),o=txt.slice(0,n);for(var i=n;i<txt.length;i++)o+=txt[i]==' '?' ':CH[Math.random()*CH.length|0];el.textContent=o;if(k<1)requestAnimationFrame(f);else if(html)el.innerHTML=html}requestAnimationFrame(f)}
+var done=0;function go(){if(done)return;done=1;ld.classList.add('out');b.classList.remove('lock');b.classList.add('ready');setTimeout(function(){ld.remove()},1600);type()}
+function boot(){var L=document.querySelectorAll('#log div'),pct=document.getElementById('pct'),w=document.getElementById('ldw');
+ L.forEach(function(d,i){setTimeout(function(){d.style.opacity=1},250+i*520)});
+ var t0=null;(function f(t){if(!t0)t0=t;var k=Math.min((t-t0)/2300,1);pct.textContent=('0'+Math.round(k*100)).slice(-3).replace(/^0(?=\d\d)/,'');if(k<1)requestAnimationFrame(f)})(performance.now());
+ setTimeout(function(){scramble(w,'DealOS',900,'Deal<span class="grad">OS</span>')},500);
+ setTimeout(go,2700);ld.addEventListener('click',go)}
 if(R){ld.remove();b.classList.remove('lock');b.classList.add('ready');document.getElementById('tw').textContent=T;}
-else setTimeout(go,1900);
+else boot();
 function type(){var el=document.getElementById('tw'),i=0;(function t(){el.textContent=T.slice(0,i++);if(i<=T.length)setTimeout(t,22)})()}
 
 // reveals
@@ -257,19 +298,25 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll('.rv,.mask,[data-x],[data-count]').forEach(function(el){io.observe(el)});
 function count(el){var n=+el.dataset.count,p=el.dataset.pre||'',s=el.dataset.suf||'',t0=null;function f(t){if(!t0)t0=t;var k=Math.min((t-t0)/1400,1);k=1-Math.pow(1-k,3);el.textContent=p+Math.round(n*k)+s;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 
+// network canvas
+(function(){var c=document.getElementById('net');if(!c||R)return;var x=c.getContext('2d'),P=[],W,H,d=Math.min(devicePixelRatio||1,2),vis=true;
+function sz(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);var n=Math.round(W*H/(W<700?14000:11000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,h:Math.random()<.12})}
+sz();addEventListener('resize',sz);new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(c);
+(function f(){requestAnimationFrame(f);if(!vis)return;x.clearRect(0,0,W,H);var D=W<700?90:130;
+for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+ for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,dd=dx*dx+dy*dy;if(dd<D*D){x.strokeStyle='rgba(255,90,31,'+(.22*(1-Math.sqrt(dd)/D))+')';x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
+ x.fillStyle=p.h?'#ff5a1f':'rgba(243,238,230,.35)';x.beginPath();x.arc(p.x,p.y,p.h?2.2:1.3,0,7);x.fill()}})()})();
 // scroll effects
-var prog=document.getElementById('prog'),orb=document.getElementById('orb'),how=document.getElementById('how'),steps=how.querySelectorAll('.step'),nums=how.querySelectorAll('.num span'),rail=document.getElementById('rail'),sn=document.getElementById('sn'),fr=document.getElementById('fr'),cur=-1;
+var prog=document.getElementById('prog'),orb=document.getElementById('orb'),how=document.getElementById('how'),steps=how.querySelectorAll('.step'),pa=document.getElementById('pa'),rail=document.getElementById('rail'),sn=document.getElementById('sn'),fr=document.getElementById('fr'),cur=-1;
 function onS(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(y/h)+')';
  if(R)return;
  orb.style.transform='translate3d(0,'+(y*.25)+'px,0)';
- if(innerWidth>860){var r=how.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-innerHeight),0),1);rail.style.transform='scaleX('+p+')';var i=Math.min(2,Math.floor(p*3));
-  if(i!==cur){cur=i;steps.forEach(function(s,j){s.classList.toggle('on',j===i)});nums.forEach(function(n,j){n.style.transform='translateY('+((j-i)*130)+'%)';n.style.opacity=j===i?1:0});sn.textContent='0'+(i+1)}
+ if(innerWidth>860){var r=how.getBoundingClientRect(),p=Math.min(Math.max(-r.top/(r.height-innerHeight),0),1);rail.style.transform='scaleX('+p+')';pa.style.strokeDashoffset=1-Math.min(p*1.4,1);var i=Math.min(2,Math.floor(p*3));
+  if(i!==cur){cur=i;steps.forEach(function(s,j){s.classList.toggle('on',j===i)});for(var k=0;k<3;k++){document.getElementById('n'+k).classList.toggle('on',k<=i);document.getElementById('t'+k).classList.toggle('on',k<=i)}sn.textContent='0'+(i+1)}
   var fb=fr.getBoundingClientRect(),q=Math.min(Math.max(1-(fb.top/innerHeight),0),1);fr.style.transform='rotateX('+(22-22*q)+'deg) scale('+(.9+.1*q)+')'}
 }
 addEventListener('scroll',function(){requestAnimationFrame(onS)},{passive:true});addEventListener('resize',function(){cur=-1;onS()});onS();
 
-// cursor
-var c=document.getElementById('cur');if(matchMedia('(hover:hover)').matches&&!R){addEventListener('mousemove',function(e){c.style.opacity=1;c.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'});document.querySelectorAll('a').forEach(function(a){a.addEventListener('mouseenter',function(){c.classList.add('big')});a.addEventListener('mouseleave',function(){c.classList.remove('big')})})}
 })();
 </script>
 <script src="https://dealos.ae/ember.js" data-site="studio" data-side="left" defer></script>
