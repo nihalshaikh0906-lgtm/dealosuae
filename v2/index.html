@@ -118,17 +118,18 @@ nav a.cta:hover{background:#fff;color:#000}
 .how .dots b{color:var(--c);font-weight:500}
 
 /* proof */
-.proof{background:var(--c);color:var(--k);padding:clamp(100px,16vh,180px) var(--pad);border-radius:clamp(24px,4vw,48px) clamp(24px,4vw,48px) 0 0;position:relative;z-index:2}
+.proof{background:var(--k);color:var(--c);border-top:1px solid #1e1e1e;padding:clamp(100px,16vh,180px) var(--pad);border-radius:clamp(24px,4vw,48px) clamp(24px,4vw,48px) 0 0;position:relative;z-index:2}
 .proof .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(50px,8vh,90px)}
-.proof h2{font-size:clamp(42px,7vw,120px);max-width:900px}
-.proof .top p{max-width:360px;color:#5b5550}
+.proof h2{font-size:clamp(40px,6vw,104px);max-width:900px}
+.svc{margin-top:clamp(60px,10vh,100px);text-align:center;font-size:clamp(13px,1.3vw,17px);letter-spacing:.12em;text-transform:uppercase;color:var(--m)}.svc b{color:var(--o);margin:0 .6em}
+.proof .top p{max-width:360px;color:var(--m)}
 .shot{perspective:1400px}
-.shot .fr{border-radius:clamp(12px,1.6vw,22px);overflow:hidden;background:#111;padding:clamp(6px,.8vw,12px);box-shadow:0 60px 120px -40px rgba(0,0,0,.45);transform:rotateX(22deg) scale(.9);transform-origin:50% 0;will-change:transform}
+.shot .fr{border:1px solid #2a2a2a;border-radius:clamp(12px,1.6vw,22px);overflow:hidden;background:#111;padding:clamp(6px,.8vw,12px);box-shadow:0 60px 120px -40px rgba(0,0,0,.45);transform:rotateX(22deg) scale(.9);transform-origin:50% 0;will-change:transform}
 .shot .fr img{border-radius:clamp(8px,1vw,14px);width:100%}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(60px,10vh,110px);border-top:1px solid #0002}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(60px,10vh,110px);border-top:1px solid #222}
 .stats div{padding:28px 20px 0 0}
 .stats b{display:block;font-size:clamp(48px,6.5vw,110px)}
-.stats span{color:#5b5550;font-size:15px}
+.stats span{color:var(--m);font-size:15px}
 .do{margin-top:clamp(80px,12vh,140px);border-top:1px solid #0002}
 .do a{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:20px;padding:clamp(22px,3vh,34px) 0;border-bottom:1px solid #0002;position:relative;overflow:hidden}
 .do a::before{content:"";position:absolute;inset:0;background:var(--k);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--e);z-index:0}
@@ -141,22 +142,29 @@ nav a.cta:hover{background:#fff;color:#000}
 .do .ar{font-size:30px}
 
 /* team + contact */
-.end{background:var(--c);color:var(--k);padding:0 var(--pad) clamp(40px,6vh,60px);position:relative;z-index:2}
+.end{background:var(--k);color:var(--c);padding:0 var(--pad) clamp(40px,6vh,60px);position:relative;z-index:2}
 .team{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:clamp(60px,10vh,100px)}
 .mem{border:1px solid #0002;border-radius:20px;padding:clamp(24px,3vw,40px);min-height:240px;display:flex;flex-direction:column;justify-content:space-between;transition:background .4s,color .4s,transform .5s var(--e)}
 .mem:hover{background:var(--k);color:var(--c);transform:translateY(-6px)}
 .mem .i{width:54px;height:54px;border-radius:50%;background:var(--g);display:grid;place-items:center;font:800 20px D;color:#fff}
 .mem h4{font-size:clamp(32px,3.6vw,56px);margin-top:30px}
 .mem span{color:var(--m);font-size:15px}
-.talk{margin-top:clamp(90px,14vh,160px);text-align:center}
-.talk .big{display:inline-block;font-size:clamp(64px,15vw,280px);position:relative}
+.talk{padding-top:clamp(110px,18vh,200px);text-align:center}
+.ask{display:flex;max-width:640px;margin:clamp(36px,6vh,60px) auto 0;border:1px solid #333;border-radius:99px;padding:6px;transition:border-color .3s,box-shadow .3s}
+.ask:focus-within{border-color:var(--o);box-shadow:0 0 0 6px #ff5a1f22}
+.ask input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--c);font:400 17px I;padding:12px 20px}
+.ask input::placeholder{color:#5c5650}
+.ask button{border:0;border-radius:99px;background:var(--g);color:#fff;font:500 16px I;padding:12px 24px;cursor:pointer;white-space:nowrap}
+.ask button span{display:inline-block;transition:transform .3s}.ask button:hover span{transform:translateX(4px)}
+.alt{margin-top:18px;color:var(--m);font-size:14px}.alt a{color:var(--c);border-bottom:1px solid #444}
+.talk .big{font-size:clamp(56px,12vw,220px);margin-top:20px}
 .talk .big .grad{transition:letter-spacing .6s var(--e)}
 .talk .big:hover .grad{letter-spacing:-.02em}
 .talk .row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:40px}
 .talk .row a{border:1px solid var(--k);border-radius:99px;padding:14px 26px;font-weight:500;transition:background .3s,color .3s}
 .talk .row a:hover,.talk .row a.p{background:var(--k);color:var(--c)}
 .talk .row a.p:hover{background:var(--o);border-color:var(--o)}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:clamp(80px,12vh,140px);padding-top:24px;border-top:1px solid #0002;font-size:14px;color:var(--m)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:clamp(110px,16vh,180px);padding-top:24px;border-top:1px solid #222;font-size:14px;color:var(--m)}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--e),transform 1.2s var(--e)}
@@ -176,7 +184,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin
  .team{grid-template-columns:1fr}
  .mem{min-height:190px}
  .stats{grid-template-columns:1fr}
- .stats div{padding:24px 0;border-bottom:1px solid #0002}
+ .stats div{padding:24px 0;border-bottom:1px solid #222}
  .do a{grid-template-columns:40px 1fr auto;gap:12px}
  .shot .fr{transform:none}
 }
@@ -219,7 +227,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin
   <li data-x>Slow replies.</li>
  </ul>
  <div class="fixd mono" data-x>✓ system.patch() applied, 4 problems resolved</div>
- <p class="after rv">Most businesses don't need more tools. They need <span class="grad">one system</span> that does the boring work for them.</p>
+ <p class="after rv">You don't need more tools. You need <span class="grad">one system</span>.</p>
 </section>
 
 <section class="how" id="how">
@@ -233,9 +241,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin
 <circle class="pkt" r="5"><animateMotion dur="4s" repeatCount="indefinite" path="M80 320 L280 230 L480 320 L280 100 Z"/></circle>
 </svg></div>
   <div class="steps">
-   <div class="step on"><div class="lab"><b>01</b> · Analyse</div><h3 class="D">We study the problem.</h3><p>We sit with your team, map how work really flows, and find where time and money leak.</p></div>
-   <div class="step"><div class="lab"><b>02</b> · Build</div><h3 class="D">We build the system.</h3><p>Websites, CRMs, AI assistants and automations, built around how you work. Live in weeks, not months.</p></div>
-   <div class="step"><div class="lab"><b>03</b> · Run</div><h3 class="D">It runs. You grow.</h3><p>We keep it fast, secure and improving, so your team spends time on clients, not admin.</p></div>
+   <div class="step on"><div class="lab"><b>01</b> · Analyse</div><h3 class="D">We study the problem.</h3><p>We map how your business really runs and find the leaks.</p></div>
+   <div class="step"><div class="lab"><b>02</b> · Build</div><h3 class="D">We build the system.</h3><p>One system around how you work. Live in weeks.</p></div>
+   <div class="step"><div class="lab"><b>03</b> · Run</div><h3 class="D">It runs. You grow.</h3><p>We keep it running. Your team sells.</p></div>
   </div>
   <div class="dots"><b id="sn">01</b>/ 03</div>
   <div class="rail"><i id="rail"></i></div>
@@ -244,8 +252,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin
 
 <section class="proof">
  <div class="top">
-  <h2 class="D"><span class="mask"><span>Built in Dubai.</span></span><span class="mask"><span>Used every day.</span></span></h2>
-  <p class="rv">DealOS CRM is our own product: Dubai brokers use it to catch every lead, follow up automatically and close faster.</p>
+  <h2 class="D"><span class="mask"><span>Proof, not promises.</span></span></h2>
+  <p class="rv">DealOS CRM: our own system, used daily by Dubai brokers.</p>
  </div>
  <div class="shot"><div class="fr" id="fr"><img src="../img/dealoscrm.jpg" alt="DealOS CRM dashboard" width="1200" height="750" loading="lazy"></div></div>
  <div class="stats">
@@ -253,30 +261,20 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin
   <div class="rv"><b class="D" data-count="10" data-suf=" min">0</b><span>Automatic follow-up cycle</span></div>
   <div class="rv"><b class="D" data-count="7" data-pre="&lt;" data-suf=" days">0</b><span>To get a website live</span></div>
  </div>
- <div class="do">
-  <a href="#talk" class="rv"><span class="n">01</span><span class="t D">Websites that sell</span><span class="ar">→</span></a>
-  <a href="https://dealos.ae" class="rv"><span class="n">02</span><span class="t D">CRM &amp; lead systems</span><span class="ar">→</span></a>
-  <a href="#talk" class="rv"><span class="n">03</span><span class="t D">AI assistants</span><span class="ar">→</span></a>
-  <a href="#talk" class="rv"><span class="n">04</span><span class="t D">Automations</span><span class="ar">→</span></a>
- </div>
+ <p class="svc rv mono">Websites <b>·</b> CRMs <b>·</b> AI assistants <b>·</b> Automations</p>
 </section>
 
 <section class="end" id="talk">
- <div class="team">
-  <div class="mem rv"><div class="i">N</div><div><h4 class="D">Nihal Shaikh</h4><span>CEO &amp; Co-Founder · Dubai</span></div></div>
-  <div class="mem rv"><div class="i">Y</div><div><h4 class="D">Yash Virani</h4><span>Co-Founder &amp; Lead Manager · Dubai</span></div></div>
- </div>
  <div class="talk">
-  <div class="lab rv">Have a problem worth fixing?</div>
-  <a class="big D" href="https://wa.me/971558724533?text=Hi%20DealOS%2C%20I%27d%20like%20to%20talk%20about%20a%20project."><span class="mask"><span class="grad">Let's talk.</span></span></a>
-  <div class="row rv">
-   <a class="p" href="https://wa.me/971558724533?text=Hi%20DealOS%2C%20I%27d%20like%20to%20talk%20about%20a%20project.">WhatsApp</a>
-   <a href="https://calendly.com/nihalshaikh0906">Book a 15-min call</a>
-   <a href="mailto:dealosdubai@gmail.com">Email</a>
-   <a href="https://www.instagram.com/getdealos">Instagram</a>
-  </div>
+  <div class="lab rv">Let's talk</div>
+  <h2 class="big D"><span class="mask"><span>What's <span class="grad">broken?</span></span></span></h2>
+  <form class="ask rv" id="ask" onsubmit="return false">
+   <input id="q" type="text" placeholder="e.g. we lose leads on WhatsApp" aria-label="What's broken in your business?" autocomplete="off">
+   <button type="submit" aria-label="Send on WhatsApp">Send <span>→</span></button>
+  </form>
+  <p class="alt rv">Goes straight to our WhatsApp · or <a href="https://calendly.com/nihalshaikh0906">book a 15-min call</a></p>
  </div>
- <footer><span>© 2026 DealOS · Dubai, UAE</span><span>Analyse. Build. Run.</span></footer>
+ <footer><span>Nihal Shaikh &amp; Yash Virani · Dubai, UAE</span><span><a href="mailto:dealosdubai@gmail.com">Email</a> · <a href="https://www.instagram.com/getdealos">Instagram</a> · © 2026 DealOS</span></footer>
 </section>
 
 <script>
@@ -300,6 +298,8 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll('.rv,.mask,[data-x],[data-count]').forEach(function(el){io.observe(el)});
 function count(el){var n=+el.dataset.count,p=el.dataset.pre||'',s=el.dataset.suf||'',t0=null;function f(t){if(!t0)t0=t;var k=Math.min((t-t0)/1400,1);k=1-Math.pow(1-k,3);el.textContent=p+Math.round(n*k)+s;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 
+// ask -> whatsapp
+document.getElementById('ask').addEventListener('submit',function(){var v=document.getElementById('q').value.trim();var m='Hi DealOS, here is what is broken in my business: '+(v||'(tell us)');window.open('https://wa.me/971558724533?text='+encodeURIComponent(m),'_blank','noopener')});
 // network canvas
 (function(){var c=document.getElementById('net');if(!c||R)return;var x=c.getContext('2d'),P=[],W,H,d=Math.min(devicePixelRatio||1,2),vis=true;
 function sz(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);var n=Math.round(W*H/(W<700?14000:11000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,h:Math.random()<.12})}
@@ -317,7 +317,7 @@ function onS(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight
   if(i!==cur){cur=i;steps.forEach(function(s,j){s.classList.toggle('on',j===i)});for(var k=0;k<3;k++){document.getElementById('n'+k).classList.toggle('on',k<=i);document.getElementById('t'+k).classList.toggle('on',k<=i)}sn.textContent='0'+(i+1)}
   var fb=fr.getBoundingClientRect(),q=Math.min(Math.max(1-(fb.top/innerHeight),0),1);fr.style.transform='rotateX('+(22-22*q)+'deg) scale('+(.9+.1*q)+')'}
 }
-var nv=document.querySelector('nav'),lt=document.querySelector('.proof');function navc(){nv.classList.toggle('lt',lt.getBoundingClientRect().top<40)}addEventListener('scroll',navc,{passive:true});
+var nv=document.querySelector('nav'),lt=document.querySelector('.proof');
 addEventListener('scroll',function(){requestAnimationFrame(onS)},{passive:true});addEventListener('resize',function(){cur=-1;onS()});onS();
 
 })();
