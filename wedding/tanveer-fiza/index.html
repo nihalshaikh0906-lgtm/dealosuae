@@ -6,26 +6,27 @@
 <title>Tanveer & Fiza | Wedding Invitation</title>
 <meta name="description" content="With joy in our hearts, we invite you to the Nikkah of Tanveer and Fiza on 26 December 2026.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#1a2358">
+<meta name="theme-color" content="#4a0a18">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wedding Invitation">
 <meta property="og:title" content="Tanveer & Fiza | Wedding Invitation">
 <meta property="og:description" content="With joy in our hearts, we invite you to celebrate with us. 26 December 2026, Ahmedabad. Tap to open.">
 <meta property="og:url" content="https://dealosuae.com/wedding/tanveer-fiza/">
-<meta property="og:image" content="https://dealosuae.com/wedding/tanveer-fiza/royal-preview.jpg">
+<meta property="og:image" content="https://dealosuae.com/wedding/tanveer-fiza/card-preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tanveer and Fiza, wedding invitation with an illustrated palace">
+<meta property="og:image:alt" content="Tanveer and Fiza, wedding invitation with velvet flowers and gold">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="art/icon.png">
-<link rel="preload" as="image" href="art/door.webp">
-<link rel="preload" as="image" href="art/palace.webp">
+<link rel="preload" as="image" href="art/flap.webp">
+<link rel="preload" as="image" href="art/env.webp">
+<link rel="preload" as="image" href="art/loop.webp">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/elsie.woff2" crossorigin>
 <style>
 @font-face{font-family:Elsie;src:url(../fonts/elsie.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Alegreya;src:url(../fonts/alegreya.woff2) format("woff2");font-display:swap}
-:root{--deep:#1a2358;--deep2:#232e70;--accent:#8e1f43;--gold:#d9ac56;--gold2:#8f6420;--ivory:#fdf6e8;--ink:#3a2420;--vh:1svh}
+:root{--deep:#4a0a18;--deep2:#5c0d1c;--accent:#971028;--gold:#d9ac56;--gold2:#8f6420;--ivory:#fdf6e8;--ink:#3a2420;--vh:1svh}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;background:var(--deep)}
 body{margin:0;color:var(--ink);font:18px/1.5 Alegreya,Georgia,serif;overflow-x:clip;text-align:center}
@@ -36,25 +37,73 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 
-/* doors */
-.doors{display:none}
-.js .doors{display:block;position:fixed;inset:0;z-index:40;perspective:1600px;overflow:hidden}
+/* envelope */
+.env{display:none}
+.js .env{display:block;position:fixed;inset:0;z-index:40;overflow:hidden;cursor:pointer}
 .js.shut,.js.shut body{overflow:hidden}
-.leaf{position:absolute;top:0;bottom:0;width:50.2%;background:var(--deep) url(art/door.webp) right center/cover;transition:transform 2.1s cubic-bezier(.6,.02,.2,1);box-shadow:0 0 60px #0009}
-.leaf.l{left:0;transform-origin:left}
-.leaf.r{right:0;transform:scaleX(-1);transform-origin:center}
-.plaque{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(88vw,430px);padding:clamp(34px,6vh,60px) 26px;background:var(--ivory);border:3px solid var(--gold);outline:1px solid var(--gold);outline-offset:-13px;border-radius:220px 220px 14px 14px;transition:opacity .6s,scale .8s;box-shadow:0 20px 60px #0008}
-.plaque .d{padding-top:26px;font-size:clamp(40px,11vw,54px);color:var(--deep);margin:14px 0 10px}
-.plaque .d i{display:block;font-style:normal;font-size:.55em;color:var(--gold2);margin:.12em 0}
+.back{position:absolute;inset:0;background:#4a0813 url(../art/damaskred.webp) center/min(560px,130vw)}
+.ebox{position:absolute;inset:0;margin:auto;width:100%;max-width:max(62svh,0px)}
+@media(max-aspect-ratio:3/4){.ebox{max-width:none}}
+.ebox>*{position:absolute}
+.pocket{inset:0;background:url(art/env.webp) center/100% 100%}
+.pocket:before{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#2a03082e 56%,#0000 72%)}
+.flapw{left:0;top:0;width:100%;height:54%;filter:drop-shadow(0 12px 14px #1c020890)}
+.flap{width:100%;height:100%;transform-origin:50% 0;transform-style:preserve-3d;transform:perspective(1500px) rotateX(0)}
+.flap i{position:absolute;inset:0;background:url(art/flap.webp) center/100% 100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flap i+i{background-image:url(art/lining.webp);transform:rotateX(180deg)}
+.strip{left:43.9%;width:12.2%;background:url(art/strip.webp) center/100% 100%;filter:drop-shadow(0 3px 5px #1c020870)}
+.st{top:0;height:53%}.sb{top:52%;height:48%}
+.bow{left:9%;width:82%;aspect-ratio:820/650;top:52.5%;translate:0 -28.5%;filter:drop-shadow(0 9px 9px #1c02087a)}
+.bow img{position:absolute;display:block}
+.mir{position:absolute;inset:0;transform:scaleX(-1)}
+.lo{width:52.4%;top:0;left:0;transform-origin:96% 52%}
+.ta{width:28%;top:27.7%;left:26.8%;transform-origin:80% 4%}
+.kn{width:15.9%;left:42%;top:18.5%}
+.tag{left:50%;bottom:5.5%;translate:-50%;width:min(76%,330px);padding:20px 16px 18px;background:var(--ivory);border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:-8px;border-radius:14px;box-shadow:0 10px 26px #1c02086b}
+.tag .d{font-size:clamp(27px,7.4vw,34px);color:var(--accent)}
+.tag .d i{font-style:normal;color:var(--gold2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 26px;border-radius:99px;border:2px solid var(--gold);background:var(--accent);color:#fff8ea;font:inherit;font-size:18px;text-decoration:none;cursor:pointer;transition:background .25s,transform .25s}
 .btn:hover{background:var(--deep);transform:translateY(-2px)}
-.plaque .btn{margin-top:20px}
-.open .leaf.l{transform:rotateY(-104deg)}
-.open .leaf.r{transform:scaleX(-1) translateX(-100%) rotateY(0);opacity:0;transition:transform 2.1s cubic-bezier(.6,.02,.2,1),opacity .3s 1.8s}
-.open .leaf.l{opacity:0;transition:transform 2.1s cubic-bezier(.6,.02,.2,1),opacity .3s 1.8s}
-.open .plaque{opacity:0;scale:1.25}
-.doors.open{pointer-events:none}
-.doors.gone{display:none!important}
+.tag .btn{margin-top:12px}
+.env.open{cursor:default;pointer-events:none}
+.open .tag{opacity:0;transform:translateY(24px);transition:.5s}
+.open .lo{transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .35s .75s;transform:scale(.12,.5) rotate(-24deg);opacity:0}
+.open .ta{transition:transform 1.25s cubic-bezier(.4,0,.5,1),opacity .4s .95s;transform:translateY(46%) scaleY(1.35) rotate(9deg);opacity:0}
+.open .kn{transition:transform .5s .55s,opacity .3s .75s;transform:scale(.4) rotate(40deg);opacity:0}
+.open .strip{transition:transform .95s .8s cubic-bezier(.6,0,.6,1)}
+.open .st{transform:translateY(-115%)}.open .sb{transform:translateY(115%)}
+.open .flap{transition:transform 1.7s 1.45s cubic-bezier(.45,.02,.35,1);transform:perspective(1500px) rotateX(180deg)}
+.open .pocket{clip-path:polygon(0 19%,15% 26%,30% 34%,42% 42%,50% 51.5%,58% 42%,70% 34%,85% 26%,100% 19%,100% 100%,0 100%);transition:transform 1.5s 2.55s cubic-bezier(.6,0,.3,1);transform:translateY(106%)}
+.open .back{opacity:0;transition:opacity .6s 1.5s}
+.env.gone{display:none!important}
+
+@media(min-aspect-ratio:3/4){.js .sheet{clip-path:inset(0 calc(50% - 36svh))}.js.out .sheet{clip-path:inset(0);transition:transform 1.7s 2.4s cubic-bezier(.3,.1,.2,1),clip-path 1.5s 3s cubic-bezier(.4,0,.2,1)!important}}
+.pocket svg{position:absolute;inset:0;width:100%;height:100%}
+/* the card */
+.card{position:relative;background:#4a0813 url(../art/damaskred.webp) center/min(560px,130vw);overflow:hidden}
+.paper{background:#fbf4e6 url(../art/damask.webp) center top/min(640px,150vw)}
+.sheet{position:relative;min-height:100vh;min-height:100svh;display:grid;align-content:center;padding:clamp(120px,18svh,190px) 44px clamp(170px,25svh,260px);overflow:hidden}
+.sheet:before,.letter:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 46% at 50% 46%,#fdf7ea 35%,#fdf7eabb 68%,#fdf7ea00)}
+.js .sheet{transform:translateY(5%) scale(.86);box-shadow:0 0 50px #0007}
+.js.out .sheet{transform:none;transition:transform 1.7s 2.4s cubic-bezier(.3,.1,.2,1)}
+.frm{position:absolute;inset:26px 18px 22px;max-width:640px;margin:auto;pointer-events:none}
+.frm svg{position:absolute;left:0;top:0;width:100%;height:110px;overflow:visible}
+.frm b{position:absolute;inset:109.5px 0 0;border:solid #c2913f;border-width:0 2.5px 2.5px}
+.frm b:after{content:"";position:absolute;inset:0 5px 5px;border:solid #c2913f;border-width:0 1px 1px}
+.sheet>div,.sheet .tx{position:relative}
+.sheet .frm{position:absolute}
+.tx{z-index:1}.dt b{flex:none;min-width:88px}
+.tx p{font-size:clamp(17px,4.6vw,20px)}
+.tx h1{font-size:clamp(54px,min(16vw,9.6svh),88px);color:var(--accent);line-height:1;margin:16px 0 18px}
+.tx h1 span{display:block}.tx h1 .amp{font-size:.5em;color:#a97726;line-height:1.25}
+.dt{display:flex;justify-content:center;align-items:center;gap:16px;margin:20px 0 10px;font-size:18px;line-height:1.2}
+.dt span{flex:0 0 5.4em}.dt span:first-child{text-align:right}.dt span:last-child{text-align:left}
+.dt b{font:400 54px/1 Elsie,Georgia,serif;color:var(--accent);padding:4px 16px;border:solid #c2913f;border-width:0 1.5px;font-variant-numeric:lining-nums}
+.fl{position:absolute;pointer-events:none;max-width:none}
+.sheet .f1{right:-16px;top:-14px;width:min(50vw,27svh,400px)}
+.sheet .f2{left:-16px;bottom:-16px;width:min(70vw,44svh,520px)}
+.go{position:absolute!important;right:34px;bottom:44px;font-size:17px;color:var(--accent);z-index:2;animation:bob 2.2s ease-in-out infinite}
+.go:after{content:"";display:block;width:13px;height:13px;margin:4px auto 0;border:solid #a97726;border-width:0 2px 2px 0;rotate:45deg}
 
 /* palace walk */
 .walk{height:420vh;position:relative}
@@ -64,9 +113,9 @@ a{color:inherit}
 .clouds{left:-20%;width:150%;top:-4%;height:62%;object-fit:cover;opacity:.8;-webkit-mask-image:linear-gradient(#000 55%,#0000 96%);mask-image:linear-gradient(#000 55%,#0000 96%)}
 .stars{inset:0 0 45%;width:100%;height:60%;opacity:.9}
 .names{inset:0;color:#fffaf0;text-shadow:0 2px 24px #0d143a99,0 1px 3px #0d143a99}
-.names{padding-top:7.5svh}.names h1{font-size:clamp(50px,min(16.5vw,10.6svh),96px);line-height:.98}
-.names h1 span{display:block}
-.names h1 .amp{font-size:.5em;line-height:1.15}
+.names{padding-top:7.5svh}.names h2{font-size:clamp(50px,min(16.5vw,10.6svh),96px);line-height:.98}
+.names h2 span{display:block}
+.names h2 .amp{font-size:.5em;line-height:1.15}
 .names p{font-size:clamp(17px,2.4svh,21px);margin-top:12px;line-height:1.3}
 #palace{width:max(100vw,95svh);aspect-ratio:2400/1500;left:50%;bottom:var(--sink,-2svh);margin-left:calc(max(100vw,95svh)/-2);transform-origin:50% 83.4%;will-change:transform}
 #garden{inset:0;background:url(art/tile.webp) center bottom/min(1000px,190vw);will-change:clip-path;display:grid;place-items:center;padding:20px}
@@ -87,11 +136,10 @@ a{color:inherit}
 .scal{position:absolute;bottom:-1px;left:0;width:100%;height:64px;z-index:3}
 
 /* letter */
-.letter{position:relative;background:var(--ivory);padding:clamp(150px,24vw,230px) max(8vw,30px) clamp(150px,24vw,230px);overflow:hidden}
-.letter:before{content:"";position:absolute;inset:16px;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:-8px;pointer-events:none}
-.corner{position:absolute;width:clamp(170px,38vw,360px)}
-.c1{top:0;left:0}.c2{top:0;right:0;transform:scaleX(-1)}.c3{bottom:0;left:0;transform:scaleY(-1)}.c4{bottom:0;right:0;transform:scale(-1)}
-.letter>div{position:relative;max-width:620px;margin:auto}
+.letter{position:relative;padding:clamp(200px,34vw,290px) max(8vw,34px) clamp(230px,50vw,400px);overflow:hidden}
+.letter .f1{right:-12px;top:-10px;width:min(58vw,420px)}.letter .f3{left:-12px;top:-10px;width:min(40vw,320px);transform:scaleX(-1)}
+.letter .f2{left:-14px;bottom:-12px;width:min(60vw,480px)}.letter .f4{right:-14px;bottom:-12px;width:min(50vw,420px);transform:scaleX(-1)}
+.letter .frm{position:absolute;max-width:none}.letter>.in{position:relative;max-width:620px;margin:auto}
 .letter p{font-size:clamp(18px,2.4vw,21px)}
 .letter h2{font-size:clamp(54px,14vw,92px);color:var(--accent);margin:26px 0 8px}
 .letter h3{font-size:clamp(25px,6vw,33px);color:var(--deep);margin:8px 0}
@@ -110,7 +158,7 @@ a{color:inherit}
 .ev address{font-style:normal;text-wrap:balance;max-width:34ch;margin:0 auto;line-height:1.4}
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
 .acts .btn{padding:6px 18px;font-size:17px}
-.e1{background:#f9d88e;color:#5a1f2e}.e2{background:#e4e2f1;color:var(--ink)}.e3{background:var(--deep2);color:#fdf0d4}
+.e1{background:#f9d88e;color:#5a1f2e}.e2{background:#f7efe4;color:var(--ink)}.e3{background:var(--deep2);color:#fdf0d4}
 @media(min-width:820px){
  .ev{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7vw;padding:40px 7vw;align-items:center}
  .win{height:min(78svh,720px);justify-self:end}.ev>div:last-child{justify-self:start;text-align:left}
@@ -120,7 +168,7 @@ a{color:inherit}
 }
 
 /* night */
-.night{position:relative;z-index:2;background:linear-gradient(#0d1336,#2c3a86 60%,#c77a5a);color:#fdf0d4;overflow:hidden;border-top:4px solid var(--gold)}
+.night{position:relative;z-index:2;background:linear-gradient(#0d1336,#3d2468 60%,#c77a5a);color:#fdf0d4;overflow:hidden;border-top:4px solid var(--gold)}
 .night h2{font-size:clamp(36px,9vw,60px)}
 .nt{position:relative;z-index:2;padding:250px 22px 0}
 .lan{position:absolute;top:-30px;width:130px;transform-origin:50% 0;animation:sw 5s ease-in-out infinite alternate}
@@ -138,35 +186,48 @@ a{color:inherit}
 
 @media(min-aspect-ratio:1/1){
  #palace{--k:1;bottom:-30svh}
- .names{padding-top:13svh}.names h1{display:grid;grid-template-columns:1fr 27vw 1fr;font-size:clamp(52px,7.6vw,128px)}
- .names h1 .amp{visibility:hidden}
+ .names{padding-top:13svh}.names h2{display:grid;grid-template-columns:1fr 27vw 1fr;font-size:clamp(52px,7.6vw,128px)}
+ .names h2 .amp{visibility:hidden}
  .names p{margin-top:6px;display:grid;grid-template-columns:1fr 27vw 1fr}
  .names p span:last-child{grid-column:3}.names p i{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-.still .walk{height:auto}.still .stage{position:relative}.still #garden{position:static;clip-path:none;min-height:100svh}.still .stage{height:auto}.still .cue{display:none}
+.still .sheet{transform:none!important}.still .walk{height:auto}.still .stage{position:relative}.still #garden{position:static;clip-path:none;min-height:100svh}.still .stage{height:auto}.still .cue{display:none}
 .still .ev{position:relative}
 </style>
 <script>document.documentElement.className='js shut'</script>
 </head>
 <body>
-<div class="doors" id="doors">
-  <div class="leaf l"></div><div class="leaf r"></div>
-  <div class="plaque">
-    <p class="d">Tanveer <i>&amp;</i> Fiza</p>
-    <p>request the honour of your<br>presence at their wedding</p>
-    <button class="btn" id="open" type="button">Open invitation</button>
+<div class="env" id="env">
+  <div class="back"></div>
+  <div class="ebox">
+    <div class="pocket"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 19L15 26L30 34L42 42L50 51.5L58 42L70 34L85 26L100 19" fill="none" stroke="#d9ac56" stroke-width="5" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="flapw"><div class="flap"><i></i><i></i></div></div>
+    <div class="strip sb"></div><div class="strip st"></div>
+    <div class="bow"><img class="ta" src="art/tail.webp" alt=""><div class="mir"><img class="ta" src="art/tail.webp" alt=""><img class="lo" src="art/loop.webp" alt=""></div><img class="lo" src="art/loop.webp" alt=""><img class="kn" src="art/knot.webp" alt=""></div>
+    <div class="tag"><p class="d">Tanveer <i>&amp;</i> Fiza</p><button class="btn" id="open" type="button">Open invitation</button></div>
   </div>
 </div>
 <canvas id="petals" aria-hidden="true"></canvas>
 
 <main>
+<section class="card" id="card"><div class="sheet paper">
+  <div class="frm" aria-hidden="true"><svg viewBox="0 0 400 110" preserveAspectRatio="none"><g fill="none" stroke="#c2913f" vector-effect="non-scaling-stroke"><path vector-effect="non-scaling-stroke" stroke-width="2.5" d="M0 110V92C0 72 14 62 34 62C38 42 62 32 92 34C100 14 140 14 160 12C180 10 194 4 200 0C206 4 220 10 240 12C260 14 300 14 308 34C338 32 362 42 366 62C386 62 400 72 400 92V110"/><path vector-effect="non-scaling-stroke" d="M5.5 110V94C5.5 78 18 68 38 68C42 49 64 39 96 41C104 21 142 20 162 18C182 16 194 10 200 6C206 10 218 16 238 18C258 20 296 21 304 41C336 39 358 49 362 68C382 68 394.500 78 394.500 94V110"/></g></svg><b></b></div><img class="fl f1" src="../art/spray.webp" alt=""><img class="fl f2" src="../art/bouquet.webp" alt="">
+  <div class="tx">
+    <p>Together with their families</p>
+    <h1><span>Tanveer</span> <span class="amp">&amp;</span> <span>Fiza</span></h1>
+    <p>invite you to celebrate<br>their wedding</p>
+    <p class="dt"><span>Saturday</span><b>26</b><span>December<br>2026</span></p>
+    <p>Ahmedabad</p>
+  </div>
+  <p class="go">Scroll</p>
+</div></section>
 <section class="walk" id="walk">
   <div class="stage">
     <div class="sky2"></div>
     <svg class="stars" id="stars" aria-hidden="true"></svg>
     <img class="clouds" src="../art/clouds.webp" alt="">
-    <div class="names"><h1><span>Tanveer</span> <span class="amp">&amp;</span> <span>Fiza</span></h1>
+    <div class="names"><h2><span>Tanveer</span> <span class="amp">&amp;</span> <span>Fiza</span></h2>
       <p><span>26 December 2026</span><i>, </i><span>Ahmedabad</span></p></div>
     <img id="palace" src="art/palace.webp" alt="An illustrated royal palace with balconies and towers">
     <div id="garden"><div class="medal">
@@ -183,9 +244,9 @@ a{color:inherit}
   <img class="bed" src="../art/cluster.webp" alt="" loading="lazy">
 </section>
 
-<section class="letter">
-  <img class="corner c1" src="../art/frame.webp" alt=""><img class="corner c2" src="../art/frame.webp" alt=""><img class="corner c3" src="../art/frame.webp" alt=""><img class="corner c4" src="../art/frame.webp" alt="">
-  <div>
+<section class="letter paper">
+  <div class="frm" aria-hidden="true"><svg viewBox="0 0 400 110" preserveAspectRatio="none"><g fill="none" stroke="#c2913f" vector-effect="non-scaling-stroke"><path vector-effect="non-scaling-stroke" stroke-width="2.5" d="M0 110V92C0 72 14 62 34 62C38 42 62 32 92 34C100 14 140 14 160 12C180 10 194 4 200 0C206 4 220 10 240 12C260 14 300 14 308 34C338 32 362 42 366 62C386 62 400 72 400 92V110"/><path vector-effect="non-scaling-stroke" d="M5.5 110V94C5.5 78 18 68 38 68C42 49 64 39 96 41C104 21 142 20 162 18C182 16 194 10 200 6C206 10 218 16 238 18C258 20 296 21 304 41C336 39 358 49 362 68C382 68 394.500 78 394.500 94V110"/></g></svg><b></b></div><img class="fl f3" src="../art/spray.webp" alt=""><img class="fl f1" src="../art/spray.webp" alt=""><img class="fl f2" src="../art/bouquet.webp" alt=""><img class="fl f4" src="../art/bouquet.webp" alt="">
+  <div class="in">
     <p class="rv">With joy in our hearts</p>
     <h3 class="rv">Mrs. Durhana &amp;<br>Mr. Mazhar Khan Pathan</h3>
     <p class="rv">request the pleasure of your company<br>at the wedding of their son</p>
@@ -232,11 +293,10 @@ if(still)root.classList.add('still');
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t),seg=(p,a,b)=>clamp((p-a)/(b-a));
 // doors
-const doors=$('#doors');
-const open=()=>{if(doors.classList.contains('open'))return;scrollTo(0,0);doors.classList.add('open');root.classList.remove('shut');t0=performance.now();setTimeout(()=>doors.classList.add('gone'),still?0:2300)};
-let t0=0;
-$('#open').addEventListener('click',open);
-doors.addEventListener('wheel',open,{passive:true});doors.addEventListener('touchmove',open,{passive:true});
+const env=$('#env');
+const open=()=>{if(env.classList.contains('open'))return;scrollTo(0,0);env.classList.add('open');root.classList.add('out');setTimeout(()=>root.classList.remove('shut'),still?0:3500);setTimeout(()=>env.classList.add('gone'),still?0:4600)};
+env.addEventListener('click',open);env.addEventListener('wheel',open,{passive:true});env.addEventListener('touchmove',open,{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape')open()});
 // stars
 {let s=5,h='';const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<70;i++)h+=`<circle cx="${r()*100}%" cy="${r()*100}%" r="${.6+r()*1.5}" fill="#fff3d0" opacity="${.35+r()*.65}"/>`;$('#stars').innerHTML=h}
 // palace walk
@@ -264,12 +324,12 @@ const draw=p=>{
  const o=ease(seg(p,.02,.4))*115;bl.style.transform=`translateX(${-o}%)`;br.style.transform=`translateX(${o}%) scaleX(-1)`;
  cue.style.opacity=1-seg(p,.02,.1);cue.style.visibility=p>.1?'hidden':'';
 };
-const prog=()=>clamp(scrollY/(walk.offsetHeight-H));
+const prog=()=>clamp((scrollY-walk.offsetTop)/(walk.offsetHeight-H));
 // petals
 const cv=$('#petals'),cx=cv.getContext('2d'),sp=new Image();sp.src='../art/petals.webp';
 let P=[],dpr=1;
 const psize=()=>{dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;const n=innerWidth<700?15:30;while(P.length<n)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,z:.45+Math.random()*.75,a:Math.random()*6.3,b:Math.random()*6.3,v:.5+Math.random()*.8,i:Math.random()*4|0});P.length=n};
-const petals=(dt,t)=>{cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);if(!sp.complete||!sp.naturalWidth)return;const calm=gsec.getBoundingClientRect().bottom<innerHeight*.6;
+const petals=(dt,t)=>{cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);if(!sp.complete||!sp.naturalWidth)return;const calm=gsec.getBoundingClientRect().bottom<innerHeight*.6||scrollY<walk.offsetTop*.5;
  for(const q of P){if(calm&&P.indexOf(q)%2)continue;q.y+=(34*q.v*q.z)*dt-vel*.28*q.z;q.x+=Math.sin(t*.8+q.b)*22*dt+8*dt;q.a+=dt*q.v*.7;
   if(q.y>innerHeight+40){q.y=-40;q.x=Math.random()*innerWidth}if(q.y<-60)q.y=innerHeight+30;if(q.x>innerWidth+40)q.x=-40;
   const g=28*q.z,f=.35+.65*Math.abs(Math.cos(t*q.v+q.b)),c=Math.cos(q.a),n=Math.sin(q.a);
