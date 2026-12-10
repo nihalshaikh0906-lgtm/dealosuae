@@ -2,11 +2,11 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//Wedding Invitation//EN
 BEGIN:VEVENT
-UID:tanveer-fiza-haldi-mehendi@dealosuae.com
+UID:haldi-mehendi@dealosuae.com
 DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
-SUMMARY:Haldi & Mehendi | Tanveer & Fiza
+SUMMARY:Haldi & Mehendi: Jahangir & Fida\, Tanveer & Fiza
 LOCATION:567\, Aman Township\, Behind Ekta Restaurant\, Samarkha Chowkdi\, Anand – 388001
 END:VEVENT
 END:VCALENDAR
