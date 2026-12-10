@@ -112,30 +112,47 @@ section,.ev{padding-left:calc(var(--w)*.135);padding-right:calc(var(--w)*.135)}
 .fam h2{font-size:calc(var(--w)*.0645);color:var(--accent);margin:16px 0}
 .fam h3{font-size:calc(var(--w)*.0525);color:var(--deep);margin-top:10px}
 
-/* couples */
-.pair{padding-top:64px;padding-bottom:64px}
-.pair h2{display:grid;font-size:calc(var(--w)*.138);line-height:1.02;color:var(--accent);margin-bottom:18px}
-.pair h2 .amp{font-size:.5em;line-height:1.25}
-.pair h3{font-size:calc(var(--w)*.062);color:var(--deep);margin:6px 0 14px}
-.firm{color:var(--gold2)}
-
-/* dates */
-.ehead{padding-top:70px;padding-bottom:16px}
-.ehead h2{font-size:calc(var(--w)*.092);color:var(--accent)}
-.ev{position:relative;padding-top:44px;padding-bottom:64px}
-.ev h3{font-size:calc(var(--w)*.092);color:var(--accent)}
-.who{font-size:24px;color:var(--gold2);margin-top:6px}
-.dial{position:relative;width:calc(var(--w)*.56);max-width:260px;aspect-ratio:220/250;margin:26px auto 28px;display:grid;align-content:center;padding-top:26px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{overflow-x:clip}
+.long>section{position:relative;z-index:2}
+/* side bouquets */
+.bq{position:absolute;width:calc(var(--w)*var(--s));z-index:1;pointer-events:none;will-change:transform}
+.bq.L{left:0}.bq.R{right:0}
+.bq i{display:block;transform:scale(var(--b,0)) rotate(calc((1 - var(--b,0))*-60deg));transform-origin:0 50%}
+.bq.R i{transform:scaleX(-1) scale(var(--b,0)) rotate(calc((1 - var(--b,0))*-60deg));transform-origin:50% 50%}
+.bq img{width:100%;transform-origin:10% 50%;animation:sway 6s ease-in-out infinite alternate}.bq:nth-child(even) img{animation-duration:7.5s;animation-delay:-3s}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+/* pinned pages */
+.pinw{padding:0!important;height:230vh}#dates{height:430vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;padding:0 calc(var(--w)*.125);display:grid;align-content:center;overflow:hidden;overflow:clip}
+.dh{font-size:calc(var(--w)*.06);color:var(--deep);margin-bottom:clamp(14px,3.4svh,34px);line-height:1.2}
+.cols{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--w)*.022)}
+.col{position:relative;height:min(62svh,calc(var(--w)*1.04));min-height:350px;padding:calc(var(--w)*.185) 2px 8px;will-change:transform}
+.col svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.col path{fill:#fbf1de99;stroke:#a8752c;stroke-width:1.8;vector-effect:non-scaling-stroke}
+.col>h2,.col>div{position:relative}
+.col h2{font-size:calc(var(--w)*.072);color:var(--accent);line-height:1.12}.col h2 .amp{display:block;font-size:.72em;line-height:1.25}
+.dad{margin-top:clamp(8px,2svh,20px)}.dad p{font-size:calc(var(--w)*.0425);line-height:1.3}
+.dad h3{font-size:calc(var(--w)*.0405);color:var(--deep);margin:7px 0;line-height:1.3}.firm{color:var(--gold2)}
+.cm{position:absolute;left:50%;bottom:calc(var(--w)*-.09);width:calc(var(--w)*.1);margin-left:calc(var(--w)*-.05)}
+.dates{perspective:900px;justify-items:center}
+.cap{font-family:Elsie,Georgia,serif;font-size:calc(var(--w)*.05);color:var(--gold2);margin-bottom:clamp(6px,2svh,18px)}
+.stack{display:grid;width:100%;justify-items:center}.pn{grid-area:1/1;width:100%;will-change:transform,opacity;backface-visibility:hidden}
+.s1 h3{font-size:calc(var(--w)*.092);color:var(--accent)}.who{font-size:calc(var(--w)*.052);color:var(--gold2);margin-top:3px}
+.dial{position:relative;width:min(calc(var(--w)*.54),33svh,270px);aspect-ratio:220/250;margin:clamp(12px,2.6svh,26px) auto;display:grid;align-content:center;padding-top:9%}
 .dial>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.dial path{fill:none;stroke:#a8752c;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1 1}
-.wd,.mo{font-size:21px;line-height:1.3}
-.num{display:flex;justify-content:center;overflow:hidden;font:400 clamp(88px,25vw,112px)/1.1 Elsie,Georgia,serif;font-variant-numeric:lining-nums}
-.num span{background:linear-gradient(105deg,#80561a 10%,#c08c34 34%,#e6bf68 47%,#b27d2a 60%,#80561a 90%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite alternate}
-@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
-address{font-style:normal;max-width:27ch;margin:0 auto;text-wrap:balance}
-.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
-.btn.alt{background:none;color:var(--accent)}.btn.alt:hover{background:var(--accent);color:#fff8ea}
-
+.dial path{fill:#fbf1de99;stroke:#a8752c;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1 1}
+.wdd{position:relative}.wd,.mo{font-size:clamp(17px,2.6svh,21px);line-height:1.3}
+.num,.mo{position:relative}.num{display:flex;justify-content:center;font:400 clamp(70px,14svh,118px)/1.1 Elsie,Georgia,serif;font-variant-numeric:lining-nums;height:1.1em;overflow:hidden}
+.num>span:first-child,.rl i{background:linear-gradient(105deg,#80561a 10%,#b5812f 36%,#dcb25a 50%,#a87326 64%,#80561a 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.reel{display:block;height:1.1em}.rl{display:block;will-change:transform}.rl i{display:block;font-style:normal;height:1.1em}
+.dr{position:absolute;width:25%;will-change:transform}.dr1{left:-12%;bottom:-8%}.dr2{right:-10%;bottom:-7%;width:20%}
+address{font-style:normal;max-width:27ch;margin:0 auto;text-wrap:balance;line-height:1.4;font-size:clamp(17.5px,2.6svh,20px)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:clamp(10px,2.2svh,20px)}.acts .btn{padding:6px 15px;font-size:17px;min-height:46px}
+.btn.alt{background:#fbf1de;color:var(--accent)}.btn.alt:hover{background:var(--accent);color:#fff8ea}
+.dots{display:flex;gap:12px;margin-top:clamp(10px,2.4svh,22px)}.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid #a8752c;transition:.4s}.dots i.on{background:var(--accent);border-color:var(--accent);transform:scale(1.35)}
+#pt{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
+footer{padding:16px 20px 20px;background:#4a0d1c;color:#e6c9a0;font-size:14px;line-height:1.7}footer a{text-underline-offset:3px;display:inline-block;padding:2px 0}
 /* closing */
 .end{padding-top:56px;padding-bottom:calc(var(--w)*.9)}
 .end .du{width:calc(var(--w)*.62);margin:0 auto 26px}
@@ -148,13 +165,6 @@ address{font-style:normal;max-width:27ch;margin:0 auto;text-wrap:balance}
 .js .sheet .br,.js .sheet .gr{transition-delay:.3s}
 .js .up{opacity:0;transform:translateY(22px);transition:opacity 1.1s,transform 1.2s var(--ease)}.js .up.in,.js .on .up{opacity:1;transform:none}
 .js .cal img{clip-path:inset(-10% -2% -10% 102%);transition:clip-path 2.4s cubic-bezier(.45,.05,.3,1)}.js .cal.in img{clip-path:inset(-10% -2%)}
-.js .nl,.js .nr{opacity:0;transform:translateX(-60px);transition:opacity 1.2s .7s,transform 1.5s .7s var(--ease)}.js .nr{transform:translateX(60px)}.js .pair .amp{opacity:0;transition:opacity 1s 1.4s}
-.js .on .nl,.js .on .nr,.js .on .amp{opacity:1;transform:none}
-.js .pair .up{transition-delay:1.5s}
-.js .dial path{stroke-dashoffset:1;transition:stroke-dashoffset 2s .2s cubic-bezier(.5,0,.2,1)}.js .on .dial path{stroke-dashoffset:0}
-.js .num span{transform:translateY(112%);transition:transform 1.2s .7s var(--ease)}.js .num span+span{transition-delay:.85s}.js .on .num span{transform:none}
-.js .wd,.js .mo{opacity:0;transition:opacity 1.2s 1.2s}.js .on .wd,.js .on .mo{opacity:1}
-.js .ev address.up{transition-delay:1.1s}.js .ev .acts{transition-delay:1.3s}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .sheet{transform:none}}
 </style>
 <script>document.documentElement.className='js shut'</script>
@@ -183,7 +193,8 @@ address{font-style:normal;max-width:27ch;margin:0 auto;text-wrap:balance}
   </div>
   <div class="scene" data-a><img class="me" src="art/medal.webp" alt=""><img class="br" src="art/bride.webp" alt="A seated bride in a deep red veil"><img class="gr" src="art/groom.webp" alt="A groom in black sitting across from her"></div>
 </div></section>
-<div class="fr long">
+<div class="fr long" id="long">
+<span class="bq R" style="top:7%;--s:0.25" data-v="1" aria-hidden="true"><i><img src="art/spray2.webp" alt="" loading="lazy"></i></span><span class="bq L" style="top:12%;--s:0.21" data-v="1.5" aria-hidden="true"><i><img src="art/spray2.webp" alt="" loading="lazy"></i></span><span class="bq R" style="top:17.5%;--s:0.235" data-v="0.7" aria-hidden="true"><i><img src="art/spray2.webp" alt="" loading="lazy"></i></span><span class="bq L" style="top:23%;--s:0.25" data-v="1.2" aria-hidden="true"><i><img src="art/spray2.webp" alt="" loading="lazy"></i></span><span class="bq R" style="top:29%;--s:0.21" data-v="1" aria-hidden="true"><i><img src="art/spray2.webp" alt="" loading="lazy"></i></span><span class="bq L" style="top:35%;--s:0.235" data-v="1.5" aria-hidden="true"><i><img src="art/spray2.webp" alt="" loading="lazy"></i></span><span class="bq R" style="top:41%;--s:0.25" data-v="0.7" aria-hidden="true"><i><img src="art/spray2.webp" alt="" loading="lazy"></i></span><span class="bq L" style="top:47%;--s:0.21" data-v="1.2" aria-hidden="true"><i><img src="art/spray2.webp" alt="" loading="lazy"></i></span><span class="bq R" style="top:53%;--s:0.235" data-v="1" aria-hidden="true"><i><img src="art/spray2.webp" alt="" loading="lazy"></i></span><span class="bq L" style="top:59%;--s:0.25" data-v="1.5" aria-hidden="true"><i><img src="art/spray2.webp" alt="" loading="lazy"></i></span><span class="bq R" style="top:65%;--s:0.21" data-v="0.7" aria-hidden="true"><i><img src="art/spray2.webp" alt="" loading="lazy"></i></span><span class="bq L" style="top:71%;--s:0.235" data-v="1.2" aria-hidden="true"><i><img src="art/spray2.webp" alt="" loading="lazy"></i></span><span class="bq R" style="top:77%;--s:0.25" data-v="1" aria-hidden="true"><i><img src="art/spray2.webp" alt="" loading="lazy"></i></span><span class="bq L" style="top:83%;--s:0.21" data-v="1.5" aria-hidden="true"><i><img src="art/spray2.webp" alt="" loading="lazy"></i></span><span class="bq R" style="top:88.5%;--s:0.235" data-v="0.7" aria-hidden="true"><i><img src="art/spray2.webp" alt="" loading="lazy"></i></span>
 
 <section class="verse">
   <div class="cal"><img class="ay" src="art/ayah.webp" alt="وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً"></div>
@@ -199,46 +210,19 @@ address{font-style:normal;max-width:27ch;margin:0 auto;text-wrap:balance}
   <p class="up">Grandsons of</p>
   <h3 class="up">Mrs. Shashi &amp;<br>Late Mr. Maksud Khan Pathan</h3>
 </section>
-<section class="pair " data-a>
-  <h2><span class="nl">Jahangir</span><span class="amp">&amp;</span><span class="nr">Fida</span></h2>
-  <p class="up">Fida is the daughter of</p><h3 class="up">Mr. Imran Khan<br>(Chotu Khan)</h3><p class="firm up">Indian Trailor Service</p>
-</section>
-<section class="pair tint" data-a>
-  <h2><span class="nl">Tanveer</span><span class="amp">&amp;</span><span class="nr">Fiza</span></h2>
-  <p class="up">Fiza is the daughter of</p><h3 class="up">Mr. Nadir Khan<br>Nawab Khan Pathan<br>(Baba Khan)</h3><p class="firm up">Nawab Builders</p>
-</section>
-
-<section class="ehead"><h2 class="up">The celebrations</h2><p class="orn up"><svg viewBox="-3 -1 30 30" aria-hidden="true"><use href="#st" fill="currentColor"/></svg></p></section>
-<div class="evg">
-<article class="ev " data-a>
-  <h3 class="up">Haldi &amp; Mehendi</h3>
-  <div class="dial"><svg viewBox="0 0 220 250" aria-hidden="true"><path pathLength="1" d="M4 246V112C4 88 18 78 34 74C40 50 62 44 80 40C94 34 104 20 110 6C116 20 126 34 140 40C158 44 180 50 186 74C202 78 216 88 216 112V246Z"/></svg>
-    <span class="wd">Wednesday</span><b class="num"><span>2</span><span>3</span></b><span class="mo">December 2026</span></div>
-  <address class="up">567, Aman Township, Behind Ekta Restaurant, Samarkha Chowkdi, <span class="nb">Anand – 388001</span></address>
-  <p class="acts up"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=567%2C%20Aman%20Township%2C%20Behind%20Ekta%20Restaurant%2C%20Samarkha%20Chowkdi%2C%20Anand%20%E2%80%93%20388001" target="_blank" rel="noopener">Directions</a><a class="btn alt" href="haldi-mehendi.ics">Add to calendar</a></p>
-</article>
-<article class="ev tint" data-a>
-  <h3 class="up">Nikkah</h3><p class="who up">Jahangir &amp; Fida</p>
-  <div class="dial"><svg viewBox="0 0 220 250" aria-hidden="true"><path pathLength="1" d="M4 246V112C4 88 18 78 34 74C40 50 62 44 80 40C94 34 104 20 110 6C116 20 126 34 140 40C158 44 180 50 186 74C202 78 216 88 216 112V246Z"/></svg>
-    <span class="wd">Friday</span><b class="num"><span>2</span><span>5</span></b><span class="mo">December 2026</span></div>
-  <address class="up">HG Farm, Piplaj–Pirana Road, Opposite Dev Hotel, Octroi Naka, Ahmedabad</address>
-  <p class="acts up"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=HG%20Farm%2C%20Piplaj%E2%80%93Pirana%20Road%2C%20Opposite%20Dev%20Hotel%2C%20Octroi%20Naka%2C%20Ahmedabad" target="_blank" rel="noopener">Directions</a><a class="btn alt" href="nikkah-jahangir-fida.ics">Add to calendar</a></p>
-</article>
-<article class="ev " data-a>
-  <h3 class="up">Nikkah</h3><p class="who up">Tanveer &amp; Fiza</p>
-  <div class="dial"><svg viewBox="0 0 220 250" aria-hidden="true"><path pathLength="1" d="M4 246V112C4 88 18 78 34 74C40 50 62 44 80 40C94 34 104 20 110 6C116 20 126 34 140 40C158 44 180 50 186 74C202 78 216 88 216 112V246Z"/></svg>
-    <span class="wd">Saturday</span><b class="num"><span>2</span><span>6</span></b><span class="mo">December 2026</span></div>
-  <address class="up">64, Baba Khan Bungalow, Beside Rukshar Apartment, Nawab Khan Ki Chaali, <span class="nb">Shah-e-Alam,</span> Ahmedabad</address>
-  <p class="acts up"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=64%2C%20Baba%20Khan%20Bungalow%2C%20Beside%20Rukshar%20Apartment%2C%20Nawab%20Khan%20Ki%20Chaali%2C%20Shah-e-Alam%2C%20Ahmedabad" target="_blank" rel="noopener">Directions</a><a class="btn alt" href="nikkah-tanveer-fiza.ics">Add to calendar</a></p>
-</article>
-<article class="ev tint" data-a>
-  <h3 class="up">Reception</h3><p class="who up">Both couples together</p>
-  <div class="dial"><svg viewBox="0 0 220 250" aria-hidden="true"><path pathLength="1" d="M4 246V112C4 88 18 78 34 74C40 50 62 44 80 40C94 34 104 20 110 6C116 20 126 34 140 40C158 44 180 50 186 74C202 78 216 88 216 112V246Z"/></svg>
-    <span class="wd">Monday</span><b class="num"><span>2</span><span>8</span></b><span class="mo">December 2026</span></div>
-  <address class="up">HG Farm, Piplaj–Pirana Road, Opposite Dev Hotel, Octroi Naka, Ahmedabad</address>
-  <p class="acts up"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=HG%20Farm%2C%20Piplaj%E2%80%93Pirana%20Road%2C%20Opposite%20Dev%20Hotel%2C%20Octroi%20Naka%2C%20Ahmedabad" target="_blank" rel="noopener">Directions</a><a class="btn alt" href="reception.ics">Add to calendar</a></p>
-</article>
-</div>
+<section class="pinw" id="duo"><div class="pin duo"><h2 class="dh">Two brothers,<br>two beautiful beginnings</h2><div class="cols"><div class="col ca"><svg viewBox="0 0 100 230" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 228V62C2 46 9 41 17 39C20 27 30 24 37 21C43 18 47 11 50 3C53 11 57 18 63 21C70 24 80 27 83 39C91 41 98 46 98 62V228Z"/></svg>
+    <h2>Jahangir<span class="amp">&amp;</span>Fida</h2><div class="dad"><p>Fida is the<br>daughter of</p><h3>Mr. Imran Khan<br>(Chotu Khan)</h3><p class="firm">Indian Trailor Service</p></div></div><div class="col cb"><svg viewBox="0 0 100 230" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 228V62C2 46 9 41 17 39C20 27 30 24 37 21C43 18 47 11 50 3C53 11 57 18 63 21C70 24 80 27 83 39C91 41 98 46 98 62V228Z"/></svg>
+    <h2>Tanveer<span class="amp">&amp;</span>Fiza</h2><div class="dad"><p>Fiza is the<br>daughter of</p><h3>Mr. Nadir Khan<br>Nawab Khan Pathan<br>(Baba Khan)</h3><p class="firm">Nawab Builders</p></div></div><img class="cm" src="art/medal.webp" alt=""></div></div></section>
+<section class="pinw" id="dates"><div class="pin dates">
+  <p class="cap">The celebrations</p>
+  <div class="stack s1"><div class="pn" data-i="0"><h3>Haldi &amp; Mehendi</h3><p class="who">Jahangir &amp; Fida, Tanveer &amp; Fiza</p></div><div class="pn" data-i="1"><h3>Nikkah</h3><p class="who">Jahangir &amp; Fida</p></div><div class="pn" data-i="2"><h3>Nikkah</h3><p class="who">Tanveer &amp; Fiza</p></div><div class="pn" data-i="3"><h3>Reception</h3><p class="who">Both couples together</p></div></div>
+  <div class="dial" id="dial"><svg viewBox="0 0 220 250" aria-hidden="true"><path pathLength="1" d="M4 246V112C4 88 18 78 34 74C40 50 62 44 80 40C94 34 104 20 110 6C116 20 126 34 140 40C158 44 180 50 186 74C202 78 216 88 216 112V246Z"/></svg>
+    <div class="stack wdd"><div class="pn" data-i="0"><span class="wd">Wednesday</span></div><div class="pn" data-i="1"><span class="wd">Friday</span></div><div class="pn" data-i="2"><span class="wd">Saturday</span></div><div class="pn" data-i="3"><span class="wd">Monday</span></div></div>
+    <b class="num" aria-hidden="true"><span>2</span><span class="reel"><span class="rl" id="reel"><i>3</i><i>5</i><i>6</i><i>8</i></span></span></b>
+    <span class="mo">December 2026</span><img class="dr dr1" src="art/rose.webp" alt=""><img class="dr dr2" src="art/rose.webp" alt=""></div>
+  <div class="stack s2"><div class="pn" data-i="0"><p class="sr">23 December 2026</p><address>567, Aman Township, Behind Ekta Restaurant, Samarkha Chowkdi, <span class="nb">Anand – 388001</span></address><p class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=567%2C%20Aman%20Township%2C%20Behind%20Ekta%20Restaurant%2C%20Samarkha%20Chowkdi%2C%20Anand%20%E2%80%93%20388001" target="_blank" rel="noopener">Directions</a><a class="btn alt" href="haldi-mehendi.ics">Add to calendar</a></p></div><div class="pn" data-i="1"><p class="sr">25 December 2026</p><address>HG Farm, Piplaj–Pirana Road, Opposite Dev Hotel, Octroi Naka, Ahmedabad</address><p class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=HG%20Farm%2C%20Piplaj%E2%80%93Pirana%20Road%2C%20Opposite%20Dev%20Hotel%2C%20Octroi%20Naka%2C%20Ahmedabad" target="_blank" rel="noopener">Directions</a><a class="btn alt" href="nikkah-jahangir-fida.ics">Add to calendar</a></p></div><div class="pn" data-i="2"><p class="sr">26 December 2026</p><address>64, Baba Khan Bungalow, Beside Rukshar Apartment, Nawab Khan Ki Chaali, <span class="nb">Shah-e-Alam,</span> Ahmedabad</address><p class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=64%2C%20Baba%20Khan%20Bungalow%2C%20Beside%20Rukshar%20Apartment%2C%20Nawab%20Khan%20Ki%20Chaali%2C%20Shah-e-Alam%2C%20Ahmedabad" target="_blank" rel="noopener">Directions</a><a class="btn alt" href="nikkah-tanveer-fiza.ics">Add to calendar</a></p></div><div class="pn" data-i="3"><p class="sr">28 December 2026</p><address>HG Farm, Piplaj–Pirana Road, Opposite Dev Hotel, Octroi Naka, Ahmedabad</address><p class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=HG%20Farm%2C%20Piplaj%E2%80%93Pirana%20Road%2C%20Opposite%20Dev%20Hotel%2C%20Octroi%20Naka%2C%20Ahmedabad" target="_blank" rel="noopener">Directions</a><a class="btn alt" href="reception.ics">Add to calendar</a></p></div></div>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</div></section>
 <section class="end">
   <div class="cal"><img class="du" src="art/dua.webp" alt="بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ"></div>
   <p class="up">May Allah bless you both<br>and unite you in goodness.</p><p class="orn up"><svg viewBox="-3 -1 30 30" aria-hidden="true"><use href="#st" fill="currentColor"/></svg></p>
@@ -246,11 +230,43 @@ address{font-style:normal;max-width:27ch;margin:0 auto;text-wrap:balance}
 </section>
 <div class="scene" data-a><img class="me" src="art/medal.webp" alt=""><img class="br" src="art/bride.webp" alt="A seated bride in a deep red veil"><img class="gr" src="art/groom.webp" alt="A groom in black sitting across from her"></div>
 </div>
-</main>
+<footer>Invitation by <a href="https://www.dealosuae.com" target="_blank" rel="noopener">DealOS</a><br><a href="https://wa.me/971558724533" target="_blank" rel="noopener">+971 55 872 4533</a> · <a href="mailto:dealosdubai@gmail.com">dealosdubai@gmail.com</a></footer>
+</main><canvas id="pt" aria-hidden="true"></canvas>
 <script>
 {
 const root=document.documentElement,env=document.querySelector('#env'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=v=>{v=cl(v);return v*v*(3-2*v)},sg=(p,a,b)=>sm((p-a)/(b-a));
+const duo=$('#duo'),dates=$('#dates'),ca=$('.ca'),cb=$('.cb'),cm=$('.cm'),dh=$('.dh'),dads=$$('.dad'),reel=$('#reel'),dial=$('#dial path'),dialw=$('#dial'),dr=$$('.dr'),dots=$$('.dots i'),bqs=$$('.bq'),pn=$$('.pn').map(e=>[e,+e.dataset.i,e.closest('.wdd')?.4:1]);
+let H=innerHeight,W=$('main').clientWidth,cur=0,vel=0,last=-1;
+const prog=e=>cl(-e.getBoundingClientRect().top/(e.offsetHeight-H)),lead=e=>cl(1-e.getBoundingClientRect().top/H);
+const s={u:0,d:0,l:0,k:0};
+const scene=(dt)=>{const f=still?1:Math.min(1,dt*8),to=(k,v)=>s[k]+=(v-s[k])*f;
+ to('u',lead(duo)*.4+prog(duo)*.6);to('l',lead(dates));to('d',prog(dates));
+ const a=sg(s.u,.28,.62),b=sg(s.u,.6,.82);
+ ca.style.transform=`translateX(${(a-1)*130}%) rotate(${(a-1)*9}deg)`;cb.style.transform=`translateX(${(1-a)*130}%) rotate(${(1-a)*9}deg)`;
+ cm.style.transform=`scale(${sg(s.u,.5,.74)}) rotate(${(1-sg(s.u,.5,.95))*-220}deg)`;dh.style.opacity=sg(s.u,.24,.42);dh.style.transform=`translateY(${(1-sg(s.u,.24,.45))*30}px)`;
+ for(const e of dads){e.style.opacity=b;e.style.transform=`translateY(${(1-b)*26}px)`}
+ // dates: hold, then turn
+ const x=cl(s.d*1.06-.03)*3,n=Math.min(2,Math.floor(x)),pos=n+sg(x-n,.3,.8),act=Math.round(pos);
+ for(const [e,i,m] of pn){const d=i-pos,ad=Math.abs(d);e.style.visibility=ad>.75?'hidden':'visible';e.style.opacity=cl(1.15-ad*1.75);e.style.transform=`translateX(${d*70*m}%) rotateY(${d*-55}deg)`;e.style.pointerEvents=i===act?'auto':'none'}
+ reel.style.transform=`translateY(${-pos*25}%)`;dial.style.strokeDashoffset=1-sg(s.l,.35,1);
+ dialw.style.transform=`rotateY(${Math.sin(pos*Math.PI)*14}deg) scale(${1-Math.abs(Math.sin(pos*Math.PI))*.05})`;
+ dr.forEach((e,i)=>e.style.transform=`scale(${sg(s.l,.6,1)}) rotate(${(i?-1:1)*pos*120}deg)`);dots.forEach((e,i)=>e.classList.toggle('on',i===act));
+ for(const e of bqs){const r=e.offsetTop+e.parentNode.offsetTop-scrollY,v=+e.dataset.v;if(r<H*1.5&&r>-H){e.style.transform=`translateY(${((r/H-.5)*-70*(v-.2)).toFixed(1)}px)`;const t=sg(1-r/H,.04,.42);e._b=(e._b||0)+(t-(e._b||0))*f;e.style.setProperty('--b',e._b.toFixed(3))}}
+};
+// petals: drift on a breeze, lifted and spun by the scroll
+const cv=$('#pt'),cx=cv.getContext('2d'),im=new Image();im.src='art/petal.webp';let P=[],dpr=1;
+const spawn=(q,top)=>{const e=Math.random();q.x=e<.36?Math.random()*W*.2:e<.72?W*(.8+Math.random()*.2):Math.random()*W;q.y=top?-30:Math.random()*H;q.z=.5+Math.random()*.7;q.a=Math.random()*6.3;q.b=Math.random()*6.3;q.v=.6+Math.random()*.7;q.i=Math.random()*4|0;return q};
+const size=()=>{H=innerHeight;W=$('main').clientWidth;dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=H*dpr;const n=W<700?24:30;while(P.length<n)P.push(spawn({}));P.length=n};
+const petals=(dt,t)=>{cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);if(!im.naturalWidth)return;const X0=(innerWidth-W)/2,gust=Math.sin(t*.35)*16+Math.sin(t*.9)*7;
+ for(const q of P){q.y+=(30+26*q.z)*q.v*dt-vel*.35*q.z;q.x+=(gust+Math.sin(t*1.1+q.b)*20)*dt+vel*.05*Math.sin(q.b);q.a+=(q.v*.8+Math.abs(vel)*.02)*dt;
+  if(q.y>H+40)spawn(q,1);else if(q.y<-70){spawn(q);q.y=H+30}if(q.x<-30)q.x=W+20;if(q.x>W+30)q.x=-20;
+  const mid=1-Math.min(1,Math.abs(q.x/W-.5)/.36),g=23*q.z,fl=.3+.7*Math.abs(Math.cos(t*q.v*1.3+q.b)),c=Math.cos(q.a),n=Math.sin(q.a);
+  cx.setTransform(c*dpr,n*dpr,-n*fl*dpr,c*fl*dpr,(q.x+X0)*dpr,q.y*dpr);cx.globalAlpha=.95-.68*mid;cx.drawImage(im,q.i*96,0,96,96,-g/2,-g/2,g,g)}};
+let lt=performance.now(),sy=scrollY;
+const tick=n=>{requestAnimationFrame(tick);if(document.hidden){lt=n;return}const dt=Math.min(.05,(n-lt)/1000);lt=n;vel+=((scrollY-sy)-vel)*.2;sy=scrollY;scene(dt);if(!still)petals(dt,n/1000)};
+size();addEventListener('resize',()=>{if(innerWidth!==size.w||Math.abs(innerHeight-H)>1){size.w=innerWidth;size()}});requestAnimationFrame(tick);
 const show=e=>e.classList.add(e.hasAttribute('data-a')?'on':'in');
 let io;
 const watch=()=>{const all=[...document.querySelectorAll('[data-a],.cal,.up')].filter(e=>e.hasAttribute('data-a')||!e.closest('[data-a]'));
