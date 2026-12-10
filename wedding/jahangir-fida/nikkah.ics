@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding Invitation//EN
+BEGIN:VEVENT
+UID:jahangir-fida-nikkah@dealosuae.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Jahangir’s Nikkah | Jahangir & Fida
+LOCATION:HG Farm\, Piplaj–Pirana Road\, Opposite Dev Hotel\, Octroi Naka\, Ahmedabad
+END:VEVENT
+END:VCALENDAR

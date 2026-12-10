@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding Invitation//EN
+BEGIN:VEVENT
+UID:tanveer-fiza-reception@dealosuae.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Reception | Tanveer & Fiza
+LOCATION:HG Farm\, Piplaj–Pirana Road\, Opposite Dev Hotel\, Octroi Naka\, Ahmedabad
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding Invitation//EN
+BEGIN:VEVENT
+UID:tanveer-fiza-nikkah@dealosuae.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Tanveer’s Nikkah | Tanveer & Fiza
+LOCATION:64\, Baba Khan Bungalow\, Beside Rukshar Apartment\, Nawab Khan Ki Chaali\, Shah-e-Alam\, Ahmedabad
+END:VEVENT
+END:VCALENDAR
