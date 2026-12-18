@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A message for VEE</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="An animated love message told in eight full-screen scenes with soft watercolor flowers: a bougainvillea arch, a rose bouquet with a ring, a vine pillar and a pink carriage. Tap Open, scroll through each scene, and tap anywhere for floating hearts. Gentle music with a sound toggle. Also known as a digital love letter or animated greeting card.">
+<style>
+@font-face{font-family:Allura;src:url(f/allura.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lora;font-weight:400;src:url(f/lora-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lora;font-weight:500;src:url(f/lora-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lora;font-weight:400;font-style:italic;src:url(f/lora-400i.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lora;font-weight:500;font-style:italic;src:url(f/lora-500i.woff2) format("woff2");font-display:swap}
+:root{--ink:#5a3445;--soft:#8a6272;--rose:#b83a68;--blush:#f6d9de;--ivory:#fbf6ef;--gold:#c79a5b;--w:min(100vw,52svh);--u:calc(var(--w)/100)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#f3e6e2;overflow:hidden}
+body{font-family:Lora,Georgia,serif;color:var(--ink)}
+.stage{position:relative;width:var(--w);height:100svh;margin:0 auto;overflow:hidden;background:
+ radial-gradient(120% 40% at 10% 0%,#f9d8dc 0,transparent 60%),
+ radial-gradient(90% 40% at 100% 30%,#f6e3cf 0,transparent 60%),
+ radial-gradient(90% 40% at 0% 62%,#e5ead5 0,transparent 60%),
+ radial-gradient(120% 40% at 90% 100%,#f7d6dc 0,transparent 60%),var(--ivory);
+ box-shadow:0 0 60px rgba(120,60,80,.12)}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.deck{position:absolute;inset:0;overflow-y:scroll;overflow-x:hidden;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;scroll-behavior:smooth}
+.deck::-webkit-scrollbar{display:none}
+.deck.lock{overflow-y:hidden}
+.sc{position:relative;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 calc(var(--u)*9)}
+.sc>*{position:relative;z-index:2}
+.art{position:absolute!important;z-index:1!important;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.sway{transform-origin:50% 0;animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
+.bob{animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 calc(var(--u)*-1.2)}}
+/* type */
+.script{font-family:Allura,cursive;font-weight:400;line-height:1.02;color:var(--rose)}
+.big{font-size:calc(var(--u)*17)}
+.mid{font-size:calc(var(--u)*12.5)}
+.sm{font-size:calc(var(--u)*9.5)}
+.body{font-style:italic;font-size:calc(var(--u)*4.5);line-height:1.62;color:var(--ink)}
+.body b{font-weight:500;font-style:italic;color:var(--rose)}
+.kick{font-size:calc(var(--u)*2.9);letter-spacing:.34em;text-transform:uppercase;color:var(--soft);font-weight:500}
+.gap{height:calc(var(--u)*4)}
+.ln{opacity:0;transform:translateY(calc(var(--u)*3));filter:blur(4px);transition:opacity 1.1s ease,transform 1.1s ease,filter 1.1s ease}
+.on .ln{opacity:1;transform:none;filter:none;transition-delay:var(--d,0s)}
+.art.fade{opacity:0;transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.on .art.fade{opacity:1}
+/* gate */
+.archbox{position:absolute!important;left:-9%;width:118%;bottom:3%;z-index:1!important;transition:transform 1.5s cubic-bezier(.6,0,.3,1),opacity 1.3s ease .2s;transform-origin:50% 62%}
+.archbox img{display:block;width:100%;height:auto}
+.archin{position:absolute;left:29%;right:29%;top:27%;bottom:17%;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+.go .archbox{transform:scale(2.6);opacity:0}
+.go .archin{opacity:0;transition:opacity .5s}
+.btn{margin-top:calc(var(--u)*6);font:italic 500 calc(var(--u)*4.4)/1 Lora,serif;color:#fff;background:linear-gradient(180deg,#c9567f,#b03162);border:0;border-radius:99px;padding:calc(var(--u)*3.4) calc(var(--u)*8);box-shadow:0 8px 24px rgba(184,58,104,.32),inset 0 1px 0 rgba(255,255,255,.35);cursor:pointer;animation:pulse 2.6s ease-in-out infinite}
+.btn:active{transform:scale(.96)}
+@keyframes pulse{0%,100%{box-shadow:0 8px 24px rgba(184,58,104,.3),0 0 0 0 rgba(184,58,104,.3)}50%{box-shadow:0 8px 24px rgba(184,58,104,.3),0 0 0 calc(var(--u)*3) rgba(184,58,104,0)}}
+.btn.ghost{background:transparent;color:var(--rose);border:1px solid rgba(184,58,104,.45);box-shadow:none;animation:none}
+.heart{width:calc(var(--u)*12);height:calc(var(--u)*11);margin-bottom:calc(var(--u)*3)}
+.heart path{fill:none;stroke:var(--rose);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:140;stroke-dashoffset:140;animation:draw 3.2s ease forwards .6s,beat 2.4s ease-in-out infinite 4s;transform-origin:50% 50%}
+@keyframes draw{to{stroke-dashoffset:0;fill:rgba(184,58,104,.14)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+/* cards, list */
+.list{list-style:none;text-align:left;margin:calc(var(--u)*4) 0;width:100%}
+.list li{display:flex;gap:calc(var(--u)*3);align-items:center;font-style:italic;font-size:calc(var(--u)*4.4);line-height:1.35;padding:calc(var(--u)*2.6) calc(var(--u)*4);margin-bottom:calc(var(--u)*2.6);background:rgba(255,255,255,.6);border:1px solid rgba(184,58,104,.18);border-radius:calc(var(--u)*3);backdrop-filter:blur(2px)}
+.list i{flex:none;width:calc(var(--u)*5.6);height:calc(var(--u)*5.6);border-radius:50%;border:1.5px solid var(--rose);display:grid;place-items:center;color:var(--rose);font-style:normal;font-size:calc(var(--u)*3.2)}
+.cards{display:grid;gap:calc(var(--u)*2.6);margin:calc(var(--u)*4) 0;width:100%}
+.card{padding:calc(var(--u)*3.6) calc(var(--u)*4);background:rgba(255,255,255,.62);border:1px solid rgba(199,154,91,.4);border-radius:calc(var(--u)*3);font-style:italic;font-size:calc(var(--u)*4.4);backdrop-filter:blur(2px)}
+.card small{display:block;font-style:normal;font-size:calc(var(--u)*2.7);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:calc(var(--u)*1)}
+.sign{font-family:Allura,cursive;font-size:calc(var(--u)*13);color:var(--rose);line-height:1}
+.hint{position:absolute!important;bottom:calc(var(--u)*4);left:50%;translate:-50% 0;z-index:3!important;font-size:calc(var(--u)*2.6);letter-spacing:.3em;text-transform:uppercase;color:var(--soft);opacity:.75;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{translate:-50% 0}50%{translate:-50% calc(var(--u)*-1.4)}}
+.snd{position:absolute;top:calc(var(--u)*4);right:calc(var(--u)*4);z-index:9;width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:50%;border:1px solid rgba(184,58,104,.35);background:rgba(255,255,255,.7);color:var(--rose);display:none;place-items:center;cursor:pointer;font-size:calc(var(--u)*4)}
+.snd.show{display:grid}
+.snd.off::after{content:"";position:absolute;width:60%;height:1.5px;background:var(--rose);rotate:-45deg}
+@media (prefers-reduced-motion:reduce){.sway,.bob,.btn,.hint{animation:none}.ln{transition-duration:.01s}.archbox{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<canvas id="cv"></canvas>
+<button class="snd" id="snd" aria-label="Toggle music">&#9835;</button>
+<div class="deck lock" id="deck">
+
+<!-- 0 gate -->
+<section class="sc on" id="s0">
+  <div class="archbox" id="arch">
+    <img src="a/arch.webp" alt="" draggable="false">
+    <div class="archin">
+      <svg class="heart" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 40C8 28 3 19 3 12.5 3 7.5 7 4 11.5 4c5 0 9 3.6 12.5 8.4C27.500 7.600 31.500 4 36.500 4 41 4 45 7.500 45 12.500 45 19 40 28 24 40z"/></svg>
+      <div class="kick">a message for</div>
+      <div class="script big" style="margin-top:calc(var(--u)*1)">Vee</div>
+      <button class="btn" id="open">Open it</button>
+    </div>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="sc" id="s1" style="justify-content:flex-start;padding-top:calc(var(--w)*.98)">
+  <img class="art sway fade" src="a/bouquet.webp" alt="" draggable="false" style="top:-2%;left:19%;width:62%">
+  <div class="script mid ln" style="--d:.3s">I love you, Vee,</div>
+  <div class="script mid ln" style="--d:.9s">my baby girl.</div>
+  <div class="gap"></div>
+  <p class="body ln" style="--d:1.7s">You are my whole heart,<br>my beautiful little baby.</p>
+  <div class="hint">scroll</div>
+</section>
+
+<!-- 2 -->
+<section class="sc" id="s2">
+  <img class="art fade" src="a/pillar.webp" alt="" draggable="false" style="left:-17%;bottom:-3%;width:42%">
+  <img class="art fade" src="a/pillar.webp" alt="" draggable="false" style="right:-17%;bottom:-3%;width:42%;transform:scaleX(-1)">
+  <div class="kick ln" style="--d:.1s">right now</div>
+  <div class="script big ln" style="--d:.4s;margin:calc(var(--u)*2) 0 calc(var(--u)*4)">I miss you.</div>
+  <p class="body ln" style="--d:1.1s">I miss you more than words can hold.</p>
+  <div class="gap"></div>
+  <p class="body ln" style="--d:1.9s">If today feels heavy, set it down for a moment and breathe. I'm right here with you, every minute.</p>
+  <div class="gap"></div>
+  <p class="body ln" style="--d:2.7s">You are so <b>loved</b>.<br>And you're doing so well.</p>
+  <div style="height:calc(var(--u)*22)"></div>
+  <div class="hint">scroll</div>
+</section>
+
+<!-- 3 -->
+<section class="sc" id="s3" style="justify-content:space-between;padding-top:calc(var(--u)*13);padding-bottom:calc(var(--u)*13)">
+  <div>
+    <div class="script mid ln" style="--d:.2s">It's certain.</div>
+    <div class="kick ln" style="--d:.8s;margin-top:calc(var(--u)*2)">undeniably certain</div>
+  </div>
+  <img class="art bob fade" src="a/carriage.webp" alt="" draggable="false" style="position:relative!important;width:96%;transform:translateX(-30%);" id="carr">
+  <div>
+    <div class="script sm ln" style="--d:1.2s">You are coming<br>to be with me.</div>
+    <p class="body ln" style="--d:1.9s;margin-top:calc(var(--u)*3)">Within a few months, for sure.<br>And my heart knows we'll meet even sooner, <b>within a month or so</b>.</p>
+  </div>
+  <div class="hint">scroll</div>
+</section>
+
+<!-- 4 -->
+<section class="sc" id="s4" style="justify-content:flex-start;padding-top:calc(var(--w)*.62)">
+  <img class="art sway fade" src="a/bouquet.webp" alt="" draggable="false" style="top:-3%;left:-14%;width:46%">
+  <img class="art sway fade" src="a/bouquet.webp" alt="" draggable="false" style="top:-3%;right:-14%;width:46%;transform:scaleX(-1);animation-delay:-3s">
+  <div class="script mid ln" style="--d:.2s">Then I get<br>to see you.</div>
+  <ul class="list">
+    <li class="ln" style="--d:.9s"><i>&#10003;</i>Set up one more gym</li>
+    <li class="ln" style="--d:1.4s"><i>&#10003;</i>Finish selling the CRM</li>
+    <li class="ln" style="--d:1.9s"><i>&#9825;</i>See my Vee</li>
+  </ul>
+  <p class="body ln" style="--d:2.6s">Every hour I work is a step closer to you.</p>
+  <div class="hint">scroll</div>
+</section>
+
+<!-- 5 -->
+<section class="sc" id="s5">
+  <div class="archbox fade2" style="bottom:1%">
+    <img src="a/arch.webp" alt="" draggable="false" style="opacity:.95">
+    <div class="archin" style="top:30%;bottom:15%">
+      <div class="script ln" style="--d:.3s;line-height:1.05;font-size:calc(var(--u)*8.4)">You'll be<br>in my arms.</div>
+      <div class="gap"></div>
+      <p class="body ln" style="--d:1.2s;font-size:calc(var(--u)*4.1)">And everything<br>will be <b>better</b>.</p>
+    </div>
+  </div>
+  <div class="hint">scroll</div>
+</section>
+
+<!-- 6 -->
+<section class="sc" id="s6">
+  <img class="art fade" src="a/pillar.webp" alt="" draggable="false" style="left:-19%;bottom:-3%;width:40%">
+  <img class="art fade" src="a/pillar.webp" alt="" draggable="false" style="right:-19%;bottom:-3%;width:40%;transform:scaleX(-1)">
+  <div class="script mid ln" style="--d:.2s">We're going to<br>have it all.</div>
+  <div class="cards">
+    <div class="card ln" style="--d:.9s"><small>our</small>Dream cars</div>
+    <div class="card ln" style="--d:1.4s"><small>every</small>Dream we've talked about</div>
+    <div class="card ln" style="--d:1.9s"><small>literally</small>Everything</div>
+  </div>
+  <div style="height:calc(var(--u)*14)"></div>
+  <div class="hint">scroll</div>
+</section>
+
+<!-- 7 -->
+<section class="sc" id="s7" style="justify-content:flex-start;padding-top:calc(var(--w)*.88)">
+  <img class="art sway fade" src="a/bouquet.webp" alt="" draggable="false" style="top:-2%;left:20%;width:60%;transform:scaleX(-1)">
+  <div class="script mid ln" style="--d:.3s">I love you, Vee,</div>
+  <p class="body ln" style="--d:1s;margin-top:calc(var(--u)*2)">my beautiful little baby.</p>
+  <div class="gap"></div>
+  <p class="body ln" style="--d:1.8s">Soon, my love.<br><b>Very soon.</b></p>
+  <div class="gap"></div>
+  <div class="kick ln" style="--d:2.6s;margin-top:calc(var(--u)*2)">yours, always</div>
+  <div class="sign ln" style="--d:3s;margin:calc(var(--u)*2) 0 calc(var(--u)*3)">Nihal</div>
+  <button class="btn ghost ln" id="again" style="--d:3.6s">Read it again</button>
+</section>
+
+</div>
+</div>
+
+<script>
+(function(){
+  var deck=document.getElementById('deck'),stage=document.getElementById('stage'),
+      scs=[].slice.call(document.querySelectorAll('.sc')),
+      reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var carr=document.getElementById('carr');
+  carr.style.transition='transform 2.6s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease';
+
+  /* scene activation */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting&&e.intersectionRatio>.55){
+        e.target.classList.add('on');
+        if(e.target.id==='s3')carr.style.transform='translateX(0)';
+      }else if(!e.isIntersecting||e.intersectionRatio<.1){
+        if(e.target.id!=='s0'){e.target.classList.remove('on');}
+        if(e.target.id==='s3')carr.style.transform='translateX(-30%)';
+      }
+    });
+  },{root:deck,threshold:[0,.1,.55,.8]});
+  scs.forEach(function(s){io.observe(s)});
+
+  /* audio: soft music box + pad */
+  var ac=null,master=null,playing=false,timer=null,step=0;
+  var chords=[[48,55,60,64,67,71],[45,52,60,64,67,72],[41,48,57,60,64,69],[43,50,59,62,67,74]];
+  function hz(m){return 440*Math.pow(2,(m-69)/12)}
+  function tone(m,t,dur,vol,type){
+    var o=ac.createOscillator(),g=ac.createGain();
+    o.type=type||'sine';o.frequency.value=hz(m);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05);
+  }
+  function startAudio(){
+    if(ac){if(ac.state==='suspended')ac.resume();return}
+    var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    ac=new C();
+    var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;
+    var dl=ac.createDelay(1);dl.delayTime.value=.42;
+    var fb=ac.createGain();fb.gain.value=.38;
+    var wet=ac.createGain();wet.gain.value=.45;
+    master=ac.createGain();master.gain.value=.0001;
+    master.connect(lp);lp.connect(ac.destination);
+    lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(ac.destination);
+    master.gain.linearRampToValueAtTime(.5,ac.currentTime+3);
+    playing=true;schedule();
+  }
+  function schedule(){
+    if(!ac)return;
+    var t=ac.currentTime+.05,c=chords[Math.floor(step/12)%4],i=step%12;
+    var pat=[0,2,3,4,3,2,1,3,4,5,4,3];
+    if(i===0){tone(c[0]-12,t,5.2,.1,'sine');tone(c[1]-12,t,5.2,.05,'sine');tone(c[3],t,5.2,.03,'triangle')}
+    if(playing){tone(c[pat[i]]+12,t,1.8,.075,'sine');if(i%3===0)tone(c[pat[i]]+24,t+.01,1.1,.025,'sine')}
+    step++;
+    timer=setTimeout(schedule,520);
+  }
+  var snd=document.getElementById('snd');
+  snd.onclick=function(ev){
+    ev.stopPropagation();
+    if(!ac)return;
+    playing=!playing;snd.classList.toggle('off',!playing);
+    master.gain.cancelScheduledValues(ac.currentTime);
+    master.gain.linearRampToValueAtTime(playing?.5:.0001,ac.currentTime+.6);
+  };
+
+  /* open */
+  var opened=false;
+  function go(i){var s=scs[Math.max(0,Math.min(scs.length-1,i))];deck.scrollTo({top:s.offsetTop,behavior:reduce?'auto':'smooth'})}
+  document.getElementById('open').onclick=function(ev){
+    ev.stopPropagation();
+    if(opened)return;opened=true;
+    startAudio();snd.classList.add('show');
+    document.getElementById('s0').classList.add('go');
+    burst(stage.clientWidth/2,stage.clientHeight*.5,26);
+    setTimeout(function(){deck.classList.remove('lock');go(1)},reduce?50:1100);
+  };
+  document.getElementById('again').onclick=function(ev){ev.stopPropagation();go(0);
+    setTimeout(function(){document.getElementById('s0').classList.remove('go')},900)};
+
+  /* keyboard */
+  addEventListener('keydown',function(e){
+    if(!opened)return;
+    var cur=Math.round(deck.scrollTop/deck.clientHeight);
+    if(['ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(cur+1)}
+    if(['ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(cur-1)}
+  });
+
+  /* particles */
+  var cv=document.getElementById('cv'),cx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(2,devicePixelRatio||1);
+  function size(){W=stage.clientWidth;H=stage.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener('resize',size);
+  var ps=[],hs=[];
+  function petal(init){
+    return{x:Math.random()*W,y:init?Math.random()*H:-20,s:5+Math.random()*7,r:Math.random()*6.28,vr:(Math.random()-.5)*.03,
+      vy:.35+Math.random()*.6,ph:Math.random()*6.28,sw:.4+Math.random()*.7,
+      c:['#f4b6c4','#f7cfd6','#ee9fb5','#fbe3d3'][Math.floor(Math.random()*4)],a:.45+Math.random()*.4}
+  }
+  var N=reduce?0:16;for(var i=0;i<N;i++)ps.push(petal(true));
+  function drawPetal(p){
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=p.a;cx.fillStyle=p.c;
+    cx.beginPath();cx.moveTo(0,-p.s);cx.bezierCurveTo(p.s*.9,-p.s*.6,p.s*.8,p.s*.5,0,p.s);
+    cx.bezierCurveTo(-p.s*.8,p.s*.5,-p.s*.9,-p.s*.6,0,-p.s);cx.fill();cx.restore();
+  }
+  function drawHeart(h){
+    cx.save();cx.translate(h.x,h.y);cx.scale(h.s,h.s);cx.globalAlpha=h.a;cx.fillStyle=h.c;
+    cx.beginPath();cx.moveTo(0,.35);cx.bezierCurveTo(-1,-.4,-.55,-1,0,-.5);cx.bezierCurveTo(.55,-1,1,-.4,0,.35);cx.fill();cx.restore();
+  }
+  function burst(x,y,n){
+    if(reduce)n=4;
+    for(var i=0;i<n;i++){var a=Math.random()*6.28,v=.8+Math.random()*2.2;
+      hs.push({x:x,y:y,vx:Math.cos(a)*v*.7,vy:Math.sin(a)*v-1.3,s:5+Math.random()*9,a:.9,
+        c:['#e0668a','#f08aa7','#f4b6c4','#c79a5b'][Math.floor(Math.random()*4)]})}
+  }
+  stage.addEventListener('pointerdown',function(e){
+    if(e.target.closest('button'))return;
+    var r=stage.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top,8);
+  });
+  var last=0;
+  function frame(t){
+    cx.clearRect(0,0,W,H);
+    ps.forEach(function(p){
+      p.y+=p.vy;p.x+=Math.sin(p.ph+=0.018)*p.sw;p.r+=p.vr;
+      if(p.y>H+20){Object.assign(p,petal(false))}drawPetal(p);
+    });
+    for(var i=hs.length-1;i>=0;i--){var h=hs[i];
+      h.x+=h.vx;h.y+=h.vy;h.vy+=.022;h.a-=.009;
+      if(h.a<=0){hs.splice(i,1);continue}drawHeart(h)}
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
