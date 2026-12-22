@@ -770,6 +770,7 @@ const QUESTIONS=["What's costing you most right now?","What do you think you nee
 const qfill=document.getElementById('qfill'), qlab=document.getElementById('qlab'), qprog=document.getElementById('qprog');
 const qdone=document.getElementById('qdone'), qsum=document.getElementById('qsum'), qdonep=document.getElementById('qdonep');
 const qerr=document.getElementById('qerr'), qname=document.getElementById('qname'), qtel=document.getElementById('qtel');
+const DONE_DEFAULT = qdonep.textContent;
 const state={step:0,a:[null,null,null],name:'',tel:'',dial:'971',sent:false};
 
 function render(){
@@ -843,7 +844,7 @@ document.getElementById('qcopy').addEventListener('click',async e=>{
 });
 document.getElementById('qreset').addEventListener('click',()=>{
   state.step=0; state.a=[null,null,null]; state.name=''; state.tel=''; state.sent=false;
-  qerr.textContent=''; document.getElementById('qhint').textContent=''; qdonep.textContent='Your answers are with our team and we'll reply today. Send it on WhatsApp too if you'd like the thread on your phone.';
+  qerr.textContent=''; document.getElementById('qhint').textContent=''; qdonep.textContent=DONE_DEFAULT;
   document.getElementById('qdonenav').querySelector('a.btn')?.remove();
   render();
 });
