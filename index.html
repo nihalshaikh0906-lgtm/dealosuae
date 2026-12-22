@@ -688,8 +688,8 @@ if(reduce){ readScroll(); updatePinned(0); draw(0); } else start();
 /* ===== the enquiry quiz ===== */
 // DealOS WhatsApp, digits only, country code included.
 const WA_NUMBER='971558724533';
-// Optional: a URL that receives the lead, so it lands in your inbox without anyone tapping send.
-const LEAD_ENDPOINT='';
+// Posts the lead to the DealOS worker, which emails the studio. Already allowed by connect-src.
+const LEAD_ENDPOINT='https://dealos.ae/api/public/studio-lead';
 
 const COUNTRIES=[
  ['AE','United Arab Emirates','971'],['IN','India','91'],['PK','Pakistan','92'],['SA','Saudi Arabia','966'],
