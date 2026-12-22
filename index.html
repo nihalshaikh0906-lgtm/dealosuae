@@ -52,9 +52,9 @@
   .mono{font-family:var(--mono);font-size:clamp(10px,1.1vw,13px);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
   .o{background:linear-gradient(100deg,var(--o1),var(--o2) 55%,var(--o3));
      -webkit-background-clip:text;background-clip:text;color:transparent}
-  .o .w{background:none}
-  .o .w>i{background:linear-gradient(100deg,var(--o1),var(--o2) 55%,var(--o3));
-     background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+  .o.split{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
+  .o.split .w{background:none}
+  .o.split .w>i{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--o2)}
   .w{display:inline-block;overflow:hidden;vertical-align:bottom}
   .w>i{display:inline-block;font-style:inherit;transform:translateY(105%);
     transition:transform .85s cubic-bezier(.16,.84,.26,1)}
@@ -816,18 +816,32 @@ function wrapWords(el){
 }
 document.querySelectorAll('#heroline,#pivotline,#talkline,.leaks li span.t,.proc h3').forEach(wrapWords);
 
-/* Each split word paints its own gradient (Safari drops the parent's clip once the
-   words are inline-blocks). Stretch one gradient across the phrase so it doesn't band. */
+/* Split headlines can't use background-clip:text: once the words become transformed
+   inline-blocks for the reveal, Safari paints nothing and the line goes invisible.
+   Each word gets a flat colour sampled from the brand ramp at its own position, so the
+   phrase still runs orange to red with no clipping anywhere. */
+const RAMP=[[0,[255,154,74]],[.55,[255,90,60]],[1,[214,25,15]]];
+function rampAt(t){
+  t=Math.max(0,Math.min(1,t));
+  for(let k=1;k<RAMP.length;k++){
+    const [p0,c0]=RAMP[k-1], [p1,c1]=RAMP[k];
+    if(t<=p1){
+      const f=(t-p0)/(p1-p0);
+      return 'rgb('+c0.map((v,j)=>Math.round(v+(c1[j]-v)*f)).join(',')+')';
+    }
+  }
+  return 'rgb(214,25,15)';
+}
 function spanGradients(){
   document.querySelectorAll('.o').forEach(o=>{
     const words=[...o.querySelectorAll('.w>i')];
     if(!words.length) return;
+    o.classList.add('split');
     const box=o.getBoundingClientRect();
-    if(!box.width) return;
     words.forEach(i=>{
       const r=i.getBoundingClientRect();
-      i.style.backgroundSize=box.width.toFixed(1)+'px 100%';
-      i.style.backgroundPosition=(box.left-r.left).toFixed(1)+'px 0';
+      const t=box.width>1 ? (r.left+r.width/2-box.left)/box.width : .5;
+      i.style.color=rampAt(t);
     });
   });
 }
