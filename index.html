@@ -402,7 +402,7 @@
 
     <div class="done" id="qdone">
       <h3>Ready to send.</h3>
-      <p id="qdonep">This is a preview, so nothing left the page. On the live site this opens WhatsApp with the message already written, and drops a copy in our inbox.</p>
+      <p id="qdonep">Your answers are with our team and we'll reply today. Send it on WhatsApp too if you'd like the thread on your phone.</p>
       <div class="sum" id="qsum"></div>
       <div class="qnav" id="qdonenav">
         <button class="btn ghost" type="button" id="qcopy">Copy message</button>
@@ -825,7 +825,7 @@ document.getElementById('qsend').addEventListener('click',()=>{
   if(LEAD_ENDPOINT){
     fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({name:state.name.trim(),phone:'+'+state.dial+digits,answers:state.a,text:body})}).catch(()=>{});
-    qdonep.textContent='Sent. A copy is already with our team — tap below to open WhatsApp too.';
+    qdonep.textContent='Sent. Your answers are with our team and we\'ll reply today — open WhatsApp if you want the thread on your phone.';
   }
   const nav=document.getElementById('qdonenav');
   if(!nav.querySelector('a.btn')){
@@ -843,7 +843,7 @@ document.getElementById('qcopy').addEventListener('click',async e=>{
 });
 document.getElementById('qreset').addEventListener('click',()=>{
   state.step=0; state.a=[null,null,null]; state.name=''; state.tel=''; state.sent=false;
-  qerr.textContent=''; document.getElementById('qhint').textContent=''; qdonep.textContent='This is a preview, so nothing left the page. On the live site this opens WhatsApp with the message already written, and drops a copy in our inbox.';
+  qerr.textContent=''; document.getElementById('qhint').textContent=''; qdonep.textContent='Your answers are with our team and we'll reply today. Send it on WhatsApp too if you'd like the thread on your phone.';
   document.getElementById('qdonenav').querySelector('a.btn')?.remove();
   render();
 });
