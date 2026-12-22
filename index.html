@@ -52,6 +52,9 @@
   .mono{font-family:var(--mono);font-size:clamp(10px,1.1vw,13px);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
   .o{background:linear-gradient(100deg,var(--o1),var(--o2) 55%,var(--o3));
      -webkit-background-clip:text;background-clip:text;color:transparent}
+  .o .w{background:none}
+  .o .w>i{background:linear-gradient(100deg,var(--o1),var(--o2) 55%,var(--o3));
+     background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
   .w{display:inline-block;overflow:hidden;vertical-align:bottom}
   .w>i{display:inline-block;font-style:inherit;transform:translateY(105%);
     transition:transform .85s cubic-bezier(.16,.84,.26,1)}
@@ -253,10 +256,65 @@
     transition:border-color .4s ease,background .4s ease}
   .rail-sec .card:hover{border-color:#362E28;background:#110F0E}
   .rail-sec .card .num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:#574F48;position:relative;z-index:1}
+  .rail-sec .card .fx{position:relative;z-index:1;margin-top:26px;height:clamp(96px,13vh,140px)}
   .rail-sec .card .ghost{position:absolute;right:-.12em;top:-.26em;font-size:clamp(190px,24vw,320px);font-weight:900;
     letter-spacing:-.06em;line-height:1;color:#141110;pointer-events:none;user-select:none;
     transition:color .4s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
   .rail-sec .card:hover .ghost{color:#1B1715;transform:translateY(-6px)}
+  /* each card runs its own small loop, so no box sits empty */
+  .fx i{display:block;position:absolute;font-style:normal}
+  .fx .bar{height:9px;border-radius:5px;background:#241E1A;overflow:hidden}
+  .fx .bar::after{content:'';position:absolute;inset:0;width:38%;border-radius:5px;
+    background:linear-gradient(90deg,var(--o1),var(--o3));animation:fxfill 3.4s var(--d,0s) cubic-bezier(.6,0,.3,1) infinite}
+  @keyframes fxfill{0%{transform:translateX(-105%)}45%,55%{transform:translateX(0)}100%{transform:translateX(265%)}}
+  /* 01 websites: a page lays itself out */
+  .fx.web i:nth-child(1){top:0;left:0;width:46%}
+  .fx.web i:nth-child(2){top:22px;left:0;width:78%;--d:.18s}
+  .fx.web i:nth-child(3){top:44px;left:0;width:62%;--d:.36s}
+  .fx.web i:nth-child(4){top:70px;left:0;width:34%;height:30px;border-radius:8px;
+    border:1px solid #3A302A;background:#141110;animation:fxpop 3.4s .6s cubic-bezier(.3,1.4,.5,1) infinite}
+  @keyframes fxpop{0%,10%{opacity:0;transform:translateY(8px) scale(.96)}22%,88%{opacity:1;transform:none}100%{opacity:0}}
+  /* 02 crm: leads land in the inbox */
+  .fx.crm i{left:0;width:100%;height:26px;border-radius:8px;background:#141110;border:1px solid #241E1A;
+    animation:fxrow 3.6s var(--d,0s) cubic-bezier(.2,.8,.3,1) infinite}
+  .fx.crm i:nth-child(1){top:0}
+  .fx.crm i:nth-child(2){top:34px;--d:.3s}
+  .fx.crm i:nth-child(3){top:68px;--d:.6s}
+  .fx.crm i::after{content:'';position:absolute;left:11px;top:50%;margin-top:-4px;width:8px;height:8px;border-radius:50%;
+    background:var(--o2)}
+  @keyframes fxrow{0%{opacity:0;transform:translateX(26px)}18%,78%{opacity:1;transform:none}100%{opacity:0}}
+  /* 03 ai: it answers first */
+  .fx.ai i{border-radius:12px;background:#141110;border:1px solid #241E1A;height:30px}
+  .fx.ai i:nth-child(1){top:0;left:0;width:56%;animation:fxpop 4s .1s cubic-bezier(.3,1.4,.5,1) infinite}
+  .fx.ai i:nth-child(2){top:40px;right:0;left:auto;width:46%;border-color:#4A2317;
+    background:linear-gradient(100deg,rgba(255,90,60,.16),rgba(214,25,15,.10));
+    animation:fxpop 4s 1.1s cubic-bezier(.3,1.4,.5,1) infinite}
+  .fx.ai i:nth-child(3){top:11px;left:16px;width:7px;height:7px;border:0;border-radius:50%;background:var(--o1);
+    animation:fxdot 1.1s .2s ease-in-out infinite}
+  .fx.ai i:nth-child(4){top:11px;left:32px;width:7px;height:7px;border:0;border-radius:50%;background:var(--o1);
+    animation:fxdot 1.1s .35s ease-in-out infinite}
+  .fx.ai i:nth-child(5){top:11px;left:48px;width:7px;height:7px;border:0;border-radius:50%;background:var(--o1);
+    animation:fxdot 1.1s .5s ease-in-out infinite}
+  @keyframes fxdot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+  /* 04 automations: work moves through on its own */
+  .fx.auto i:nth-child(-n+3){top:40px;width:18px;height:18px;border-radius:50%;border:1.5px solid #3A302A;background:#141110}
+  .fx.auto i:nth-child(1){left:2%}
+  .fx.auto i:nth-child(2){left:calc(50% - 9px)}
+  .fx.auto i:nth-child(3){right:2%;left:auto}
+  .fx.auto i:nth-child(4){top:48px;left:2%;right:2%;width:auto;height:2px;background:#241E1A}
+  .fx.auto i:nth-child(5){top:44px;left:2%;width:10px;height:10px;border-radius:50%;background:var(--o2);
+    animation:fxrun 2.8s cubic-bezier(.6,0,.3,1) infinite}
+  @keyframes fxrun{0%{left:2%;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:calc(98% - 10px);opacity:0}}
+  /* 05 dashboards: one screen, always moving */
+  .fx.dash i{bottom:0;top:auto;width:13%;border-radius:4px 4px 0 0;
+    background:linear-gradient(180deg,var(--o2),rgba(214,25,15,.25));transform-origin:bottom;
+    animation:fxbar 2.6s var(--d,0s) cubic-bezier(.45,0,.3,1) infinite}
+  .fx.dash i:nth-child(1){left:0;height:44%}
+  .fx.dash i:nth-child(2){left:18%;height:70%;--d:.12s}
+  .fx.dash i:nth-child(3){left:36%;height:34%;--d:.24s}
+  .fx.dash i:nth-child(4){left:54%;height:86%;--d:.36s}
+  .fx.dash i:nth-child(5){left:72%;height:56%;--d:.48s}
+  @keyframes fxbar{0%,100%{transform:scaleY(.34)}50%{transform:scaleY(1)}}
   .rail-sec .card h3{margin-top:auto;font-size:clamp(22px,2.3vw,32px);font-weight:700;letter-spacing:-.025em;position:relative;z-index:1}
   .rail-sec .card p{margin-top:12px;font-size:15px;line-height:1.55;color:#8C837A;position:relative;z-index:1}
 </style>
@@ -264,13 +322,262 @@
   <div class="track"><div class="stick">
     <div class="head"><p class="mono r">What we build</p></div>
     <div class="line" id="railline">
-      <div class="card"><span class="num">01</span><span class="ghost" aria-hidden="true">1</span><h3>Websites</h3><p>Fast, designed, built to turn visitors into enquiries instead of bounces.</p></div>
-      <div class="card"><span class="num">02</span><span class="ghost" aria-hidden="true">2</span><h3>CRM systems</h3><p>Every lead, reply and follow-up in one place your team will actually open.</p></div>
-      <div class="card"><span class="num">03</span><span class="ghost" aria-hidden="true">3</span><h3>AI assistants</h3><p>Answer first, qualify the enquiry, and hand your team a warm lead.</p></div>
-      <div class="card"><span class="num">04</span><span class="ghost" aria-hidden="true">4</span><h3>Automations</h3><p>The repeat work your staff should never be doing by hand again.</p></div>
-      <div class="card"><span class="num">05</span><span class="ghost" aria-hidden="true">5</span><h3>Dashboards</h3><p>One screen that tells you what happened, without opening five tabs.</p></div>
+      <div class="card"><span class="num">01</span><span class="ghost" aria-hidden="true">1</span><div class="fx web"><i class="bar"></i><i class="bar"></i><i class="bar"></i><i></i></div><h3>Websites</h3><p>Fast, designed, built to turn visitors into enquiries instead of bounces.</p></div>
+      <div class="card"><span class="num">02</span><span class="ghost" aria-hidden="true">2</span><div class="fx crm"><i></i><i></i><i></i></div><h3>CRM systems</h3><p>Every lead, reply and follow-up in one place your team will actually open.</p></div>
+      <div class="card"><span class="num">03</span><span class="ghost" aria-hidden="true">3</span><div class="fx ai"><i></i><i></i><i></i><i></i><i></i></div><h3>AI assistants</h3><p>Answer first, qualify the enquiry, and hand your team a warm lead.</p></div>
+      <div class="card"><span class="num">04</span><span class="ghost" aria-hidden="true">4</span><div class="fx auto"><i></i><i></i><i></i><i></i><i></i></div><h3>Automations</h3><p>The repeat work your staff should never be doing by hand again.</p></div>
+      <div class="card"><span class="num">05</span><span class="ghost" aria-hidden="true">5</span><div class="fx dash"><i></i><i></i><i></i><i></i><i></i></div><h3>Dashboards</h3><p>One screen that tells you what happened, without opening five tabs.</p></div>
     </div>
   </div></div>
+</section>
+
+<style>
+  .studio{padding-top:clamp(70px,12vh,150px);padding-bottom:clamp(60px,10vh,120px);border-top:1px solid #1C1714}
+  .studio .head{max-width:46ch}
+  .studio h2{margin-top:18px;font-size:clamp(34px,5vw,68px);font-weight:900;letter-spacing:-.045em;line-height:.98}
+  .studio .sub{margin-top:20px;font-size:clamp(15px,1.4vw,18px);line-height:1.6;color:#8C837A;max-width:52ch}
+  .studio .wrap{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:.86fr 1.14fr;
+    gap:clamp(24px,4vw,56px);align-items:start}
+  .studio .list{display:flex;flex-direction:column;gap:2px}
+  .studio .it{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;
+    padding:18px 18px 18px 16px;border-radius:12px;border:1px solid transparent;position:relative;
+    transition:background .3s ease,border-color .3s ease}
+  .studio .it::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:2px;border-radius:2px;
+    background:linear-gradient(180deg,var(--o1),var(--o3));transform:scaleY(0);transform-origin:top;
+    transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .studio .it.on::before{transform:scaleY(1)}
+  .studio .it.on{background:#100E0D;border-color:#241E1A}
+  .studio .it:hover{background:#0E0C0B}
+  .studio .it .k{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:#574F48;padding-top:5px}
+  .studio .it.on .k{color:var(--o2)}
+  .studio .it .nm{font-size:clamp(19px,2vw,25px);font-weight:700;letter-spacing:-.025em;color:#6E665E;
+    transition:color .3s ease}
+  .studio .it.on .nm{color:var(--cream)}
+  .studio .it .ds{grid-column:2;font-size:14.5px;line-height:1.55;color:#6E665E;max-height:0;opacity:0;overflow:hidden;
+    transition:max-height .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease,margin-top .45s cubic-bezier(.2,.7,.2,1)}
+  .studio .it.on .ds{max-height:140px;opacity:1;margin-top:8px;color:#9A9187}
+  .studio .stage{position:relative;border:1px solid #221D1A;border-radius:20px;background:#0C0A09;
+    aspect-ratio:4/3;overflow:hidden;box-shadow:0 40px 90px -50px rgba(0,0,0,.9)}
+  .studio .stage::after{content:'';position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 90% at 70% 10%,rgba(255,90,60,.07),transparent 62%)}
+  .studio .pane{position:absolute;inset:0;display:none;padding:clamp(20px,3vw,34px);padding-bottom:clamp(52px,6.4vw,70px)}
+  .studio .pane.on{display:block}
+  .studio .cap{position:absolute;left:clamp(20px,3vw,34px);bottom:clamp(16px,2.4vw,26px);
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:#574F48}
+
+  /* 01 map: the business, drawn as a system */
+  .sv{width:100%;height:100%;display:block}
+  .sv .ed{stroke:#2A231F;stroke-width:1.5;fill:none;stroke-dasharray:var(--L,200);stroke-dashoffset:var(--L,200);
+    animation:draw 5s var(--d,0s) cubic-bezier(.5,0,.3,1) infinite}
+  .sv .ed.hot{stroke:url(#sg);stroke-width:2}
+  @keyframes draw{0%{stroke-dashoffset:var(--L,200)}24%,78%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:.35}}
+  .sv .nd{fill:#120F0E;stroke:#2E2722;stroke-width:1.5;opacity:0;animation:nodein 5s var(--d,0s) cubic-bezier(.3,1.5,.5,1) infinite}
+  .sv .nd.leak{stroke:#D6190F}
+  @keyframes nodein{0%{opacity:0;transform:scale(.8)}14%,88%{opacity:1;transform:scale(1)}100%{opacity:.3}}
+  .sv text{font-family:var(--mono);font-size:13px;letter-spacing:.08em;fill:#7E756B;opacity:0;
+    animation:nodein 5s var(--d,0s) ease infinite}
+  .sv .ring{fill:none;stroke:#D6190F;opacity:0;animation:ring 1.9s 1.1s ease-out infinite}
+  @keyframes ring{0%{r:16;opacity:.9}100%{r:40;opacity:0}}
+
+  /* 02 design: a page composes itself */
+  .dz{position:relative;width:100%;height:100%}
+  .dz b{position:absolute;display:block;border-radius:6px;background:#191513;
+    animation:dzin 4.6s var(--d,0s) cubic-bezier(.25,1.2,.4,1) infinite;opacity:0}
+  .dz b.ac{background:linear-gradient(100deg,var(--o2),var(--o3))}
+  .dz b.ol{background:none;border:1px solid #2E2722}
+  @keyframes dzin{0%{opacity:0;transform:translateY(14px) scale(.97)}
+    16%,84%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+  .dz .gd{position:absolute;inset:0;opacity:.5;
+    background:repeating-linear-gradient(90deg,transparent 0,transparent calc(12.5% - 1px),#1A1512 calc(12.5% - 1px),#1A1512 12.5%)}
+
+  /* 03 build: code becomes a screen */
+  .cd{height:100%;display:grid;grid-template-rows:auto 1fr;gap:16px}
+  .cd .chr{display:flex;gap:7px;align-items:center}
+  .cd .chr i{width:9px;height:9px;border-radius:50%;background:#2A231F;display:block}
+  .cd .chr i:first-child{background:#3A2A24}
+  .cd .chr span{margin-left:10px;font-family:var(--mono);font-size:10.5px;color:#574F48;letter-spacing:.1em}
+  .cd .body{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;min-height:0}
+  .cd .code{display:flex;flex-direction:column;gap:9px;padding-top:4px}
+  .cd .code i{display:block;height:8px;border-radius:4px;background:#241E1A;width:0;
+    animation:type 4.8s var(--d,0s) steps(14) infinite}
+  .cd .code i.ac{background:linear-gradient(90deg,var(--o1),var(--o3))}
+  @keyframes type{0%{width:0}10%,86%{width:var(--w,70%)}100%{width:var(--w,70%);opacity:.3}}
+  .cd .out{border:1px solid #241E1A;border-radius:10px;background:#100E0D;position:relative;overflow:hidden;
+    opacity:0;animation:outin 4.8s 1.9s cubic-bezier(.3,1.3,.5,1) infinite}
+  @keyframes outin{0%{opacity:0;transform:scale(.96)}12%,88%{opacity:1;transform:none}100%{opacity:0}}
+  .cd .out b{position:absolute;display:block;border-radius:4px;background:#1E1917}
+  .cd .out b.ac{background:linear-gradient(100deg,var(--o2),var(--o3))}
+
+  /* 04 automate: work moves without anyone touching it */
+  .au{height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.4vh,22px)}
+  .au .st{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:14px;
+    padding:13px 15px;border:1px solid #221D1A;border-radius:11px;background:#100E0D;
+    animation:aust 5.2s var(--d,0s) cubic-bezier(.2,.8,.3,1) infinite}
+  @keyframes aust{0%,8%{border-color:#221D1A;background:#100E0D;transform:none}
+    16%{border-color:#4A2317;background:#15100E;transform:translateX(5px)}
+    30%,100%{border-color:#243021;background:#0E110E;transform:none}}
+  .au .st .ic{width:30px;height:30px;border-radius:8px;background:#1A1513;position:relative}
+  .au .st .ic::after{content:'';position:absolute;left:9px;top:9px;width:12px;height:12px;border-radius:3px;
+    background:#3A312B;animation:auic 5.2s var(--d,0s) ease infinite}
+  @keyframes auic{0%,12%{background:#3A312B}18%{background:var(--o2)}30%,100%{background:#2E7D4F}}
+  .au .st .tx{font-size:14.5px;color:#8C837A}
+  .au .st .tk{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:#574F48;opacity:0;
+    animation:autk 5.2s var(--d,0s) ease infinite}
+  @keyframes autk{0%,24%{opacity:0}34%,100%{opacity:1;color:#4F8F68}}
+
+  /* 05 measure: one screen that answers the question */
+  .ms{height:100%;display:grid;grid-template-rows:auto 1fr;gap:clamp(14px,2.6vh,24px)}
+  .ms .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .ms .kpi{border:1px solid #221D1A;border-radius:11px;background:#100E0D;padding:13px 14px;
+    opacity:0;animation:dzin 5s var(--d,0s) cubic-bezier(.3,1.3,.5,1) infinite}
+  .ms .kpi b{display:block;font-size:clamp(20px,2.6vw,30px);font-weight:900;letter-spacing:-.04em}
+  .ms .kpi b.up{background:linear-gradient(100deg,var(--o1),var(--o3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .ms .kpi span{display:block;margin-top:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#574F48}
+  .ms .chart{position:relative;border:1px solid #221D1A;border-radius:11px;background:#100E0D;overflow:hidden}
+  .ms .chart i{position:absolute;bottom:0;width:9%;border-radius:4px 4px 0 0;transform-origin:bottom;
+    background:linear-gradient(180deg,#2A231F,#1A1513);
+    animation:msb 3s var(--d,0s) cubic-bezier(.4,0,.3,1) infinite}
+  .ms .chart i.ac{background:linear-gradient(180deg,var(--o2),rgba(214,25,15,.3))}
+  @keyframes msb{0%{transform:scaleY(.12)}42%,100%{transform:scaleY(1)}}
+  .ms .chart .ln{position:absolute;left:0;right:0;height:1px;background:#1C1714}
+
+  /* deliverables + stack */
+  .studio .gets{margin-top:clamp(50px,7vw,86px);padding-top:clamp(34px,4vw,48px);border-top:1px solid #1C1714;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:clamp(22px,3vw,38px)}
+  .studio .gets h4{font-size:15.5px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .studio .gets h4 em{font-style:normal;width:22px;height:22px;border-radius:6px;flex:none;
+    background:linear-gradient(135deg,rgba(255,90,60,.2),rgba(214,25,15,.12));border:1px solid #3A2318;
+    display:grid;place-items:center;font-family:var(--mono);font-size:10px;color:var(--o1)}
+  .studio .gets p{margin-top:10px;font-size:14px;line-height:1.55;color:#7E756B}
+  .studio .stack{margin-top:clamp(40px,5vw,60px);display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+  .studio .stack .lb{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:#574F48;margin-right:8px}
+  .studio .stack b{font-weight:600;font-size:13px;color:#8C837A;border:1px solid #221D1A;border-radius:999px;
+    padding:7px 14px;background:#0E0C0B;transition:color .25s ease,border-color .25s ease}
+  .studio .stack b:hover{color:var(--cream);border-color:#3A312B}
+  @media (max-width:900px){
+    .studio .wrap{grid-template-columns:1fr;gap:26px}
+    .studio .stage{aspect-ratio:5/4;order:-1}
+    .studio .it{padding:15px 14px}
+  }
+</style>
+<section class="studio" id="studio">
+  <div class="head">
+    <p class="mono r">Inside the studio</p>
+    <h2 class="r">Five disciplines. <span class="o">One team.</span></h2>
+    <p class="sub r">Most places hand you one piece and leave the rest to you: a designer who doesn't touch the code, a developer who never saw the strategy. We run the whole chain, so nothing gets lost between the people who built it.</p>
+  </div>
+
+  <div class="wrap r d1">
+    <div class="list" id="stlist">
+      <button class="it on" data-i="0" type="button"><span class="k">01</span><span class="nm">Strategy</span><span class="ds">We sit with your team and chart the real route from first enquiry to money in the bank, then mark every place it breaks.</span></button>
+      <button class="it" data-i="1" type="button"><span class="k">02</span><span class="nm">Design</span><span class="ds">Interfaces built around the one thing the page has to do. No stock templates, no decoration that gets in the way.</span></button>
+      <button class="it" data-i="2" type="button"><span class="k">03</span><span class="nm">Engineering</span><span class="ds">We write the thing ourselves, in code you own. Fast pages, real databases, and no platform you can't leave.</span></button>
+      <button class="it" data-i="3" type="button"><span class="k">04</span><span class="nm">Automation</span><span class="ds">The steps your staff repeat every day get handed to a system that never forgets and never goes home.</span></button>
+      <button class="it" data-i="4" type="button"><span class="k">05</span><span class="nm">Measurement</span><span class="ds">One screen that answers what happened this week, so a decision takes a minute instead of an afternoon.</span></button>
+    </div>
+
+    <div class="stage" id="ststage">
+      <div class="pane on" data-i="0">
+        <svg class="sv" viewBox="0 0 420 300" fill="none" aria-hidden="true">
+          <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#FF9A4A"/><stop offset="1" stop-color="#D6190F"/></linearGradient></defs>
+          <path class="ed" style="--L:120;--d:.15s" d="M78 66 H200"/>
+          <path class="ed" style="--L:130;--d:.4s"  d="M200 66 C262 66 262 128 320 128"/>
+          <path class="ed hot" style="--L:140;--d:.65s" d="M200 66 C200 140 150 140 150 196"/>
+          <path class="ed" style="--L:150;--d:.9s"  d="M150 196 H300"/>
+          <path class="ed" style="--L:120;--d:1.15s" d="M320 128 C372 128 372 240 300 240"/>
+          <path class="ed" style="--L:110;--d:1.3s" d="M300 240 H150 C96 240 96 196 78 196"/>
+          <g><circle class="nd" style="--d:0s" cx="78" cy="66" r="15"/><text x="78" y="40" text-anchor="middle" style="--d:0s">ENQUIRY</text></g>
+          <g><circle class="nd" style="--d:.3s" cx="200" cy="66" r="15"/><text x="200" y="40" text-anchor="middle" style="--d:.3s">REPLY</text></g>
+          <g><circle class="nd" style="--d:.55s" cx="320" cy="128" r="15"/><text x="320" y="102" text-anchor="middle" style="--d:.55s">QUALIFY</text></g>
+          <g><circle class="ring" cx="150" cy="196" r="16"/><circle class="nd leak" style="--d:.8s" cx="150" cy="196" r="15"/><text x="150" y="232" text-anchor="middle" fill="#D6190F" style="--d:.8s">DROPPED</text></g>
+          <g><circle class="nd" style="--d:1.05s" cx="300" cy="240" r="15"/><text x="300" y="276" text-anchor="middle" style="--d:1.05s">DEAL</text></g>
+          <g><circle class="nd" style="--d:1.25s" cx="78" cy="196" r="15"/><text x="78" y="232" text-anchor="middle" style="--d:1.25s">REPEAT</text></g>
+        </svg>
+        <span class="cap">MAPPING — ENQUIRY TO PAID</span>
+      </div>
+
+      <div class="pane" data-i="1">
+        <div class="dz">
+          <span class="gd"></span>
+          <b style="left:0;top:0;width:34%;height:9%;--d:0s"></b>
+          <b class="ac" style="right:0;top:0;width:16%;height:9%;--d:.12s"></b>
+          <b style="left:0;top:18%;width:72%;height:17%;--d:.26s"></b>
+          <b style="left:0;top:40%;width:46%;height:6%;--d:.4s"></b>
+          <b class="ac" style="left:0;top:51%;width:22%;height:9%;--d:.54s"></b>
+          <b class="ol" style="right:0;top:18%;width:24%;height:42%;--d:.68s"></b>
+          <b style="left:0;bottom:4%;width:30%;height:22%;--d:.82s"></b>
+          <b style="left:35%;bottom:4%;width:30%;height:22%;--d:.94s"></b>
+          <b style="right:0;bottom:4%;width:30%;height:22%;--d:1.06s"></b>
+        </div>
+        <span class="cap">COMPOSITION — ONE JOB PER SCREEN</span>
+      </div>
+
+      <div class="pane" data-i="2">
+        <div class="cd">
+          <div class="chr"><i></i><i></i><i></i><span>leads.ts</span></div>
+          <div class="body">
+            <div class="code">
+              <i style="--w:58%;--d:0s"></i><i style="--w:84%;--d:.14s"></i>
+              <i class="ac" style="--w:46%;--d:.28s"></i><i style="--w:72%;--d:.42s"></i>
+              <i style="--w:38%;--d:.56s"></i><i style="--w:66%;--d:.7s"></i>
+              <i class="ac" style="--w:30%;--d:.84s"></i><i style="--w:54%;--d:.98s"></i>
+            </div>
+            <div class="out">
+              <b style="left:10%;top:9%;width:52%;height:7%"></b>
+              <b class="ac" style="right:10%;top:9%;width:20%;height:7%"></b>
+              <b style="left:10%;top:26%;width:80%;height:13%"></b>
+              <b style="left:10%;top:46%;width:80%;height:13%"></b>
+              <b style="left:10%;top:66%;width:80%;height:13%"></b>
+              <b class="ac" style="left:10%;bottom:8%;width:34%;height:8%"></b>
+            </div>
+          </div>
+        </div>
+        <span class="cap">BUILD — CODE YOU OWN</span>
+      </div>
+
+      <div class="pane" data-i="3">
+        <div class="au">
+          <div class="st" style="--d:0s"><span class="ic"></span><span class="tx">Enquiry arrives</span><span class="tk">LOGGED</span></div>
+          <div class="st" style="--d:.5s"><span class="ic"></span><span class="tx">Reply sent in seconds</span><span class="tk">SENT</span></div>
+          <div class="st" style="--d:1s"><span class="ic"></span><span class="tx">Lead scored and assigned</span><span class="tk">ROUTED</span></div>
+          <div class="st" style="--d:1.5s"><span class="ic"></span><span class="tx">Follow-up booked</span><span class="tk">QUEUED</span></div>
+        </div>
+        <span class="cap">AUTOMATION — RUNNING WHILE YOU SLEEP</span>
+      </div>
+
+      <div class="pane" data-i="4">
+        <div class="ms">
+          <div class="kpis">
+            <div class="kpi" style="--d:0s"><b class="up">142</b><span>ENQUIRIES</span></div>
+            <div class="kpi" style="--d:.16s"><b>38</b><span>QUALIFIED</span></div>
+            <div class="kpi" style="--d:.32s"><b>9</b><span>CLOSED</span></div>
+          </div>
+          <div class="chart">
+            <span class="ln" style="bottom:25%"></span><span class="ln" style="bottom:50%"></span><span class="ln" style="bottom:75%"></span>
+            <i style="left:4%;height:44%;--d:0s"></i><i style="left:16%;height:62%;--d:.1s"></i>
+            <i style="left:28%;height:38%;--d:.2s"></i><i style="left:40%;height:71%;--d:.3s"></i>
+            <i style="left:52%;height:55%;--d:.4s"></i><i class="ac" style="left:64%;height:88%;--d:.5s"></i>
+            <i class="ac" style="left:76%;height:76%;--d:.6s"></i><i class="ac" style="left:88%;height:94%;--d:.7s"></i>
+          </div>
+        </div>
+        <span class="cap">MEASUREMENT — THE WEEK ON ONE SCREEN</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="gets r">
+    <div><h4><em>01</em>A system that is yours</h4><p>Your code, your database, your domain. Nothing locked behind a plan you have to keep paying us for.</p></div>
+    <div><h4><em>02</em>Built for your phone first</h4><p>Most of your customers arrive on a phone. We design for that screen first and widen out from there.</p></div>
+    <div><h4><em>03</em>Handover, not a mystery</h4><p>We show your team how it runs and leave written notes. You should never have to call us to change a price.</p></div>
+    <div><h4><em>04</em>Still here afterwards</h4><p>Something breaks or the business changes, we fix it. We are in Dubai and we answer on WhatsApp.</p></div>
+  </div>
+
+  <div class="stack r d1">
+    <span class="lb">WHAT WE BUILD ON</span>
+    <b>React</b><b>TypeScript</b><b>Supabase</b><b>Postgres</b><b>Cloudflare</b><b>Stripe</b><b>n8n</b><b>Resend</b><b>Gemini</b>
+  </div>
 </section>
 
 <style>
@@ -508,6 +815,48 @@ function wrapWords(el){
   [...el.querySelectorAll('.w > i')].forEach((i,k)=>{ i.style.transitionDelay=(k*0.055).toFixed(3)+'s'; });
 }
 document.querySelectorAll('#heroline,#pivotline,#talkline,.leaks li span.t,.proc h3').forEach(wrapWords);
+
+/* Each split word paints its own gradient (Safari drops the parent's clip once the
+   words are inline-blocks). Stretch one gradient across the phrase so it doesn't band. */
+function spanGradients(){
+  document.querySelectorAll('.o').forEach(o=>{
+    const words=[...o.querySelectorAll('.w>i')];
+    if(!words.length) return;
+    const box=o.getBoundingClientRect();
+    if(!box.width) return;
+    words.forEach(i=>{
+      const r=i.getBoundingClientRect();
+      i.style.backgroundSize=box.width.toFixed(1)+'px 100%';
+      i.style.backgroundPosition=(box.left-r.left).toFixed(1)+'px 0';
+    });
+  });
+}
+/* studio: the stage follows the selected discipline, and advances on its own until touched */
+(function(){
+  const list=document.getElementById('stlist'), stage=document.getElementById('ststage');
+  if(!list||!stage) return;
+  const items=[...list.querySelectorAll('.it')], panes=[...stage.querySelectorAll('.pane')];
+  let i=0, timer=0, held=false, live=false;
+  function show(n){
+    i=(n+items.length)%items.length;
+    items.forEach((el,k)=>el.classList.toggle('on',k===i));
+    panes.forEach((el,k)=>el.classList.toggle('on',k===i));
+  }
+  function tick(){ if(!held&&live) show(i+1); }
+  function run(){ clearInterval(timer); timer=setInterval(tick,4200); }
+  items.forEach(el=>{
+    el.addEventListener('click',()=>{ held=true; show(+el.dataset.i); clearInterval(timer); });
+    el.addEventListener('mouseenter',()=>{ if(!held) show(+el.dataset.i); });
+  });
+  const io=new IntersectionObserver(es=>{ live=es[0].isIntersecting; if(live) run(); else clearInterval(timer); },{threshold:.25});
+  io.observe(document.getElementById('studio'));
+})();
+
+spanGradients();
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(spanGradients).catch(()=>{});
+addEventListener('load',spanGradients);
+let gradT=0;
+addEventListener('resize',()=>{ clearTimeout(gradT); gradT=setTimeout(spanGradients,120); });
 
 /* ===== scroll reveals ===== */
 const io=new IntersectionObserver(es=>{
