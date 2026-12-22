@@ -59,6 +59,8 @@
   .w>i{display:inline-block;font-style:inherit;transform:translateY(105%);
     transition:transform .85s cubic-bezier(.16,.84,.26,1)}
   .in .w>i{transform:none}
+  /* the process headlines are never observed for .in; each one rises as its step opens */
+  .proc .step.on h3 .w>i{transform:none}
   .r{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
   .r.in{opacity:1;transform:none}
   .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
