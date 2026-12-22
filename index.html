@@ -451,12 +451,18 @@ let introDone=false;
 function revealHero(){ document.querySelectorAll('.hero .r').forEach(el=>el.classList.add('in')); document.getElementById('heroline').classList.add('in'); }
 function endIntro(){
   if(introDone) return; introDone=true;
+  try{ clearTimeout(introFailsafe); }catch(e){}
   intro.classList.add('lift');
   document.body.classList.remove('locked');
   revealHero();
   setTimeout(()=>{ intro.classList.add('gone'); intro.setAttribute('hidden',''); },1250);
 }
 document.getElementById('skip').addEventListener('click',endIntro);
+intro.addEventListener('click',endIntro);
+addEventListener('keydown',endIntro,{once:true});
+addEventListener('wheel',endIntro,{once:true,passive:true});
+addEventListener('touchstart',endIntro,{once:true,passive:true});
+const introFailsafe=setTimeout(()=>{ lockWord(); endIntro(); },3200);
 
 if(reduce){
   lockWord();
@@ -468,6 +474,7 @@ if(reduce){
   const LINES=['> dealos.boot()','> scanning business ......','> 4 leaks found','> welcome to DealOS'];
   const t0=performance.now();
   (function runIntro(now){
+   try{
     const t=(now-t0)/1000;
     introPath.style.strokeDashoffset=(len*(1-outCubic(clamp(t/1.35,0,1)))).toFixed(1);
     if(t>1.15){ const f=clamp((t-1.15)/0.6,0,1);
@@ -478,6 +485,7 @@ if(reduce){
     bootline.textContent=line.slice(0,chars);
     if(t<2.5) requestAnimationFrame(runIntro);
     else{ bootline.innerHTML='&gt; welcome to <b>DealOS</b>'; lockWord(); endIntro(); }
+   }catch(e){ lockWord(); endIntro(); }
   })(t0);
 }
 
