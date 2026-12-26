@@ -1,0 +1,16 @@
+# DealOS
+
+> DealOS is a software studio in Dubai, UAE. It builds websites, CRM systems, AI calling, chatbots and automation for businesses, and runs three products: DealOS CRM, Flow and Settle.
+
+## Pages
+- [About DealOS](https://dealosuae.com/about/): company details, products and contact
+- [Real estate CRM for Dubai](https://dealosuae.com/real-estate-crm-dubai/)
+- [AI calling and AI receptionist in Dubai](https://dealosuae.com/ai-calling-dubai/)
+
+## Products
+- [DealOS CRM](https://dealos.ae): for Dubai brokers and agencies, from AED 129 a month plus VAT
+- [Flow](https://flow.dealosuae.com): simple lead board, free plan available
+- [Settle](https://settle.dealosuae.com): AI bill reading, free plan available
+
+## Contact
+WhatsApp and phone: +971 55 872 4533. Email: dealosdubai@gmail.com
